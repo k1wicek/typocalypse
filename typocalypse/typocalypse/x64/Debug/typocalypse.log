@@ -1,0 +1,15 @@
+﻿  typo.cpp
+C:\Users\Mini Mersher\typocalypse\typocalypse\typocalypse\typo.cpp(12,16): warning C4244: 'argument': conversion from 'double' to 'DWORD', possible loss of data
+C:\Users\Mini Mersher\typocalypse\typocalypse\typocalypse\typo.cpp(81,19): warning C4477: 'fprintf' : format string '%d' requires an argument of type 'int', but variadic argument 1 has type 'int *'
+C:\Users\Mini Mersher\typocalypse\typocalypse\typocalypse\typo.cpp(81,19): warning C4313: 'fprintf': '%d' in format string conflicts with argument 1 of type 'int *'
+C:\Users\Mini Mersher\typocalypse\typocalypse\typocalypse\typo.cpp(120,19): warning C4477: 'fprintf' : format string '%d' requires an argument of type 'int', but variadic argument 1 has type 'int *'
+C:\Users\Mini Mersher\typocalypse\typocalypse\typocalypse\typo.cpp(120,19): warning C4313: 'fprintf': '%d' in format string conflicts with argument 1 of type 'int *'
+C:\Users\Mini Mersher\typocalypse\typocalypse\typocalypse\typo.cpp(135,20): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
+C:\Users\Mini Mersher\typocalypse\typocalypse\typocalypse\typo.cpp(572,49): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data
+C:\Users\Mini Mersher\typocalypse\typocalypse\typocalypse\typo.cpp(573,68): warning C4244: '+=': conversion from 'float' to 'int', possible loss of data
+C:\Users\Mini Mersher\typocalypse\typocalypse\typocalypse\typo.cpp(574,44): warning C4477: 'printf' : format string '%d' requires an argument of type 'int', but variadic argument 1 has type 'double'
+C:\Users\Mini Mersher\typocalypse\typocalypse\typocalypse\typo.cpp(809,49): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data
+C:\Users\Mini Mersher\typocalypse\typocalypse\typocalypse\typo.cpp(811,61): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+C:\Users\Mini Mersher\typocalypse\typocalypse\typocalypse\typo.cpp(812,68): warning C4244: '+=': conversion from 'float' to 'int', possible loss of data
+C:\Users\Mini Mersher\typocalypse\typocalypse\typocalypse\typo.cpp(813,44): warning C4477: 'printf' : format string '%d' requires an argument of type 'int', but variadic argument 1 has type 'double'
+  typocalypse.vcxproj -> C:\Users\Mini Mersher\typocalypse\typocalypse\x64\Debug\typocalypse.exe
