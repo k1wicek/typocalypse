@@ -1,0 +1,16 @@
+1.1:
+GENERAL:
+- Added a time limit (5s) for typing a word.
+- Added CUSTOM gamemode
+- Added option to reset to default settings
+
+CUSTOM:
+- Make your custom category!
+- Add your own words!
+- Rename the category and difficulty!
+- Change the time limit and word count!
+
+FREEPLAY:
+- Added 4 new Freeplay categories: Software, Physics, Networking, Top 100
+- Added difficulties
+- Modified and nerfed few categories

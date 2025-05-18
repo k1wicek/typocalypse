@@ -14,8 +14,7 @@ void wait(double time) {
 
 void clear()
 {
-    int character;
-    while ((character = getchar()) != '\n' && character != EOF) {}
+    while (getchar() != '\n');
 }
 
 void loadData(int* level, int* experience, int* plrlvl, int* elo, char* rank, char* name, int* prestige, double* pb, int* trialpb, double* rankedpb, int* winstreak, int* winstreakranked, int* highestwinstreak, int* highestwinstreakranked, int* rankTier) {
@@ -37,8 +36,8 @@ void loadData(int* level, int* experience, int* plrlvl, int* elo, char* rank, ch
     fscanf(file, "RANKED_PB:%lf\n", rankedpb);
     fscanf(file, "WINSTREAK_FP:%d\n", winstreak);
     fscanf(file, "WINSTREAK_RANKED:%d\n", winstreakranked);
-    fscanf(file, "HIGHEST_WINSTREAK_FP:%d\n", winstreak);
-    fscanf(file, "HIGHEST_WINSTREAK_RANKED:%d\n", winstreakranked);
+    fscanf(file, "PEAK_WINSTREAK_FP:%d\n", highestwinstreak);
+    fscanf(file, "PEAK_WINSTREAK_RANKED:%d\n", highestwinstreakranked);
     fscanf(file, "RANK_TIER:%d\n", rankTier);
 
     fclose(file);
@@ -53,6 +52,21 @@ void loadSettings(double* delay, int* wordAmount) {
 
     fscanf(file, "CUSTOM_DELAY:%lf\n", delay);
     fscanf(file, "WORD_AMOUNT:%d\n", wordAmount);
+
+    fclose(file);
+}
+
+void loadCustomSettings(int* wordAmount, char* difficulty, char* name, int* timeLimit) {
+    FILE* file = fopen("custom_settings.txt", "r");
+    if (!file) {
+        printf("Missing custom_settings.txt file!\n");
+        return;
+    }
+
+    fscanf(file, "WORD_AMOUNT:%d\n", wordAmount);
+    fscanf(file, "DIFFICULTY:%s\n", difficulty);
+    fscanf(file, "CATEGORY:%s\n", name);
+    fscanf(file, "TIME_LIMIT:%d\n", timeLimit);
 
     fclose(file);
 }
@@ -78,7 +92,7 @@ void saveData(int* level, int* experience, int* plrlvl, int* elo, char* rank, ch
     fprintf(file, "WINSTREAK_RANKED:%d\n", *winstreakranked);
     fprintf(file, "PEAK_WINSTREAK_FP:%d\n", *highestwinstreak);
     fprintf(file, "PEAK_WINSTREAK_RANKED:%d\n", *highestwinstreakranked);
-    fprintf(file, "RANK_TIER:%d\n", rankTier);
+    fprintf(file, "RANK_TIER:%d\n", *rankTier);
 
     fclose(file);
 }
@@ -92,6 +106,21 @@ void saveSettings(double* delay, int* wordAmount) {
 
     fprintf(file, "CUSTOM_DELAY:%lf\n", *delay);
     fprintf(file, "WORD_AMOUNT:%d\n", *wordAmount);
+
+    fclose(file);
+}
+
+void saveCustomSettings(int* wordAmount, char* difficulty, char* name, int* timeLimit) {
+    FILE* file = fopen("custom_settings.txt", "w");
+    if (!file) {
+        printf("Missing custom_settings.txt file!\n");
+        return;
+    }
+
+    fprintf(file, "WORD_AMOUNT:%d\n", *wordAmount);
+    fprintf(file, "DIFFICULTY:%s\n", difficulty);
+    fprintf(file, "CATEGORY:%s\n", name);
+    fprintf(file, "TIME_LIMIT:%d\n", *timeLimit);
 
     fclose(file);
 }
@@ -117,7 +146,7 @@ void prestigeData(int* level, int* experience, int* plrlvl, int* elo, char* rank
     fprintf(file, "WINSTREAK_RANKED:%d\n", *winstreakranked);
     fprintf(file, "PEAK_WINSTREAK_FP:%d\n", *highestwinstreak);
     fprintf(file, "PEAK_WINSTREAK_RANKED:%d\n", *highestwinstreakranked);
-    fprintf(file, "RANK_TIER:%d\n", rankTier);
+    fprintf(file, "RANK_TIER:%d\n", *rankTier);
 
     fclose(file);
 }
@@ -192,15 +221,16 @@ int main()
     const char* rankedLadder[] = { "Bronze", "Silver", "Gold", "Diamond", "Platinum", "Mythic", "Legendary", "Grandmaster" };
     int maxRank = sizeof(rankedLadder) / sizeof(rankedLadder[0]) - 1;
     bool newUser = false;
-    double customDelay = 0, pb = 0, rankedpb = 0;
-    int level = 0, experience = 0, playerLevel = 0, elo = 0, prestige = 0, wordAmount = 25, rankTier = 1, rankInt = 0, trialpb = 0, winstreak = 0, winstreakrank = 0, peakwinstreak = 0, peakwinstreakrank = 0;
+    double customDelay = 0.000000, pb = 0.000000, rankedpb = 0.000000;
+    int level = 1, experience = 0, customTimeLimit = 5, playerLevel = 1, elo = 0, prestige = 0, wordAmount = 25, wordAmountCustom = 0, rankTier = 1, rankInt = 0, trialpb = 0, winstreak = 0, winstreakrank = 0, peakwinstreak = 0, peakwinstreakrank = 0;
     int userChoiceInt = 0;
     char rank[50] = "";
     char name[50] = "";
     char userChoice[50] = "";
+    char customDifficulty[50] = "";
+    char customCategoryName[50] = "";
     bool prestigable = false;
     bool customDelayTime = false;
-    char unrank[50] = "Bronze";
     size_t len;  
 
     char originalName[50];
@@ -231,8 +261,7 @@ int main()
 
     if (newUser) {
         printf("Welcome to Typocalypse, %s!\n", name);
-    }
-    else {
+    } else {
         printf("Welcome back to Typocalypse, %s!\n", name);
     }
 
@@ -266,11 +295,13 @@ int main()
                 break;
             }
             else if (strcmp(userChoice, "SETTINGS") == 0) {
-                printf("\n1. CUSTOM DELAY: %lf sec", customDelay);
+                printf("\n1. CUSTOM DELAY: %lf sec (Delay between each message)", customDelay);
                 wait(customDelay);
-                printf("\n2. WORD AMOUNT: %d", wordAmount);
+                printf("\n2. WORD AMOUNT: %d (Amount of words in Freeplay mode)", wordAmount);
                 wait(customDelay);
-                printf("\n3. CHANGE USERNAME");
+                printf("\n3. CHANGE USERNAME (Change your username)");
+                wait(customDelay);
+                printf("\n4. RESET TO DEFAULT SETTINGS (Reset everything to default settings, including username)");
                 wait(customDelay);
                 printf("\nType the number assigned to the setting to modify it: ");
                 scanf("%d", &userChoiceInt);
@@ -284,10 +315,10 @@ int main()
                     continue;
                 }
                 else if (userChoiceInt == 2) {
-                    printf("Enter amount as a whole number from 1-100: ");
+                    printf("Enter amount as a whole number from 10-100: ");
                     scanf("%d", &wordAmount);
 
-                    if (wordAmount >= 1 && wordAmount <= 100) {
+                    if (wordAmount >= 10 && wordAmount <= 100) {
                         saveSettings(&customDelay, &wordAmount);
                         printf("\nSuccessfully changed amount to %d words! Exiting back to menu. \n\n", wordAmount);
                         clear();
@@ -304,6 +335,35 @@ int main()
                     saveData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier);
                     continue;
                 }
+                else if (userChoiceInt == 4) {
+                        printf("Successfully reseted to default settings.\n\n");
+                        clear();
+                        wordAmount = 25;
+                        customDelay = 1.000000;
+                        level = 1;
+                        experience = 0;
+                        playerLevel = 1;
+                        elo = 0;
+                        prestige = 0;
+                        strcpy(rank, "Bronze");
+                        trialpb = 0;
+                        rankedpb = 0.000000;
+                        pb = 0.000000;
+                        winstreak = 0;
+                        winstreakrank = 0;
+                        peakwinstreak = 0;
+                        peakwinstreakrank = 0;
+                        rankTier = 1;
+                        strcpy(customCategoryName, "Custom");
+                        strcpy(customDifficulty, "Custom");
+                        strcpy(name, "Player");
+                        wordAmountCustom = 25;
+                        customTimeLimit = 5;
+                        FILE* file = fopen("custom.txt", "w");
+                        saveData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier);
+                        getPlayerName(name, originalName);
+                        continue;
+                }
             }
 
 
@@ -319,7 +379,7 @@ int main()
                     printf("FREEPLAY HIGHEST WINSTREAK: %d wins\n", peakwinstreak);
                     printf("RANKED HIGHEST WINSTREAK: %d wins\n", peakwinstreakrank);
                     wait(customDelay);
-                    printf("\nType PRESTIGE to reset stats to default.\nType EXIT to exit back to menu.\nYour command: ");
+                    printf("\nType PRESTIGE to prestige stats.\nType EXIT to exit back to menu.\nYour command: ");
 
                     if (fgets(userChoice, sizeof(userChoice), stdin) == NULL) {
                         printf("Input error. Exiting back to menu!\n\n");
@@ -349,11 +409,11 @@ int main()
                         if (strcmp(userChoice, "PRESTIGE") == 0) {
                             if (prestigable) {
                                 prestige++;
-                                level = 0;
+                                level = 1;
                                 experience = 0;
                                 playerLevel = 0;
                                 elo = 0;
-                                strcpy(rank, unrank);
+                                strcpy(rank, "Bronze");
                                 trialpb = 0;
                                 rankedpb = 0.000000;
                                 pb = 0.000000;
@@ -387,6 +447,8 @@ int main()
                     wait(customDelay);
                     printf("RANKED - Climb up the rank ladder and prove you are the best!\n");
                     wait(customDelay);
+                    printf("CUSTOM - Add your own custom words and play with them!\n");
+                    wait(customDelay);
                     printf("Your command: ");
 
                     if (fgets(userChoice, sizeof(userChoice), stdin) == NULL) {
@@ -411,7 +473,7 @@ int main()
                             puts("o888o        d888b    `Y8bod8P' `Y8bod8P'  888bod8P' o888o `Y888\"\"8o     .8'    ");
                             puts("                                           888                       .o..P'     ");
                             puts("                                          o888o                      `Y8P'       \n");
-                            printf("ANIMALS\nMATHEMATICS\nHOLIDAY\nGAMING\nPROGRAMMING\nGENERAL\nBRAINROT\nFOOD\nCHEMISTRY\n");
+                            printf("EASY DIFFICULTY:\n\nANIMALS (easy)\nHOLIDAY (easy)\nFOOD (easy)\n\nMEDIUM DIFFICULTY:\n\nGENERAL (medium)\nGAMING (medium)\n\nHARD DIFFICULTY:\n\nMATHEMATICS (hard)\nPROGRAMMING (hard)\n\nINSANE DIFFICULTY:\n\nCHEMISTRY (insane)\nPHYSICS (insane)\n\nEXTREME DIFFICULTY:\n\nNETWORKING (extreme)\nSOFTWARE (extreme)\n\nNEAR IMPOSSIBLE DIFFICULTY:\n\nTOP (near-impossible)\n\nOFF-TOPIC:\n\nBRAINROT (lobotomy)\n");
                             printf("Select your category and play: ");
 
                             if (fgets(userChoice, sizeof(userChoice), stdin) == NULL) {
@@ -426,42 +488,72 @@ int main()
 
                             char filename[64] = "";
                             char categoryName[64] = "";
+                            char difficulty[64] = "";
 
                             if (strcmp(userChoice, "ANIMALS") == 0) {
                                 strcpy(filename, "animals_fp.txt");
                                 strcpy(categoryName, "Animals");
+                                strcpy(difficulty, "Easy");
                             }
                             else if (strcmp(userChoice, "MATHEMATICS") == 0) {
                                 strcpy(filename, "mathematics_fp.txt");
                                 strcpy(categoryName, "Math");
+                                strcpy(difficulty, "Hard");
                             }
                             else if (strcmp(userChoice, "HOLIDAY") == 0) {
                                 strcpy(filename, "holiday_fp.txt");
                                 strcpy(categoryName, "Holiday");
+                                strcpy(difficulty, "Easy");
                             }
                             else if (strcmp(userChoice, "GAMING") == 0) {
                                 strcpy(filename, "gaming_fp.txt");
                                 strcpy(categoryName, "Gaming");
+                                strcpy(difficulty, "Medium");
                             }
                             else if (strcmp(userChoice, "PROGRAMMING") == 0) {
                                 strcpy(filename, "programming_fp.txt");
                                 strcpy(categoryName, "Programming");
+                                strcpy(difficulty, "Hard");
                             }
                             else if (strcmp(userChoice, "GENERAL") == 0) {
                                 strcpy(filename, "general_fp.txt");
                                 strcpy(categoryName, "General");
+                                strcpy(difficulty, "Medium");
                             }
                             else if (strcmp(userChoice, "BRAINROT") == 0) {
                                 strcpy(filename, "brainrot_fp.txt");
                                 strcpy(categoryName, "Brainrot");
+                                strcpy(difficulty, "Lobotomy");
                             }
                             else if (strcmp(userChoice, "FOOD") == 0) {
                                 strcpy(filename, "richard_fp.txt");
                                 strcpy(categoryName, "Food");
+                                strcpy(difficulty, "Easy");
                             }
                             else if (strcmp(userChoice, "CHEMISTRY") == 0) {
                                 strcpy(filename, "walter_white.txt");
                                 strcpy(categoryName, "Chemistry");
+                                strcpy(difficulty, "Insane");
+                            }
+                            else if (strcmp(userChoice, "NETWORKING") == 0) {
+                                strcpy(filename, "networking_fp.txt");
+                                strcpy(categoryName, "Networking");
+                                strcpy(difficulty, "Extreme");
+                            }
+                            else if (strcmp(userChoice, "PHYSICS") == 0) {
+                                strcpy(filename, "physics_fp.txt");
+                                strcpy(categoryName, "Physics");
+                                strcpy(difficulty, "Insane");
+                            }
+                            else if (strcmp(userChoice, "SOFTWARE") == 0) {
+                                strcpy(filename, "software_fp.txt");
+                                strcpy(categoryName, "Software");
+                                strcpy(difficulty, "Extreme");
+                            }
+                            else if (strcmp(userChoice, "TOP") == 0) {
+                                strcpy(filename, "top_100_fp.txt");
+                                strcpy(categoryName, "Top 100");
+                                strcpy(difficulty, "Near Impossible");
                             }
                             else {
                                 printf("Category not found! Exiting back to menu!\n\n");
@@ -501,14 +593,20 @@ int main()
 
                             int usedCount = 0;
                             int averageTime = 0;
+                            bool overtime = false;
+                            char reason[100] = "";
 
                             printf("CATEGORY: %s\n", categoryName);
                             wait(customDelay);
                             printf("WORD AMOUNT (modifiable in settings): %d\n", wordAmount);
                             wait(customDelay);
-                            DWORD start = GetTickCount();
+                            printf("DIFFICULTY: %s\n", difficulty);
+                            wait(customDelay);
+                            DWORD start = GetTickCount64();                           
 
                             while (usedCount < wordAmount) {
+
+                                DWORD countdownstart = GetTickCount64();
 
                                 int index;
                                 do {
@@ -519,6 +617,12 @@ int main()
                                 printf("\n%s\n", words[index]);
 
                                 scanf("%49s", input);
+                                DWORD countdownend = GetTickCount64();
+
+                                if (countdownend - countdownstart >= 5000) {
+                                    overtime = true;
+                                    break;
+                                }
                                 clear();
                                 used[index] = true;
                                 usedCount++;
@@ -529,7 +633,7 @@ int main()
                                 }
                             }
 
-                            DWORD end = GetTickCount();
+                            DWORD end = GetTickCount64();
                             DWORD elapsed = end - start;
                             DWORD avgTime = elapsed / wordAmount;
 
@@ -545,15 +649,25 @@ int main()
                             printf("\nTotal mistakes: %d\n", mistakes);
                             printf("Elapsed time: %.2f seconds", elapsed / 1000.0);
 
-                            if (elapsed != pb && elapsed < pb && mistakes == 0)
+                            if (mistakes == 0 && overtime == false)
                             {
-                                printf(" (NEW PERSONAL BEST!)\n");
-                                pb = elapsed;
-                                saveData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier);
-                                printf("Current personal best: %.2f seconds", pb / 1000.0);
-                            } else {
+                                if (pb == 0.000000 || elapsed > pb)
+                                {
+                                    printf(" (NEW PERSONAL BEST!)\n");
+                                    pb = elapsed;
+                                    saveData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier);
+                                    printf("Current personal best: %.2f seconds", pb / 1000.0);
+                                }
+                                else
+                                {
+                                    printf("\nCurrent personal best: %.2f seconds", pb / 1000.0);
+                                }
+                            }
+                            else
+                            {
                                 printf("\nCurrent personal best: %.2f seconds", pb / 1000.0);
                             }
+
 
                             double evaluation = 100.0 * (wordAmount - mistakes) / wordAmount;
                             printf("\nAccuracy: %.2f%%", evaluation);
@@ -564,14 +678,14 @@ int main()
                             int eloLost = (eloGained * mistakes) / 2;
                             winstreak++;
 
-                            if (eloGained >= requirement) {
+                            if (eloGained >= requirement && overtime == false) {
                                 printf("\nGame status: WIN");
                                 printf("\nTheoretical ELO gain: %d", eloGained);
                                 experience += (eloGained * 10);
                                 if (winstreak > 0) {
                                     float boost = (winstreak / 10.0) + 1.0;
                                     experience += (eloGained * 10) * boost;
-                                    printf("\nEXP gained: %d + %.1fx winstreak boost!", (eloGained * 10) * boost, boost);
+                                    printf("\nEXP gained: %f + %.1fx winstreak boost!", (eloGained * 10) * boost, boost);
                                 }
                                 else {
                                     printf("\nEXP gained: %d", eloGained * 10);
@@ -587,6 +701,14 @@ int main()
                             }
                             else {
                                 printf("\nGame status: LOSS");
+
+                                if (overtime) {
+                                    strcpy(reason, "You took longer than 5 seconds to write a word!");
+                                }
+                                else {
+                                    strcpy(reason, "You made too many mistakes!");
+                                }
+                                printf("\nLoss reasoning: %s", reason);
                                 printf("\nTheoretical ELO lost: %d", eloLost);
                                 winstreak = 0;
                                 printf("\nCurrent Freeplay winstreak: %d", winstreak);
@@ -594,7 +716,294 @@ int main()
                             }
 
                             puts("\nExiting back to menu!\n\n");
+                            clear();
                             continue;
+                        }
+                        else if (strcmp(userChoice, "CUSTOM") == 0) {
+                            puts("\n\n  .oooooo.                            .                              ");
+                            puts(" d8P'  `Y8b                         .o8                              ");
+                            puts("888          oooo  oooo   .oooo.o .o888oo  .ooooo.  ooo. .oo.  .oo. ");
+                            puts("888          `888  `888  d88(  \"8   888   d88' `88b `888P\"Y88bP\"Y88b");
+                            puts("888           888   888  `\"Y88b.    888   888   888  888   888   888");
+                            puts("`88b    ooo   888   888  o.  )88b   888 . 888   888  888   888   888");
+                            puts(" `Y8bood8P'   `V88V\"V8P' 8\"\"888P'   \"888\" `Y8bod8P' o888o o888o o888o\n\n");
+
+                            printf("WRITE - Edit and add your own words!\nPLAY - Play your own custom category!\nSETTINGS - Modify the category name, difficulty and word amount!\n\n");
+                            wait(customDelay);
+                            printf("Select if you want to edit the file or play it: ");
+
+                            if (fgets(userChoice, sizeof(userChoice), stdin) == NULL) {
+                                printf("Input error, try again.\n");
+                                clear();
+                                continue;
+                            }
+
+                            size_t len = strlen(userChoice);
+                            if (len > 0 && userChoice[len - 1] == '\n') {
+                                userChoice[len - 1] = '\0';
+                            }
+
+                            char filename[64] = "custom.txt";
+                            char settingsfilename[64] = "custom_settings.txt";
+
+                            if (strcmp(userChoice, "SETTINGS") == 0) {
+                                loadCustomSettings(&wordAmountCustom, customDifficulty, customCategoryName, &customTimeLimit);
+
+                                printf("\n1. Custom word amount: %d", wordAmountCustom);
+                                wait(customDelay);
+                                printf("\n2. Custom difficulty: %s", customDifficulty);
+                                wait(customDelay);
+                                printf("\n3. Custom category name: %s", customCategoryName);
+                                wait(customDelay);
+                                printf("\n4. Custom time limit for a word: %d sec", customTimeLimit);
+                                wait(customDelay);
+                                printf("\n5. Wipe all data from the file");
+                                wait(customDelay);
+                                printf("\nType the number assigned to the setting to modify it: ");
+
+                                if (scanf("%d", &userChoiceInt) != 1) {
+                                    printf("Invalid input. Returning to menu.\n");
+                                    clear();
+                                    continue;
+                                }
+                                clear();
+
+                                if (userChoiceInt == 1) {
+                                    printf("Enter word amount as a whole number: ");
+                                    if (scanf("%d", &wordAmountCustom) != 1) {
+                                        printf("Invalid input. Returning to menu.\n");
+                                        clear();
+                                        continue;
+                                    }
+                                    clear();
+                                    saveCustomSettings(&wordAmountCustom, customDifficulty, customCategoryName, &customTimeLimit);
+                                    printf("\nSuccessfully changed word amount to %d! Exiting back to menu.\n\n", wordAmountCustom);
+                                    clear();
+                                    continue;
+                                }
+                                else if (userChoiceInt == 2) {
+                                    printf("Enter difficulty as a word: ");
+                                    if (scanf("%49s", customDifficulty) != 1) {
+                                        printf("Invalid input. Returning to menu.\n");
+                                        clear();
+                                        continue;
+                                    }
+                                    clear();
+                                    saveCustomSettings(&wordAmountCustom, customDifficulty, customCategoryName, &customTimeLimit);
+                                    printf("\nSuccessfully changed difficulty to %s! Exiting back to menu.\n\n", customDifficulty);
+                                    clear();
+                                    continue;
+                                }
+                                else if (userChoiceInt == 3) {
+                                    printf("Enter category name as a word: ");
+                                    if (scanf("%49s", customCategoryName) != 1) {
+                                        printf("Invalid input. Returning to menu.\n");
+                                        clear();
+                                        continue;
+                                    }
+                                    clear();
+                                    saveCustomSettings(&wordAmountCustom, customDifficulty, customCategoryName, &customTimeLimit);
+                                    printf("\nSuccessfully changed category name to %s! Exiting back to menu.\n\n", customCategoryName);
+                                    clear();
+                                    continue;
+                                }
+                                else if (userChoiceInt == 4) {
+                                    printf("Enter time limit as a whole number in seconds: ");
+                                    if (scanf("%d", &customTimeLimit) != 1) {
+                                        printf("Invalid input. Returning to menu.\n");
+                                        clear();
+                                        continue;
+                                    }
+                                    clear();
+                                    saveCustomSettings(&wordAmountCustom, customDifficulty, customCategoryName, &customTimeLimit);
+                                    printf("\nSuccessfully changed time limit to %d secs! Exiting back to menu.\n\n", customTimeLimit);
+                                    clear();
+                                    continue;
+                                }
+                                else if (userChoiceInt == 5) {
+                                    FILE* file = fopen("custom.txt", "w");
+                                    if (file) {
+                                        fclose(file);
+                                        printf("Successfully wiped all data from custom.txt\n");
+                                    }
+                                    else {
+                                        printf("Error wiping file.\n");
+                                    }
+                                    clear();
+                                    continue;
+                                }
+                                else {
+                                    printf("Invalid selection. Returning to menu.\n");
+                                    clear();
+                                    continue;
+                                }
+                            }
+                            else if (strcmp(userChoice, "WRITE") == 0) {                                
+                                FILE* file = fopen("custom.txt", "a");
+                                if (!file) {
+                                    printf("Missing %s file! Exiting back to menu!\n\n", filename);
+                                    continue;
+                                }
+
+
+                                printf("\nType your words to add. Type EXIT to exit back to menu:\n");
+                                char newWord[50];
+                                while (1) {
+                                    printf("> ");
+                                    if (fgets(newWord, sizeof(newWord), stdin) == NULL) {
+                                        printf("Input error.\n");
+                                        break;
+                                    }
+
+                                    size_t len2 = strlen(newWord);
+                                    if (len2 > 0 && newWord[len2 - 1] == '\n') {
+                                        newWord[len2 - 1] = '\0';
+                                    }
+
+                                    if (strcmp(newWord, "EXIT") == 0) {
+                                        break;
+                                    }
+
+                                    fprintf(file, "\n%s", newWord);
+                                }
+
+                                fclose(file);
+                                printf("Words added! Returning to menu.\n\n");
+                                continue;
+                            }
+
+                            else if (strcmp(userChoice, "PLAY") == 0) {
+                                FILE* file = fopen("custom.txt", "r");
+                                if (!file) {
+                                    printf("Missing %s file! Exiting back to menu!\n\n", filename);
+                                    continue;
+                                }
+
+                                loadCustomSettings(&wordAmountCustom, customDifficulty, customCategoryName, &customTimeLimit);
+
+                                char words[250][50];
+                                bool used[250] = { false };
+                                int wordCount = 0;
+                                char input[50];
+                                int mistakes = 0;
+
+                                while (wordCount < 250 && fgets(words[wordCount], sizeof(words[wordCount]), file)) {
+                                    size_t lenWord = strlen(words[wordCount]);
+                                    if (lenWord > 0 && words[wordCount][lenWord - 1] == '\n') {
+                                        words[wordCount][lenWord - 1] = '\0';
+                                    }
+                                    wordCount++;
+                                }
+
+                                srand((unsigned int)time(NULL));
+
+                                int usedCount = 0;
+                                bool overtime = false;
+                                char reason[100] = "";
+
+                                printf("CATEGORY: %s\n", customCategoryName);
+                                wait(customDelay);
+                                printf("WORD AMOUNT: %d\n", wordAmountCustom);
+                                wait(customDelay);
+                                printf("DIFFICULTY: %s\n", customDifficulty);
+                                wait(customDelay);
+                                printf("TIME LIMIT FOR A WORD: %d\n", customTimeLimit);
+                                wait(customDelay);
+                                printf("(All of these settings are modifiable!)\n");
+                                wait(customDelay);
+
+                                DWORD start = GetTickCount64();
+
+                                while (usedCount < wordAmountCustom) {
+                                    DWORD countdownstart = GetTickCount64();
+
+                                    int index;
+                                    do {
+                                        wait(0.1);
+                                        index = rand() % wordCount;
+                                    } while (used[index]);
+
+                                    wait(0.1);
+                                    printf("\n%s\n", words[index]);
+
+                                    if (scanf("%49s", input) != 1) {
+                                        printf("Input error, exiting game.\n");
+                                        clear();
+                                        break;
+                                    }
+                                    clear();
+
+                                    DWORD countdownend = GetTickCount64();
+
+                                    if (countdownend - countdownstart >= (DWORD)(customTimeLimit * 1000)) {
+                                        overtime = true;
+                                        break;
+                                    }
+                                    used[index] = true;
+                                    usedCount++;
+                                    wait(0.1);
+
+                                    if (strcmp(input, words[index]) != 0) {
+                                        mistakes++;
+                                    }
+                                }
+
+                                DWORD end = GetTickCount64();
+                                DWORD elapsed = end - start;
+                                DWORD avgTime = wordAmountCustom > 0 ? elapsed / wordAmountCustom : 0;
+
+                                puts("\n\n  .oooooo.                                   oooo                        o8o                       ");
+                                puts(" d8P'  `Y8b                                  `888                        `'                        ");
+                                puts("888           .ooooo.  ooo. .oo.    .ooooo.   888  oooo  oooo   .oooo.o oooo   .ooooo.  ooo. .oo.  ");
+                                puts("888          d88' `88b `888P\"Y88b  d88' `\"Y8  888  `888  `888  d88(  \"8 `888  d88' `88b `888P\"Y88b ");
+                                puts("888          888   888  888   888  888        888   888   888  `\"Y88b.   888  888   888  888   888 ");
+                                puts("`88b    ooo  888   888  888   888  888   .o8  888   888   888  o.  )88b  888  888   888  888   888 ");
+                                puts(" `Y8bood8P'  `Y8bod8P' o888o o888o `Y8bod8P' o888o  `V88V\"V8P' 8\"\"888P' o888o `Y8bod8P' o888o o888o\n\n");
+
+                                printf("Game concluded, here are your stats:\n");
+                                printf("\nTotal mistakes: %d\n", mistakes);
+                                printf("Elapsed time: %.2f seconds\n", elapsed / 1000.0);
+
+                                double evaluation = 100.0 * (wordAmountCustom - mistakes) / wordAmountCustom;
+                                printf("Accuracy: %.2f%%\n", evaluation);
+                                printf("Average time for 1 word: %.2f seconds\n", avgTime / 1000.0);
+
+                                int eloGained = (wordAmountCustom - mistakes);
+                                double requirement = 0.7 * wordAmountCustom;
+                                int eloLost = (eloGained * mistakes) / 2;
+                                winstreak++;
+
+                                if (eloGained >= requirement && overtime == false) {
+                                    printf("Game status: WIN\n");
+                                    printf("Theoretical ELO gain: %d\n", eloGained);
+                                }
+                                else {
+                                    printf("Game status: LOSS\n");
+
+                                    if (overtime) {
+                                        strcpy(reason, "You took longer than the allowed time to write a word!");
+                                    }
+                                    else {
+                                        strcpy(reason, "You made too many mistakes!");
+                                    }
+                                    printf("Loss reasoning: %s\n", reason);
+                                    printf("Theoretical ELO lost: %d\n", eloLost);
+                                }
+
+                                printf("No EXP or ELO is gained or lost since this is a CUSTOM game!\n");
+                                puts("\nExiting back to menu!\n\n");
+
+                                fclose(file);
+
+                                clear();
+                                continue;
+                            }
+                            else {
+                                printf("Invalid response! Exiting back to menu!\n\n");
+                                clear();
+                                continue;
+                            }
+                            continue;                          
                         }
                         else if (strcmp(userChoice, "TRIAL") == 0) {
                             puts("\n\nooooooooooooo           o8o            oooo ");
@@ -622,6 +1031,8 @@ int main()
                             int wordCount = 0;
                             char input[50];
                             int mistakes = 0;
+                            bool overtime = false;
+                            char reason[100] = "";
 
                             while (wordCount < 250 && fgets(words[wordCount], sizeof(words[wordCount]), file)) {
                                 len = strlen(words[wordCount]);
@@ -638,10 +1049,13 @@ int main()
                             int usedCount = 0;
                             int averageTime = 0;
 
-                            printf("CATEGORY: General\n");
+                            printf("CATEGORY: General (extended)\n");
+                            wait(customDelay);
+                            printf("DIFFICULTY: Hard\n");
                             wait(customDelay);
 
                             while (true) {
+                                DWORD countdownstart = GetTickCount64();
 
                                 int index;
                                 do {
@@ -652,6 +1066,13 @@ int main()
                                 printf("\n%s\n", words[index]);
 
                                 scanf("%49s", input);
+                                DWORD countdownend = GetTickCount64();
+
+                                if (countdownend - countdownstart >= 5000) {
+                                    overtime = true;
+                                    break;
+                                }
+
                                 clear();
                                 used[index] = true;
                                 usedCount++;
@@ -669,6 +1090,14 @@ int main()
 
                                     printf("Game concluded, here are your stats:\n");
                                     printf("\nTotal words: %d", usedCount);
+
+                                    if (overtime) {
+                                        strcpy(reason, "You took longer than 5 seconds to write a word!");
+                                    }
+                                    else {
+                                        strcpy(reason, "You made a mistake!");
+                                    }
+                                    printf("\nLoss reasoning: %s", reason);
 
                                     if (usedCount > trialpb)
                                     {
@@ -719,6 +1148,8 @@ int main()
                             int wordCount = 0;
                             char input[50];
                             int mistakes = 0;
+                            char reason[100] = "";
+                            bool overtime = false;
 
                             while (wordCount < 250 && fgets(words[wordCount], sizeof(words[wordCount]), file)) {
                                 len = strlen(words[wordCount]);
@@ -735,13 +1166,16 @@ int main()
                             int usedCount = 0;
                             int averageTime = 0;
 
-                            printf("CATEGORY: General\n");
+                            printf("CATEGORY: General (extended)\n");
                             wait(customDelay);
                             printf("WORD AMOUNT: 50\n");
                             wait(customDelay);
-                            DWORD start = GetTickCount();
+                            printf("DIFFICULTY: Hard\n");
+                            wait(customDelay);
+                            DWORD start = GetTickCount64();
 
                             while (usedCount < 50) {
+                                DWORD countdownstart = GetTickCount64();
 
                                 int index;
                                 do {
@@ -752,6 +1186,13 @@ int main()
                                 printf("\n%s\n", words[index]);
 
                                 scanf("%49s", input);
+                                DWORD countdownend = GetTickCount64();
+
+                                if (countdownend - countdownstart >= 5000) {
+                                    overtime = true;
+                                    break;
+                                }
+
                                 clear();
                                 used[index] = true;
                                 usedCount++;
@@ -762,7 +1203,7 @@ int main()
                                 }
                             }
 
-                            DWORD end = GetTickCount();
+                            DWORD end = GetTickCount64();
                             DWORD elapsed = end - start;
                             DWORD avgTime = elapsed / 50;
 
@@ -778,14 +1219,22 @@ int main()
                             printf("\nTotal mistakes: %d\n", mistakes);
                             printf("Elapsed time: %.2f seconds", elapsed / 1000.0);
 
-                            if (elapsed != rankedpb && elapsed < rankedpb && mistakes == 0)
+                            if (mistakes == 0 && overtime == false)
                             {
-                                printf(" (NEW PERSONAL BEST!)\n");
-                                rankedpb = elapsed;
-                                saveData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier);
-                                printf("Current personal best: %.2f seconds", rankedpb / 1000.0);
+                                if (rankedpb == 0.000000 || elapsed > rankedpb)
+                                {
+                                    printf(" (NEW PERSONAL BEST!)\n");
+                                    rankedpb = elapsed;
+                                    saveData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier);
+                                    printf("Current personal best: %.2f seconds", rankedpb / 1000.0);
+                                }
+                                else
+                                {
+                                    printf("\nCurrent personal best: %.2f seconds", rankedpb / 1000.0);
+                                }
                             }
-                            else {
+                            else
+                            {
                                 printf("\nCurrent personal best: %.2f seconds", rankedpb / 1000.0);
                             }
 
@@ -802,7 +1251,7 @@ int main()
                             int eloLost = (eloGained * mistakes) / 3;
                             winstreakrank++;
 
-                            if (eloGained >= requirement) {
+                            if (eloGained >= requirement && overtime == false) {
                                 printf("\nGame status: WIN");
                                 printf("\nELO gained: %d", eloGained);
                                 if (winstreakrank > 0) {
@@ -810,7 +1259,7 @@ int main()
                                     printf(" + %.1fx winstreak boost!", boost);
                                     elo = (elo + eloGained) * boost;
                                     experience += (eloGained * 15) * boost;
-                                    printf("\nEXP gained: %d + %.1fx winstreak boost!", (eloGained * 15) * boost, boost);
+                                    printf("\nEXP gained: %f + %.1fx winstreak boost!", (eloGained * 15) * boost, boost);
                                 }
                                 else {
                                     elo = elo + eloGained;
@@ -828,6 +1277,13 @@ int main()
                             }
                             else {
                                 printf("\nGame status: LOSS");
+                                if (overtime) {
+                                    strcpy(reason, "You took longer than 5 seconds to write a word!");
+                                }
+                                else {
+                                    strcpy(reason, "You made too many mistakes!");
+                                }
+                                printf("\nLoss reasoning: %s", reason);
                                 printf("\nELO lost: %d", eloLost);
                                 if ((elo - eloLost) < 0) {
                                     elo = 0;
@@ -850,6 +1306,7 @@ int main()
                             printf("Invalid command. Exiting back to menu!\n\n");
                             continue;
                         }
+                        continue;
                     }
                 }
             }
@@ -858,3 +1315,4 @@ int main()
     saveData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier);
     return 0;
 }
+
