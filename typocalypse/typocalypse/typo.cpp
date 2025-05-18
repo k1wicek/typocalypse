@@ -274,6 +274,8 @@ int main()
         wait(customDelay);
         printf("SETTINGS - User settings!\n");
         wait(customDelay);
+        printf("CREDITS - Credits for this game!\n");
+        wait(customDelay);
         printf("QUIT - Quit the game :(\n");
         wait(customDelay);
         printf("Your command: ");
@@ -294,6 +296,22 @@ int main()
                 printf("\nQuitting the game. Goodbye!");
                 break;
             }
+            else if (strcmp(userChoice, "CREDITS") == 0) {
+                printf("\nCreator: Filip Le I1.C");
+                wait(customDelay);
+                printf("\nPlaytester: Martin Kosik I1.C");
+                wait(customDelay);
+
+                printf("\nType EXIT to exit back to menu: ");
+                scanf("%s", userChoice);
+
+                if (strcmp(userChoice, "EXIT") == 0) {
+                    printf("\nExiting back to menu!\n\n");
+                    clear();
+                    continue;
+                }
+            }
+
             else if (strcmp(userChoice, "SETTINGS") == 0) {
                 printf("\n1. CUSTOM DELAY: %lf sec (Delay between each message)", customDelay);
                 wait(customDelay);
