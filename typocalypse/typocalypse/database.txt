@@ -3,7 +3,7 @@ PLR_EXP:0
 PLR_LVL:1
 PLR_RANK:                                           Bronze
 PLR_RANK_ELO:0
-PLR_USERNAME:Player
+PLR_USERNAME:k1wicek
 PRESTIGE:0
 PB:0.000000
 TRIAL_PB:0

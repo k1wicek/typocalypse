@@ -2,8 +2,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
-#include <ctype.h>
-#include <math.h>
 #include <string.h>
 #include <windows.h>
 #include <stdbool.h>
@@ -102,6 +100,7 @@ void saveSettings(double* delay, int* wordAmount) {
     if (!file) {
         printf("Missing settings.txt file!\n");
         return;
+
     }
 
     fprintf(file, "CUSTOM_DELAY:%lf\n", *delay);
@@ -124,7 +123,6 @@ void saveCustomSettings(int* wordAmount, char* difficulty, char* name, int* time
 
     fclose(file);
 }
-
 void prestigeData(int* level, int* experience, int* plrlvl, int* elo, char* rank, char* name, int* prestige, double* pb, int* trialpb, double* rankedpb, int* winstreak, int* winstreakranked, int* highestwinstreak, int* highestwinstreakranked, int* rankTier) {
     FILE* file = fopen("database.txt", "w");
     if (!file) {
@@ -231,7 +229,7 @@ int main()
     char customCategoryName[50] = "";
     bool prestigable = false;
     bool customDelayTime = false;
-    size_t len;  
+    size_t len;
 
     char originalName[50];
     strcpy(originalName, name);
@@ -247,6 +245,8 @@ int main()
     if (playerLevel >= 5) {
         prestigable = true;
     }
+       
+    wait(customDelay);
 
     puts("\nooooooooooooo                                                      oooo                                           ");
     puts("8'   888   `8                                                      `888                                           ");
@@ -301,6 +301,8 @@ int main()
                 wait(customDelay);
                 printf("\nPlaytester: Martin Kosik I1.C");
                 wait(customDelay);
+                printf("\nPlaytester: Martin Petrak I1.C");
+                wait(customDelay);
 
                 printf("\nType EXIT to exit back to menu: ");
                 scanf("%s", userChoice);
@@ -320,6 +322,8 @@ int main()
                 printf("\n3. CHANGE USERNAME (Change your username)");
                 wait(customDelay);
                 printf("\n4. RESET TO DEFAULT SETTINGS (Reset everything to default settings, including username)");
+                wait(customDelay);
+                printf("\n5. QUIT SETTINGS");
                 wait(customDelay);
                 printf("\nType the number assigned to the setting to modify it: ");
                 scanf("%d", &userChoiceInt);
@@ -382,6 +386,11 @@ int main()
                         getPlayerName(name, originalName);
                         continue;
                 }
+                else if (userChoiceInt == 5) {
+                    printf("\nExiting back to settings. \n");
+                    clear();    
+                    continue;
+                }
             }
 
 
@@ -440,7 +449,6 @@ int main()
                                 peakwinstreak = 0;
                                 peakwinstreakrank = 0;
                                 rankTier = 1;
-
                                 prestigeData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier);
                                 printf("Successfully prestiged. Exiting back to menu!\n\n");
                                 continue;
@@ -584,7 +592,6 @@ int main()
                                 printf("Missing %s file! Exiting back to menu!\n\n", filename);
                                 continue;
                             }
-
 
                             len = strlen(userChoice);
                             if (len > 0 && userChoice[len - 1] == '\n') {
@@ -734,8 +741,6 @@ int main()
                             }
 
                             puts("\nExiting back to menu!\n\n");
-                            clear();
-                            continue;
                         }
                         else if (strcmp(userChoice, "CUSTOM") == 0) {
                             puts("\n\n  .oooooo.                            .                              ");

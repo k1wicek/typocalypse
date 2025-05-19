@@ -1,0 +1,53 @@
+velocity  
+acceleration  
+force  
+mass  
+energy  
+momentum  
+gravitational constant  
+friction  
+work  
+power  
+pressure  
+density  
+electric charge  
+electric field  
+magnetic field  
+potential energy  
+kinetic energy  
+wave  
+photon  
+entropy  
+temperature  
+thermal conductivity  
+specific heat  
+thermodynamics  
+heat  
+radiation  
+refraction  
+diffraction  
+interference  
+polarization  
+plasma  
+harmonic motion  
+elasticity  
+torque  
+inertia  
+angular momentum  
+gravity  
+centripetal force  
+centrifugal force  
+buoyancy  
+mass-energy equivalence  
+vacuum energy  
+dark matter  
+dark energy  
+nuclear fusion  
+nuclear fission  
+radioactivity  
+half-life  
+decay constant  
+elastic collision  
+inelastic collision  
+newton
+pascal
