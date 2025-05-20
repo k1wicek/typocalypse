@@ -1,46 +1,32 @@
-1.3 (May 19th 2025):
+1.4 (May 20th 2025):
 
 GENERAL:
-- Added a timer (10s) before game starts!
-- Added toggle for ASCII art
-- Ranked revamped!
-- Added CREDITS in Menu
-- Fixed few bugs where menu would print twice.
+- Fixed all bugs (hopefully) where the menu would either not print at all or print twice.
+- Added longer delay between words (0.1s > 0.25s) = This is to prevent lag when generating words.
+- Added Hardcore Mode
+- Added Speedrun Mode
+- Buffed Time Limit for Word (5s > 10s)
+- Added identificators for making personal bests (To get a PB, you must win with no mistakes and beat your previous PB if you had one.
+
+FREEPLAY:
+- Added 4 new categories: SPORT (Medium), MOVIES (Easy), COUNTRIES (Easy) + Letter
+- NEW SPECIAL CATEGORY: Letter = Gives you a random letter on the keyboard instead of whole words. Train your reflexes!
+- Removed difficult words from less difficult categories
+- Removed Winstreak boosts
 
 RANKED:
-- Added new tiers!
-- Revamped word count for ranked gamemode!
-- Default: 20, higher rank = higher word count
-- Buffed ELO loss amount
+- Removed Winstreak boosts
 
-SETTINGS:
-- Toggle off/on ASCII art!
-- Modify timer before game start!
+HARDCORE MODE:
+- Game too easy for you? Half your time limit for a word from 10s to 5s!
+- Gives you less time to type a word without being eliminated for overtime
+- Gain an extra 10 ELO in Ranked and 100 EXP if you win with Hardcore Mode ON!
+- Lose an additional 5 ELO and 50 EXP if you lose!
 
-BUGS:
-- Menu printing twice
-- Personal best not saving properly
+ONE LIFE MODE:
+- Game too easy and slow for you? Give yourself one life!
+- You will now have one life. Make a mistake, you are eliminated.
+- Gain an extra 10 ELO in Ranked and 100 EXP if you win with One Life ON!
+- Lose an additional 5 ELO and 50 EXP if you lose!
 
-CZ:
-
-1.3 (19. května 2025)
-OBECNÉ:
-- Přidán časovač (10 s) před začátkem hry!
-- Přidán přepínač pro ASCII art
-- Vylepšený hodnocený režim v Ranked módu
-- Přidány KREDITY v hlavním menu
-- Opraveno několik chyb, kdy se menu tiskla dvakrát.
-
-HODNOCENÉ HRY:
-- Přidány nové úrovně!
-- Upraven počet slov pro hodnocený herní režim!
-- Výchozí: 20, vyšší hodnocení = vyšší počet slov
-- Zvyšení množství ztráty ELO
-
-NASTAVENÍ:
-- Zapnout/vypnout ASCII art
-- Upravení časovače před začátkem hry!
-
-CHYBY:
-- Menu se tiskne dvakrát
-- Osobní record v RANKED a FREEPLAY se neukládá správně
+You can find these 2 gamemodes in SETTINGS and you can toggle them on or off to to your liking.

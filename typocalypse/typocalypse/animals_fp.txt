@@ -96,7 +96,6 @@ goldfish
 goose
 gopher
 gorilla
-grasshopper
 grouse
 guan
 guinea pig
@@ -107,7 +106,6 @@ hawk
 hedgehog
 heron
 herring
-hippopotamus
 hornet
 horse
 hound
@@ -123,7 +121,6 @@ jellyfish
 kangaroo
 kingfisher
 koala
-komodo dragon
 kudu
 lemur
 leopard
@@ -186,7 +183,6 @@ porpoise
 possum
 prairie dog
 prawn
-praying mantis
 pufferfish
 puma
 python
@@ -240,7 +236,6 @@ vulture
 wallaby
 walrus
 wasp
-water buffalo
 weasel
 whale
 wolf

@@ -1,0 +1,78 @@
+united states
+canada
+mexico
+brazil
+chile
+argentina
+colombia
+peru
+venezuela
+costa rica
+panama
+guatemala
+belize
+jamaica
+haiti
+dominican republic
+cuba
+bahamas
+barbados
+united kingdom
+ireland
+france
+germany
+italy
+spain
+portugal
+netherlands
+belgium
+switzerland
+austria
+denmark
+norway
+sweden
+finland
+iceland
+russia
+poland
+czech republic
+slovakia
+hungary
+romania
+bulgaria
+greece
+turkey
+egypt
+morocco
+algeria
+tunisia
+south africa
+kenya
+nigeria
+ghana
+ethiopia
+uganda
+tanzania
+angola
+zambia
+botswana
+mozambique
+madagascar
+australia
+new zealand
+china
+india
+japan
+south korea
+north korea
+thailand
+vietnam
+malaysia
+singapore
+indonesia
+philippines
+pakistan
+bangladesh
+nepal
+sri lanka
+maldives
