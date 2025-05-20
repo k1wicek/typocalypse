@@ -1,5 +1,5 @@
 GAME_LEVEL:1
-PLR_EXP:-30
+PLR_EXP:-5
 PLR_LVL:5
 PLR_RANK:                                           Copper
 PLR_RANK_ELO:0

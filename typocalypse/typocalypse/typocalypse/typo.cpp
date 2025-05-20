@@ -609,7 +609,7 @@ int main()
                             else {
                                 puts("\n\nFREEPLAY\n\n");
                             }
-                            printf("EASY DIFFICULTY:\n\nANIMALS (easy)\nHOLIDAY (easy)\nFOOD (easy)\nCOUNTRIES (easy)\nMOVIES (easy)\n\nMEDIUM DIFFICULTY:\n\nSPORTS (medium)\nGENERAL (medium)\nGAMING (medium)\n\nHARD DIFFICULTY:\n\nMATHEMATICS (hard)\nPROGRAMMING (hard)\n\nINSANE DIFFICULTY:\n\nCHEMISTRY (insane)\nPHYSICS (insane)\n\nEXTREME DIFFICULTY:\n\nNETWORKING (extreme)\nSOFTWARE (extreme)\n\nNEAR IMPOSSIBLE DIFFICULTY:\n\nTOP (near-impossible)\n\nOFF-TOPIC:\n\nBRAINROT (lobotomy)\nGIBBERISH (nonsensical)\n");
+                            printf("EASY DIFFICULTY:\n\nANIMALS (easy)\nHOLIDAY (easy)\nFOOD (easy)\nCOUNTRIES (easy)\nMOVIES (easy)\n\nMEDIUM DIFFICULTY:\n\nSPORTS (medium)\nGENERAL (medium)\nGAMING (medium)\n\nHARD DIFFICULTY:\n\nGENERAL EXTENDED (hard)\nMATHEMATICS (hard)\nPROGRAMMING (hard)\n\nINSANE DIFFICULTY:\n\nCHEMISTRY (insane)\nPHYSICS (insane)\n\nEXTREME DIFFICULTY:\n\nNETWORKING (extreme)\nSOFTWARE (extreme)\n\nNEAR IMPOSSIBLE DIFFICULTY:\n\nTOP (near-impossible)\n\nOFF-TOPIC:\n\nBRAINROT (lobotomy)\nGIBBERISH (nonsensical)\n");
                             printf("Select your category and play: ");
 
                             if (fgets(userChoice, sizeof(userChoice), stdin) == NULL) {
@@ -710,6 +710,11 @@ int main()
                                 strcpy(filename, "gibberish.txt");
                                 strcpy(categoryName, "Gibberish");
                                 strcpy(difficulty, "Nonsensical");
+                            }
+                            else if (strcmp(userChoice, "GENERAL EXTENDED") == 0) {
+                                strcpy(filename, "ranked.txt");
+                                strcpy(categoryName, "General (extended)");
+                                strcpy(difficulty, "Hard");
                             }
                             else {
                                 printf("Category not found! Exiting back to menu!\n\n");                               
@@ -959,7 +964,6 @@ int main()
                                 }
 
                                 printf("\nLoss reason: %s", reason);
-                                printf("\nTheoretical ELO lost: %d", eloLost);
                                 winstreak = 0;
                                 printf("\nCurrent Freeplay winstreak: %d", winstreak);
                                 printf("\nHighest Freeplay winstreak: %d", peakwinstreak);

@@ -23,3 +23,10 @@ FREEPLAY:
 BUGS:
 - Menu sometimes does not print until user input or prints twice
 - Ranked does not save ranks, instantly resets to Copper when program exits
+
+1.41:
+
+- Added General (extended) as a category in Freeplay, same category used in Ranked
+- Fixed repeating Theoretical ELO Loss in Freeplay
+- Fixed accuracy percentage
+- Fixed average time calculation
