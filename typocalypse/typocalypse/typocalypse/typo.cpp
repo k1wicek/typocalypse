@@ -17,7 +17,7 @@ void clear()
     while (getchar() != '\n');
 }
 
-void loadData(int* level, int* experience, int* plrlvl, int* elo, const char* rank, char* name, int* prestige, double* pb, int* trialpb, double* rankedpb, int* winstreak, int* winstreakranked, int* highestwinstreak, int* highestwinstreakranked, int* rankTier) {
+void loadData(int* level, int* experience, int* plrlvl, int* elo, char* rank, char* name, int* prestige, double* pb, int* trialpb, double* rankedpb, int* winstreak, int* winstreakranked, int* highestwinstreak, int* highestwinstreakranked, int* rankTier) {
     FILE* file = fopen("database.txt", "r");
     if (!file) {
         printf("Missing database.txt file!\n");
@@ -27,8 +27,8 @@ void loadData(int* level, int* experience, int* plrlvl, int* elo, const char* ra
     fscanf(file, "GAME_LEVEL:%d\n", level);
     fscanf(file, "PLR_EXP:%d\n", experience);
     fscanf(file, "PLR_LVL:%d\n", plrlvl);
-    fscanf(file, "PLR_RANK:%49s\n", rank);
     fscanf(file, "PLR_RANK_ELO:%d\n", elo);
+    fscanf(file, "PLR_RANK:%49s\n", rank);
     fscanf(file, "PLR_USERNAME:%s\n", name);
     fscanf(file, "PRESTIGE:%d\n", prestige);
     fscanf(file, "PB:%lf\n", pb);
@@ -85,8 +85,8 @@ void saveData(int* level, int* experience, int* plrlvl, int* elo, const char* ra
     fprintf(file, "GAME_LEVEL:%d\n", *level);
     fprintf(file, "PLR_EXP:%d\n", *experience);
     fprintf(file, "PLR_LVL:%d\n", *plrlvl);
-    fprintf(file, "PLR_RANK:%49s\n", rank);
     fprintf(file, "PLR_RANK_ELO:%d\n", *elo);
+    fprintf(file, "PLR_RANK:%49s\n", rank);
     fprintf(file, "PLR_USERNAME:%s\n", name);
     fprintf(file, "PRESTIGE:%d\n", *prestige);
     fprintf(file, "PB:%lf\n", *pb);
@@ -784,7 +784,7 @@ int main()
                                 wait(1);
                             }
 
-                            printf("\nGame started! Quickly type the word below in less than 5 seconds!\n\n");
+                            printf("\nGame started! Quickly type the word below in less than %d seconds!\n\n", WordTimer);
 
                             DWORD start = GetTickCount64();                           
 
@@ -954,7 +954,7 @@ int main()
                                     break;
                                 }
                                 if (overtime) {
-                                    strcpy(reason, "You took longer than 5 seconds to write a word!");
+                                    strcpy(reason, "You took longer than the allowed time to write a word!");
                                 }
                                 else if (HardcoreOn == 0 && mistakes > 0) {
                                     strcpy(reason, "You made too many mistakes!");
@@ -1013,7 +1013,7 @@ int main()
                                 wait(customDelay);
                                 printf("\n3. Custom category name: %s", customCategoryName);
                                 wait(customDelay);
-                                printf("\n4. Custom time limit for a word: %d sec", customTimeLimit);
+                                printf("\n4. Custom time limit for a word: %d seconds", customTimeLimit);
                                 wait(customDelay);
                                 printf("\n5. Wipe all data from the file");
                                 wait(customDelay);
@@ -1165,7 +1165,7 @@ int main()
                                 wait(customDelay);
                                 printf("DIFFICULTY: %s\n", customDifficulty);
                                 wait(customDelay);
-                                printf("TIME LIMIT FOR A WORD: %d\n", customTimeLimit);
+                                printf("TIME LIMIT FOR A WORD: %d seconds\n", customTimeLimit);
                                 wait(customDelay);
                                 printf("(All of these settings are modifiable!)\n");
                                 wait(customDelay);
@@ -1334,7 +1334,7 @@ int main()
                             wait(customDelay);
                             printf("DIFFICULTY: Hard\n");
                             wait(customDelay);
-                            printf("TIME LIMIT FOR A WORD: %d\n", WordTimer);
+                            printf("TIME LIMIT FOR A WORD: %d seconds\n", WordTimer);
                             wait(customDelay);
                             if (SpeedrunOn == 1 || HardcoreOn == 1) {
                                 printf("MODS:\n\n");
@@ -1356,7 +1356,7 @@ int main()
                                 wait(1);
                             }
 
-                            printf("\nGame started! Quickly type the word below in less than 5 seconds!\n\n");
+                            printf("\nGame started! Quickly type the word below in less than %d seconds!\n\n", WordTimer);
 
                             while (true) {
                                 DWORD countdownstart = GetTickCount64();
@@ -1382,7 +1382,7 @@ int main()
                                 usedCount++;
                                 wait(0.1);
 
-                                if (strcmp(input, words[index]) != 0) {
+                                if (strcmp(input, words[index]) != 0 || overtime == true) {
 
                                     if (ASCII == 1) {
                                         puts("\n\n  .oooooo.                                   oooo                        o8o                       ");
@@ -1401,7 +1401,7 @@ int main()
                                     printf("\nTotal words: %d", usedCount);
 
                                     if (overtime) {
-                                        strcpy(reason, "You took longer than 5 seconds to write a word!");
+                                        strcpy(reason, "You took longer than the allowed time to write a word!");
                                     }
                                     else {
                                         strcpy(reason, "You made a mistake!");
@@ -1526,7 +1526,7 @@ int main()
                                 wait(1);
                             }
 
-                            printf("\nGame started! Quickly type the word below in less than 5 seconds!\n\n");
+                            printf("\nGame started! Quickly type the word below in less than %d seconds!\n\n", WordTimer);
 
                             DWORD start = GetTickCount64();
 
@@ -1669,7 +1669,7 @@ int main()
                             else {
                                 printf("\nGame status: LOSS");
                                 if (overtime) {
-                                    strcpy(reason, "You took longer than 5 seconds to write a word!");
+                                    strcpy(reason, "You took longer than the allowed time to write a word!");
                                 }
                                 else if (HardcoreOn == 0 && mistakes > 0) {
                                     strcpy(reason, "You made too many mistakes!");
@@ -1728,6 +1728,7 @@ int main()
                             printf("\nCurrent rank: %s %d | %d/100ELO\n\n", rankedLadder[rankInt], rankTier, elo);
                             saveData(&level, &experience, &playerLevel, &elo, rankedLadder[rankInt], name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier);
                             puts("\nExiting back to menu!\n\n");
+                            clear();
                         }
                         else {
                             printf("Invalid command. Exiting back to menu!\n\n");

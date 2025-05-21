@@ -1,4 +1,10 @@
 {
-  "ExpandedNodes": [],
+  "ExpandedNodes": [
+    "",
+    "\\typocalypse",
+    "\\typocalypse\\typocalypse",
+    "\\typocalypse\\typocalypse\\typocalypse"
+  ],
+  "SelectedNode": "\\typocalypse\\typocalypse\\typocalypse\\typo.cpp",
   "PreviewInSolutionExplorer": false
 }
