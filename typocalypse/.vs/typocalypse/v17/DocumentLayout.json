@@ -1,10 +1,10 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\Mini Mersher\\typocalypse\\typocalypse\\",
+  "WorkspaceRootPath": "D:\\Users\\lekien\\typocalypse\\typocalypse\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{C5367918-46F4-4760-8045-D0464C22E45A}|typocalypse\\typocalypse.vcxproj|C:\\Users\\Mini Mersher\\typocalypse\\typocalypse\\typocalypse\\typo.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{C5367918-46F4-4760-8045-D0464C22E45A}|typocalypse\\typocalypse.vcxproj|solutionrelative:typocalypse\\typo.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Users\\lekien\\typocalypse\\typocalypse\\typocalypse\\typo.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:typocalypse\\typo.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
   ],
   "DocumentGroupContainers": [
@@ -14,19 +14,27 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Bookmark",
               "Name": "ST:128:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
             },
             {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "typo.cpp",
-              "DocumentMoniker": "C:\\Users\\Mini Mersher\\typocalypse\\typocalypse\\typocalypse\\typo.cpp",
+              "DocumentMoniker": "D:\\Users\\lekien\\typocalypse\\typocalypse\\typocalypse\\typo.cpp",
               "RelativeDocumentMoniker": "typocalypse\\typo.cpp",
-              "ToolTip": "C:\\Users\\Mini Mersher\\typocalypse\\typocalypse\\typocalypse\\typo.cpp",
+              "ToolTip": "D:\\Users\\lekien\\typocalypse\\typocalypse\\typocalypse\\typo.cpp",
               "RelativeToolTip": "typocalypse\\typo.cpp",
               "ViewState": "AgIAADAAAAAAAAAAAAAAADcAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",

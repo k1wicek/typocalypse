@@ -3,7 +3,8 @@
     "",
     "\\typocalypse",
     "\\typocalypse\\typocalypse",
-    "\\typocalypse\\typocalypse\\typocalypse"
+    "\\typocalypse\\typocalypse\\typocalypse",
+    "\\typocalypse\\x64"
   ],
   "SelectedNode": "\\typocalypse\\typocalypse\\typocalypse\\typo.cpp",
   "PreviewInSolutionExplorer": false
