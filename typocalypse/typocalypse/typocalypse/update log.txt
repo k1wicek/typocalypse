@@ -1,32 +1,3 @@
-1.4 (May 20th 2025):
-GENERAL:
-- Buffed time limit for word (5s > 10s)
-- Added 2 new MODS: Speedrun Mode, Hardcore Mode
-- Added 4 new categories: Sports, Movies, Letters, Countries
-- Lengthened delay between words (0.1s > 0.25s)
-
-RANKED:
-- Removed winstreak boost
-- Fixing bug where rank does not store properly
-
-NEW MODS:
-- Speedrun Mode: Bring the old classic timer back from 10s to 5s.
-- Hardcore Mode: Give yourself a single life in all modes.
-
-- These mods give an extra 10 ELO and 50 EXP each for a win, but deduct 10 ELO and 50EXP each for a loss.
-- These mods are NOT mandatory, the player can choose to toggle them on or off in SETTINGS.
-
-FREEPLAY:
-- Added 4 new Freeplay categories: Sports, Movies, Letters, Countries
-- Nerfed few categories where there were hard words
-
-BUGS:
-- Menu sometimes does not print until user input or prints twice
-- Ranked does not save ranks, instantly resets to Copper when program exits
-
-1.41:
-
-- Added General (extended) as a category in Freeplay, same category used in Ranked
-- Fixed repeating Theoretical ELO Loss in Freeplay
-- Fixed accuracy percentage
-- Fixed average time calculation
+Typocalypse Update 1.4.4:
+- Code optimization
+- Ranked has been temporarily disabled due to a bug

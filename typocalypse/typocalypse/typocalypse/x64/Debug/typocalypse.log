@@ -1,18 +1,12 @@
 ﻿  typo.cpp
-D:\Users\lekien\typocalypse\typocalypse\typocalypse\typocalypse\typo.cpp(499,75): warning C4244: argument: double se převádí na int; může dojít ke ztrátě dat.
-D:\Users\lekien\typocalypse\typocalypse\typocalypse\typocalypse\typo.cpp(788,91): warning C4244: argument: double se převádí na int; může dojít ke ztrátě dat.
-D:\Users\lekien\typocalypse\typocalypse\typocalypse\typocalypse\typo.cpp(876,74): warning C4244: argument: double se převádí na int; může dojít ke ztrátě dat.
-D:\Users\lekien\typocalypse\typocalypse\typocalypse\typocalypse\typo.cpp(878,54): warning C4244: inicializování: ULONGLONG se převádí na DWORD; může dojít ke ztrátě dat.
-D:\Users\lekien\typocalypse\typocalypse\typocalypse\typocalypse\typo.cpp(889,52): warning C4244: inicializování: ULONGLONG se převádí na DWORD; může dojít ke ztrátě dat.
-D:\Users\lekien\typocalypse\typocalypse\typocalypse\typocalypse\typo.cpp(891,67): warning C4018: >=: signed/unsigned – neshoda
-D:\Users\lekien\typocalypse\typocalypse\typocalypse\typocalypse\typo.cpp(1020,80): warning C4244: argument: double se převádí na int; může dojít ke ztrátě dat.
-D:\Users\lekien\typocalypse\typocalypse\typocalypse\typocalypse\typo.cpp(1152,16): warning C4244: argument: double se převádí na DWORD; může dojít ke ztrátě dat.
-D:\Users\lekien\typocalypse\typocalypse\typocalypse\typocalypse\typo.cpp(1312,20): warning C4267: inicializování: Převod z: size_t na: int, může dojít ke ztrátě dat.
-D:\Users\lekien\typocalypse\typocalypse\typocalypse\typocalypse\typo.cpp(1427,16): warning C4477: printf: Formátovací řetězec %s vyžaduje argument typu char *, ale variadický argument 1 má typ int.
-D:\Users\lekien\typocalypse\typocalypse\typocalypse\typocalypse\typo.cpp(1427,16): warning C4313: printf: %s ve formátovacím řetězci je v konfliktu s argumentem 1 typu int
-D:\Users\lekien\typocalypse\typocalypse\typocalypse\typocalypse\typo.cpp(1462,17): warning C4244: inicializování: ULONGLONG se převádí na DWORD; může dojít ke ztrátě dat.
-D:\Users\lekien\typocalypse\typocalypse\typocalypse\typocalypse\typo.cpp(1467,30): warning C4244: inicializování: ULONGLONG se převádí na DWORD; může dojít ke ztrátě dat.
-D:\Users\lekien\typocalypse\typocalypse\typocalypse\typocalypse\typo.cpp(1477,28): warning C4244: inicializování: ULONGLONG se převádí na DWORD; může dojít ke ztrátě dat.
-D:\Users\lekien\typocalypse\typocalypse\typocalypse\typocalypse\typo.cpp(1479,43): warning C4018: >=: signed/unsigned – neshoda
-D:\Users\lekien\typocalypse\typocalypse\typocalypse\typocalypse\typo.cpp(1501,15): warning C4244: inicializování: ULONGLONG se převádí na DWORD; může dojít ke ztrátě dat.
-  typocalypse.vcxproj -> D:\Users\lekien\typocalypse\typocalypse\typocalypse\x64\Debug\typocalypse.exe
+C:\Users\Mini Mersher\typocalypse\typocalypse\typocalypse\typocalypse\typo.cpp(479,75): warning C4244: 'argument': conversion from 'double' to 'int', possible loss of data
+C:\Users\Mini Mersher\typocalypse\typocalypse\typocalypse\typocalypse\typo.cpp(765,91): warning C4244: 'argument': conversion from 'double' to 'int', possible loss of data
+C:\Users\Mini Mersher\typocalypse\typocalypse\typocalypse\typocalypse\typo.cpp(850,75): warning C4244: 'argument': conversion from 'double' to 'int', possible loss of data
+C:\Users\Mini Mersher\typocalypse\typocalypse\typocalypse\typocalypse\typo.cpp(933,80): warning C4244: 'argument': conversion from 'double' to 'int', possible loss of data
+C:\Users\Mini Mersher\typocalypse\typocalypse\typocalypse\typocalypse\typo.cpp(1050,16): warning C4244: 'argument': conversion from 'double' to 'DWORD', possible loss of data
+C:\Users\Mini Mersher\typocalypse\typocalypse\typocalypse\typocalypse\typo.cpp(1210,20): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
+C:\Users\Mini Mersher\typocalypse\typocalypse\typocalypse\typocalypse\typo.cpp(1359,17): warning C4244: 'initializing': conversion from 'ULONGLONG' to 'DWORD', possible loss of data
+C:\Users\Mini Mersher\typocalypse\typocalypse\typocalypse\typocalypse\typo.cpp(1375,30): warning C4244: 'initializing': conversion from 'ULONGLONG' to 'DWORD', possible loss of data
+C:\Users\Mini Mersher\typocalypse\typocalypse\typocalypse\typocalypse\typo.cpp(1377,28): warning C4244: 'initializing': conversion from 'ULONGLONG' to 'DWORD', possible loss of data
+C:\Users\Mini Mersher\typocalypse\typocalypse\typocalypse\typocalypse\typo.cpp(1401,15): warning C4244: 'initializing': conversion from 'ULONGLONG' to 'DWORD', possible loss of data
+  typocalypse.vcxproj -> C:\Users\Mini Mersher\typocalypse\typocalypse\typocalypse\x64\Debug\typocalypse.exe

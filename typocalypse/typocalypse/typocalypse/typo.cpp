@@ -22,20 +22,21 @@ void checkElo(int* elo, int* rankInt, int* rankTier, const char* rankedLadder[],
 void checkLvl(int* lvl, int* experience);
 void intro(char* name, char* originalName, bool newUser, int playerLevel, bool prestigable, int HardcoreOn, char* HardcoreState, char* HardcoreMsg, int SpeedrunOn, char* SpeedrunState, char* SpeedrunMsg, int WordTimer, int ASCII, char* ASCIIstate);
 void gameCountdown(char* categoryName, double customDelay, int wordAmount, char* difficulty, int WordTimer, int SpeedrunOn, int HardcoreOn, char* HardcoreState, char* SpeedrunState, int timeCountdown, bool trialGamemode);
-void printWords(int usedCount, int wordCount, char* difficulty, int customDelay, bool used[250], char words[250][50], char* input, bool overtime, int mistakes, bool hardcoreDeath, int HardcoreOn, int ASCII, double rankedpb, int level, int experience, int playerLevel, int elo, char* rank, char* name, int prestige, double pb, int trialpb, int winstreak, int peakwinstreak, int winstreakrank, int peakwinstreakrank, int rankTier, bool trialGamemode, int WordTimer);
+void printWords(int usedCount, int wordCount, char* difficulty, int customDelay, bool used[250], char words[250][50], char* input, bool* overtime, int* mistakes, bool* hardcoreDeath, int HardcoreOn, int ASCII, double* rankedpb, int level, int experience, int playerLevel, int elo, char* rank, char* name, int prestige, double* pb, int* trialpb, int winstreak, int peakwinstreak, int winstreakrank, int peakwinstreakrank, int rankTier, bool trialGamemode, int WordTimer, bool rankedGamemode);
+void loseGame(bool overtime, char* reason, int mistakes, int HardcoreOn, bool trialGamemode);
+void toggleOff(int value, char* valueName, int SpeedrunOn, int HardcoreOn, char* speedrunState, char* hardcoreState, bool speed, bool hard, double customDelay, int wordAmount, int timeCountdown, int ASCII);
+void toggleOn(int value, char* valueName, int SpeedrunOn, int HardcoreOn, char* speedrunState, char* hardcoreState, bool speed, bool hard, double customDelay, int wordAmount, int timeCountdown, int ASCII);
+void trimNewline(char* userChoice);
 
 int main()
 {
     const char* rankedLadder[] = { "Copper", "Iron", "Bronze", "Silver", "Gold", "Platinum", "Emerald", "Sapphire", "Diamond", "Mythic", "Obsidian", "Legendary", "Eternal", "Transcendant", "Grandmaster" };
     double customDelay = 0.000000, pb = 0.000000, rankedpb = 0.00000010;
     int level = 1, experience = 0, customTimeLimit = 5, playerLevel = 1, elo = 0, prestige = 0, wordAmount = 25, wordAmountCustom = 0, rankTier = 1, rankInt = 0, trialpb = 0, winstreak = 0, winstreakrank = 0, peakwinstreak = 0, peakwinstreakrank = 0, userChoiceInt = 0, timeCountdown = 10, ASCII = 1, HardcoreOn = 0, WordTimer = 5, maxRank = sizeof(rankedLadder) / sizeof(rankedLadder[0]) - 1, SpeedrunOn = 0;
-    char rank[50] = "", ASCIIstate[50] = "", name[50] = "", HardcoreState[50] = "", userChoice[50] = "", customDifficulty[500] = "", customCategoryName[500] = "", HardcoreMsg[500] = "", SpeedrunState[50] = "", SpeedrunMsg[500] = "";
-    bool prestigable = false, customDelayTime = false, newUser = false, trialGamemode = false;
-    size_t len;
-    
-    char originalName[50];
+    char rank[50] = "", ASCIIstate[50] = "", name[50] = "", HardcoreState[50] = "", userChoice[50] = "", customDifficulty[500] = "", customCategoryName[500] = "", HardcoreMsg[500] = "", SpeedrunState[50] = "", SpeedrunMsg[500] = "", ValueName[50], originalName[50];
+    bool prestigable = false, customDelayTime = false, newUser = false, trialGamemode = false, speed = false, hard = false, rankedGamemode = false;
+    size_t len; 
     strcpy(originalName, name);
-
     loadData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier);
     loadSettings(&customDelay, &wordAmount, &timeCountdown, &ASCII, &SpeedrunOn, &HardcoreOn);
     saveData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier);
@@ -61,11 +62,7 @@ int main()
         }
 
         else {
-            len = strlen(userChoice);
-            if (len > 0 && userChoice[len - 1] == '\n') {
-                userChoice[len - 1] = '\0';
-                len--;
-            }
+            trimNewline(userChoice);
 
             if (strcmp(userChoice, "QUIT") == 0) {
                 printf("\nQuitting the game. Goodbye!");
@@ -151,14 +148,12 @@ int main()
                 case 4: {
                     switch (ASCII) {
                     case 1:
-                        puts("Successfully toggled ASCII ART off. To toggle back on, go to settings and repeat the setting.\n\n");
-                        ASCII = 0;
-                        clear();
+                        strcpy(ValueName, "ASCII Art");
+                        toggleOff(ASCII, ValueName, SpeedrunOn, HardcoreOn, SpeedrunState, HardcoreState, speed, hard, customDelay, wordAmount, timeCountdown, ASCII);
                         break;
                     case 0:
-                        puts("Successfully toggled ASCII ART on. To toggle back off, go to settings and repeat the setting.\n\n");
-                        ASCII = 1;
-                        clear();
+                        strcpy(ValueName, "ASCII Art");
+                        toggleOn(ASCII, ValueName, SpeedrunOn, HardcoreOn, SpeedrunState, HardcoreState, speed, hard, customDelay, wordAmount, timeCountdown, ASCII);
                         break;
                     }
                     saveSettings(&customDelay, &wordAmount, &timeCountdown, &ASCII, &SpeedrunOn, &HardcoreOn);
@@ -167,37 +162,31 @@ int main()
                 case 5: {
                     switch (SpeedrunOn) {
                     case 1:
-                        puts("Successfully toggled Speedrun Mode off. To toggle back on, go to settings and repeat the setting.\n\n");
-                        SpeedrunOn = 0;
-                        (strcpy(SpeedrunState, "OFF"));
-                        clear();
+                        speed = true;
+                        strcpy(ValueName, "Speedrun Mode");
+                        toggleOff(SpeedrunOn, ValueName, SpeedrunOn, HardcoreOn, SpeedrunState, HardcoreState, speed, hard, customDelay, wordAmount, timeCountdown, ASCII);
                         break;
                     case 0:
-                        puts("Successfully toggled Speedrun Mode on. To toggle back off, go to settings and repeat the setting.\n\n");
-                        (strcpy(SpeedrunState, "ON"));
-                        SpeedrunOn = 1;
-                        clear();
+                        speed = true;
+                        strcpy(ValueName, "Speedrun Mode");
+                        toggleOn(SpeedrunOn, ValueName, SpeedrunOn, HardcoreOn, SpeedrunState, HardcoreState, speed, hard, customDelay, wordAmount, timeCountdown, ASCII);
                         break;
                     }
-                    saveSettings(&customDelay, &wordAmount, &timeCountdown, &ASCII, &SpeedrunOn, &HardcoreOn);
                     break;
                 }
                 case 6: {
                     switch (HardcoreOn) {
                     case 1:
-                        puts("Successfully toggled Hardcore Mode off. To toggle back on, go to settings and repeat the setting.\n\n");
-                        HardcoreOn = 0;
-                        (strcpy(HardcoreState, "OFF"));
-                        clear();
+                        hard = true;
+                        strcpy(ValueName, "Hardcore Mode");
+                        toggleOff(HardcoreOn, ValueName, SpeedrunOn, HardcoreOn, SpeedrunState, HardcoreState, speed, hard, customDelay, wordAmount, timeCountdown, ASCII);
                         break;
                     case 0:
-                        puts("Successfully toggled Hardcore Mode on. To toggle back off, go to settings and repeat the setting.\n\n");
-                        HardcoreOn = 1;
-                        (strcpy(HardcoreState, "ON"));
-                        clear();
+                        hard = true;
+                        strcpy(ValueName, "Hardcore Mode");
+                        toggleOn(HardcoreOn, ValueName, SpeedrunOn, HardcoreOn, SpeedrunState, HardcoreState, speed, hard, customDelay, wordAmount, timeCountdown, ASCII);
                         break;
                     }
-                    saveSettings(&customDelay, &wordAmount, &timeCountdown, &ASCII, &SpeedrunOn, &HardcoreOn);
                     break;
                 }
                 case 7: {
@@ -263,13 +252,12 @@ int main()
 
                     if (fgets(userChoice, sizeof(userChoice), stdin) == NULL) {
                         printf("Input error. Exiting back to menu!\n\n");
-                        clear();
+                        trimNewline(userChoice);
                         continue;
                     }
-                    len = strlen(userChoice);
-                    if (len > 0 && userChoice[len - 1] == '\n') {
-                        userChoice[len - 1] = '\0';
-                    }
+
+                    trimNewline(userChoice);
+
                     if (strcmp(userChoice, "EXIT") == 0) {
                         puts("Exiting back to menu!\n\n");
                         continue;
@@ -278,7 +266,7 @@ int main()
                         printf("Are you sure? Type PRESTIGE again to confirm: ");
                         if (fgets(userChoice, sizeof(userChoice), stdin) == NULL) {
                             printf("Input error. Exiting back to menu!\n\n");
-                            clear();
+                            trimNewline(userChoice);
                             continue;
                         }
                         len = strlen(userChoice);
@@ -325,24 +313,21 @@ int main()
                     wait(customDelay);
                     printf("TRIAL - Infinitely play until you make a mistake!\n");
                     wait(customDelay);
-                    printf("RANKED - Climb up the rank ladder and prove you are the best!\n");
+                    printf("RANKED - Climb up the rank ladder and prove you are the best! (TEMPORARILY DISABLED)\n");
                     wait(customDelay);
                     printf("CUSTOM - Add your own custom words and play with them!\n");
                     wait(customDelay);
                     printf("Your command: ");
+                    memset(userChoice, 0, sizeof(userChoice));
 
                     if (fgets(userChoice, sizeof(userChoice), stdin) == NULL) {
                         printf("Input error, try again.\n\n");
-                        clear();
+                        trimNewline(userChoice);
                         continue;
                     }
 
                     else {
-                        len = strlen(userChoice);
-                        if (len > 0 && userChoice[len - 1] == '\n') {
-                            userChoice[len - 1] = '\0';
-                        }
-
+                        trimNewline(userChoice);
                         if (strcmp(userChoice, "FREEPLAY") == 0) {
                             if (ASCII == 1) {
                                 puts("\n\noooooooooooo                                         oooo                       ");
@@ -363,13 +348,11 @@ int main()
 
                             if (fgets(userChoice, sizeof(userChoice), stdin) == NULL) {
                                 printf("Input error, try again.\n");
-                                clear();
+                                trimNewline(userChoice);
                                 continue;
                             }
-                            len = strlen(userChoice);
-                            if (len > 0 && userChoice[len - 1] == '\n') {
-                                userChoice[len - 1] = '\0';
-                            }
+
+                            trimNewline(userChoice);
 
                             char filename[64] = "", categoryName[64] = "", difficulty[64] = "";
 
@@ -474,10 +457,7 @@ int main()
                                 continue;
                             }
 
-                            len = strlen(userChoice);
-                            if (len > 0 && userChoice[len - 1] == '\n') {
-                                userChoice[len - 1] = '\0';
-                            }
+                            trimNewline(userChoice);
 
                             char words[250][50], input[50], reason[100] = "";
                             bool used[250] = { false }, overtime = false, hardcoreDeath = false;
@@ -496,7 +476,7 @@ int main()
                             srand((unsigned int)time(NULL));
 
                             gameCountdown(categoryName, customDelay, wordAmount, difficulty, WordTimer, SpeedrunOn, HardcoreOn, HardcoreState, SpeedrunState, timeCountdown, trialGamemode);
-                            printWords(usedCount, wordAmount, difficulty, customDelay, used, words, input, overtime, mistakes, hardcoreDeath, HardcoreOn, ASCII, rankedpb, level, experience, playerLevel, elo, rank, name, prestige, pb, trialpb, winstreak, peakwinstreak, winstreakrank, peakwinstreakrank, rankTier, trialGamemode, WordTimer);
+                            printWords(usedCount, wordAmount, difficulty, customDelay, used, words, input, &overtime, &mistakes, &hardcoreDeath, HardcoreOn, ASCII, &rankedpb, level, experience, playerLevel, elo, rank, name, prestige, &pb, &trialpb, winstreak, peakwinstreak, winstreakrank, peakwinstreakrank, rankTier, trialGamemode, WordTimer, rankedGamemode);
 
                             int eloGained = (wordAmount - mistakes);
                             double requirement = 0.7 * wordAmount;
@@ -611,6 +591,8 @@ int main()
                                 puts("\n\nCUSTOM\n\n");
                             }
 
+                            trimNewline(userChoice);
+
                             printf("WRITE - Edit and add your own words!\nPLAY - Play your own custom category!\nSETTINGS - Modify the category name, difficulty and word amount!\n\n");
                             wait(customDelay);
                             printf("Select if you want to edit the file or play it: ");
@@ -619,11 +601,6 @@ int main()
                                 printf("Input error, try again.\n");
                                 clear();
                                 continue;
-                            }
-
-                            size_t len = strlen(userChoice);
-                            if (len > 0 && userChoice[len - 1] == '\n') {
-                                userChoice[len - 1] = '\0';
                             }
 
                             char filename[64] = "custom.txt";
@@ -785,7 +762,7 @@ int main()
                                 char reason[100] = "";
 
                                 gameCountdown(customCategoryName, customDelay, wordAmountCustom, customDifficulty, customTimeLimit, SpeedrunOn, HardcoreOn, HardcoreState, SpeedrunState, timeCountdown, trialGamemode);
-                                printWords(usedCount, wordAmountCustom, customDifficulty, customDelay, used, words, input, overtime, mistakes, hardcoreDeath, HardcoreOn, ASCII, rankedpb, level, experience, playerLevel, elo, rank, name, prestige, pb, trialpb, winstreak, peakwinstreak, winstreakrank, peakwinstreakrank, rankTier, trialGamemode, customTimeLimit);
+                                printWords(usedCount, wordAmountCustom, customDifficulty, customDelay, used, words, input, &overtime, &mistakes, &hardcoreDeath, HardcoreOn, ASCII, &rankedpb, level, experience, playerLevel, elo, rank, name, prestige, &pb, &trialpb, winstreak, peakwinstreak, winstreakrank, peakwinstreakrank, rankTier, trialGamemode, WordTimer, rankedGamemode);
 
                                 int eloGained = (wordAmountCustom - mistakes);
                                 double requirement = 0.7 * wordAmountCustom;
@@ -840,17 +817,14 @@ int main()
                             else {
                                 puts("\n\nTRIAL\n\n");
                             }
+
                             FILE* file = fopen("trial.txt", "r");
                             if (!file) {
                                 printf("Missing trial.txt file. Exiting back to menu!");
                                 continue;
                             }
 
-
-                            len = strlen(userChoice);
-                            if (len > 0 && userChoice[len - 1] == '\n') {
-                                userChoice[len - 1] = '\0';
-                            }
+                            trimNewline(userChoice);
 
                             char words[250][50], categoryName[50], difficulty[50], input[50], reason[100] = "";
                             bool used[250] = { false }, overtime = false, hardcoreDeath = false;
@@ -873,66 +847,7 @@ int main()
                             strcpy(difficulty, "Hard");
 
                             gameCountdown(categoryName, customDelay, wordCount, difficulty, WordTimer, SpeedrunOn, HardcoreOn, HardcoreState, SpeedrunState, timeCountdown, trialGamemode);
-                            printWords(usedCount, wordCount, difficulty, customDelay, used, words, input, overtime, mistakes, hardcoreDeath, HardcoreOn, ASCII, rankedpb, level, experience, playerLevel, elo, rank, name, prestige, pb, trialpb, winstreak, peakwinstreak, winstreakrank, peakwinstreakrank, rankTier, trialGamemode, WordTimer);
-                            while (true) {
-                                DWORD countdownstart = GetTickCount64();
-
-                                int index;
-                                do {
-                                    wait(0.25);
-                                    index = rand() % wordCount;
-                                } while (used[index]);
-                                wait(0.25);
-                                printf("\n%s\n", words[index]);
-
-                                scanf("%49s", input);
-                                DWORD countdownend = GetTickCount64();
-
-                                if (countdownend - countdownstart >= WordTimer * 1000) {
-                                    overtime = true;
-                                    break;
-                                }
-
-                                clear();
-                                used[index] = true;
-                                usedCount++;
-                                wait(0.1);
-
-                                if (strcmp(input, words[index]) != 0 || overtime == true) {
-
-                                    if (ASCII == 1) {
-                                        puts("\n\n  .oooooo.                                   oooo                        o8o                       ");
-                                        puts(" d8P'  `Y8b                                  `888                        `'                        ");
-                                        puts("888           .ooooo.  ooo. .oo.    .ooooo.   888  oooo  oooo   .oooo.o oooo   .ooooo.  ooo. .oo.  ");
-                                        puts("888          d88' `88b `888P\"Y88b  d88' `\"Y8  888  `888  `888  d88(  \"8 `888  d88' `88b `888P\"Y88b ");
-                                        puts("888          888   888  888   888  888        888   888   888  `\"Y88b.   888  888   888  888   888 ");
-                                        puts("`88b    ooo  888   888  888   888  888   .o8  888   888   888  o.  )88b  888  888   888  888   888 ");
-                                        puts(" `Y8bood8P'  `Y8bod8P' o888o o888o `Y8bod8P' o888o  `V88V\"V8P' 8\"\"888P' o888o `Y8bod8P' o888o o888o\n\n");
-                                    }
-                                    else {
-                                        puts("\n\nCONCLUSION\n\n");
-                                    }
-
-                                    printf("Game concluded, here are your stats:\n");
-                                    printf("\nTotal words: %d", usedCount);
-                                    if (overtime) {
-                                        strcpy(reason, "You took longer than the allowed time to write a word!");
-                                    }
-                                    else {
-                                        strcpy(reason, "You made a mistake!");
-                                    }
-                                    printf("\nLoss reasoning: %s", reason);
-
-                                    if (usedCount > trialpb)
-                                    {
-                                        printf(" (NEW PERSONAL BEST!)\n");
-                                        trialpb = usedCount;
-                                        saveData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier);
-                                        printf("Current personal best: %d words", trialpb);
-                                    }
-                                    else {
-                                        printf("\nCurrent personal best: %d words", trialpb);
-                                    }
+                            printWords(usedCount, wordAmount, difficulty, customDelay, used, words, input, &overtime, &mistakes, &hardcoreDeath, HardcoreOn, ASCII, &rankedpb, level, experience, playerLevel, elo, rank, name, prestige, &pb, &trialpb, winstreak, peakwinstreak, winstreakrank, peakwinstreakrank, rankTier, trialGamemode, WordTimer, rankedGamemode);
 
                                     switch (SpeedrunOn) {
                                     case 0:
@@ -950,7 +865,8 @@ int main()
 
                                     saveData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier);
                                     puts("\nExiting back to menu!\n\n");
-                                    break;
+                                    clear();
+                                    continue;
                                 }
                             }
                             continue;
@@ -968,24 +884,22 @@ int main()
                             else {
                                 puts("\n\nRANKED\n\n");
                             }
+
+                            trimNewline(userChoice);
+
                             FILE* file = fopen("ranked.txt", "r");
                             if (!file) {
                                 printf("Missing ranked.txt file. Exiting back to menu!");
                                 continue;
                             }
 
-
-                            len = strlen(userChoice);
-                            if (len > 0 && userChoice[len - 1] == '\n') {
-                                userChoice[len - 1] = '\0';
-                            }
-
+                            rankedGamemode = true;
                             bool used[250] = { false }, hardcoreDeath = false, overtime = false;
                             char input[50], reason[100] = "", words[250][50], categoryName[50], difficulty[50];
                             int wordCount = 0, mistakes = 0, rankedwordCount = 0, usedCount = 0, averageTime = 0;
                         
                             if (strcmp(rankedLadder[rankInt], "Copper") == 0 || strcmp(rankedLadder[rankInt], "Bronze") == 0 || strcmp(rankedLadder[rankInt], "Iron") == 0) {
-                                rankedwordCount = 20; //Default = 20
+                                rankedwordCount = 20;
                             } else if (strcmp(rankedLadder[rankInt], "Silver") == 0 || strcmp(rankedLadder[rankInt], "Gold") == 0 || strcmp(rankedLadder[rankInt], "Platinum") == 0) {
                                 rankedwordCount = 25; 
                             } else if (strcmp(rankedLadder[rankInt], "Emerald") == 0 || strcmp(rankedLadder[rankInt], "Sapphire") == 0 || strcmp(rankedLadder[rankInt], "Diamond") == 0) {
@@ -1015,9 +929,8 @@ int main()
 
                             strcpy(categoryName, "General (extended)");
                             strcpy(difficulty, "Hard");
-
                             gameCountdown(categoryName, customDelay, rankedwordCount, difficulty, WordTimer, SpeedrunOn, HardcoreOn, HardcoreState, SpeedrunState, timeCountdown, trialGamemode);
-                            printWords(usedCount, rankedwordCount, difficulty, customDelay, used, words, input, overtime, mistakes, hardcoreDeath, HardcoreOn, ASCII, rankedpb, level, experience, playerLevel, elo, rank, name, prestige, pb, trialpb, winstreak, peakwinstreak, winstreakrank, peakwinstreakrank, rankTier, trialGamemode, WordTimer);
+                            printWords(usedCount, rankedwordCount, difficulty, customDelay, used, words, input, &overtime, &mistakes, &hardcoreDeath, HardcoreOn, ASCII, &rankedpb, level, experience, playerLevel, elo, rank, name, prestige, &pb, &trialpb, winstreak, peakwinstreak, winstreakrank, peakwinstreakrank, rankTier, trialGamemode, WordTimer, rankedGamemode);
 
                             int eloGained = (rankedwordCount - (mistakes * 3));
                             double requirement = 0.7 * rankedwordCount;
@@ -1070,18 +983,7 @@ int main()
                             }
 
                             else {
-                                printf("\nGame status: LOSS");
-                                if (overtime) {
-                                    strcpy(reason, "You took longer than the allowed time to write a word!");
-                                }
-                                else if (HardcoreOn == 0 && mistakes > 0) {
-                                    strcpy(reason, "You made too many mistakes!");
-                                }
-                                else if (HardcoreOn == 1 && mistakes > 0) {
-                                    strcpy(reason, "You made a mistake in Hardcore Mode!");
-                                }
-
-                                printf("\nLoss reasoning: %s", reason);
+                                loseGame(overtime, reason, mistakes, HardcoreOn, trialGamemode);
                                 switch (SpeedrunOn) {
                                 case 0:
                                     switch (HardcoreOn) {
@@ -1139,10 +1041,6 @@ int main()
                         continue;
                     }
                     continue;
-                }
-                continue;
-            }       
-            continue;
         }
     saveData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier);
     return 0;
@@ -1424,7 +1322,7 @@ void gameCountdown(char* categoryName, double customDelay, int wordAmount, char*
     printf("\nCATEGORY: %s\n", categoryName);
     wait(customDelay);
     if (trialGamemode == false) {
-        printf("WORD AMOUNT: %s\n", wordAmount);
+        printf("WORD AMOUNT: %d\n", wordAmount);
         wait(customDelay);
     }
     printf("DIFFICULTY: %s\n", difficulty);
@@ -1456,28 +1354,30 @@ void gameCountdown(char* categoryName, double customDelay, int wordAmount, char*
     printf("\nGame started! Quickly type the word below in less than %d seconds!\n\n", WordTimer);
 }
 
-void printWords(int usedCount, int wordCount, char* difficulty, int customDelay, bool used[250], char words[250][50], char* input, bool overtime, int mistakes, bool hardcoreDeath, int HardcoreOn, int ASCII, double rankedpb, int level, int experience, int playerLevel, int elo, char* rank, char* name, int prestige, double pb, int trialpb, int winstreak, int peakwinstreak, int winstreakrank, int peakwinstreakrank, int rankTier, bool trialGamemode, int WordTimer)
+void printWords(int usedCount, int wordCount, char* difficulty, int customDelay, bool used[250], char words[250][50], char* input, bool* overtime, int* mistakes, bool* hardcoreDeath, int HardcoreOn, int ASCII, double* rankedpb, int level, int experience, int playerLevel, int elo, char* rank, char* name, int prestige, double* pb, int* trialpb, int winstreak, int peakwinstreak, int winstreakrank, int peakwinstreakrank, int rankTier, bool trialGamemode, int WordTimer, bool rankedGamemode)
 {
-
     DWORD start = GetTickCount64();
+    *overtime = false;
+    *hardcoreDeath = false;
 
     while (usedCount < wordCount) {
-
         int index = 0;
-        DWORD countdownstart = GetTickCount64();
 
         do {
             wait(0.25);
             index = rand() % wordCount;
         } while (used[index]);
+
         wait(0.25);
         printf("\n%s\n", words[index]);
 
+
+        DWORD countdownstart = GetTickCount64();
         scanf("%49s", input);
         DWORD countdownend = GetTickCount64();
 
-        if (countdownend - countdownstart >= WordTimer) {
-            overtime = true;
+        if ((countdownend - countdownstart) >= (DWORD)WordTimer * 1000) {
+            *overtime = true;
             break;
         }
 
@@ -1487,9 +1387,9 @@ void printWords(int usedCount, int wordCount, char* difficulty, int customDelay,
         wait(0.1);
 
         if (strcmp(input, words[index]) != 0) {
-            mistakes++;
+            (*mistakes)++;
             if (HardcoreOn == 1) {
-                hardcoreDeath = true;
+                *hardcoreDeath = true;
                 break;
             }
             if (trialGamemode) {
@@ -1500,11 +1400,11 @@ void printWords(int usedCount, int wordCount, char* difficulty, int customDelay,
 
     DWORD end = GetTickCount64();
     DWORD elapsed = end - start;
-    DWORD avgTime = elapsed / usedCount;
+
     char reason[100];
 
     if (ASCII == 1) {
-        puts("\n\n  .oooooo.                                   oooo                        o8o                       ");
+        puts("\n\n  .oooooo.                                   oooo                        o8i                       ");
         puts(" d8P'  `Y8b                                  `888                        `'                        ");
         puts("888           .ooooo.  ooo. .oo.    .ooooo.   888  oooo  oooo   .oooo.o oooo   .ooooo.  ooo. .oo.  ");
         puts("888          d88' `88b `888P\"Y88b  d88' `\"Y8  888  `888  `888  d88(  \"8 `888  d88' `88b `888P\"Y88b ");
@@ -1517,61 +1417,180 @@ void printWords(int usedCount, int wordCount, char* difficulty, int customDelay,
     }
 
     printf("Game concluded, here are your stats:\n");
-    if (trialGamemode = false) {
+
+    if (trialGamemode == true) {
         printf("\nTotal words: %d", usedCount);
 
-        if (overtime) {
-            strcpy(reason, "You took longer than the allowed time to write a word!");
+        if (*overtime || *mistakes > 0 || *hardcoreDeath) {
+            if (*overtime) {
+                strcpy(reason, "You took longer than the allowed time to write a word!");
+            }
+            else if (*hardcoreDeath) {
+                strcpy(reason, "You made a mistake in hardcore mode!");
+            }
+            else {
+                strcpy(reason, "You made a mistake!");
+            }
+            printf("\nLoss reasoning: %s", reason);
         }
         else {
-            strcpy(reason, "You made a mistake!");
+            printf("\nCongratulations! You completed all words successfully!");
         }
-        printf("\nLoss reasoning: %s", reason);
 
-        printf("\nTotal mistakes: %d\n", mistakes);
+        printf("\nTotal mistakes: %d\n", *mistakes);
+
+        if (usedCount > *trialpb) {
+            printf("Elapsed time: %.2f seconds (NEW PERSONAL BEST!)\n", elapsed / 1000.0);
+            *trialpb = usedCount;
+            saveData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, pb, trialpb, rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier);
+            printf("Current personal best: %d words", *trialpb);
+        }
+        else {
+            printf("Elapsed time: %.2f seconds\n", elapsed / 1000.0);
+            printf("Current personal best: %d words", *trialpb);
+        }
     }
-    printf("Elapsed time: %.2f seconds", elapsed / 1000.0);
+    else {
+        printf("Elapsed time: %.2f seconds", elapsed / 1000.0);
 
-    if (trialGamemode = false) {
-        if (mistakes == 0 && overtime == false)
-        {
-            if (rankedpb == 0.000000 || elapsed < rankedpb)
-            {
-                printf(" (NEW PERSONAL BEST!)\n");
-                rankedpb = elapsed;
-                saveData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier);
-                printf("Current personal best: %.2f seconds", rankedpb / 1000.0);
+        if (*mistakes == 0 && *overtime == false && *hardcoreDeath == false) {
+            bool isNewPB = false;
+
+            if (rankedGamemode) {
+                if (*rankedpb == 0.000000 || elapsed < *rankedpb) {
+                    printf(" (NEW PERSONAL BEST!)\n");
+                    *rankedpb = elapsed;
+                    isNewPB = true;
+                    saveData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, pb, trialpb, rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier);
+                }
+                else {
+                    printf("\n");
+                }
+                printf("Current personal best: %.2f seconds", *rankedpb / 1000.0);
+            }
+            else {
+                if (*pb == 0.000000 || elapsed < *pb) {
+                    printf(" (NEW PERSONAL BEST!)\n");
+                    *pb = elapsed;
+                    isNewPB = true;
+                    saveData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, pb, trialpb, rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier);
+                }
+                else {
+                    printf("\n");
+                }
+                printf("Current personal best: %.2f seconds", *pb / 1000.0);
             }
         }
-        else if (mistakes > 0 && elapsed < pb || pb == 0.000000) {
+        else if (*mistakes > 0) {
             printf(" (You must make no mistakes to set a personal best!)\n");
+            if (rankedGamemode) {
+                if (*rankedpb > 0) {
+                    printf("Current personal best: %.2f seconds", *rankedpb / 1000.0);
+                }
+            }
+            else {
+                if (*pb > 0) {
+                    printf("Current personal best: %.2f seconds", *pb / 1000.0);
+                }
+            }
         }
-        else
-        {
-            printf("\nCurrent personal best: %.2f seconds", rankedpb / 1000.0);
-        }
-    }
-    else if (trialGamemode) {
-        if (usedCount > trialpb)
-        {
-            printf(" (NEW PERSONAL BEST!)\n");
-            trialpb = usedCount;
-            saveData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier);
-            printf("Current personal best: %d words", trialpb);
+        else if (*overtime) {
+            printf(" (You took too long to complete the game!)\n");
+            if (rankedGamemode) {
+                if (*rankedpb > 0) {
+                    printf("Current personal best: %.2f seconds", *rankedpb / 1000.0);
+                }
+            }
+            else {
+                if (*pb > 0) {
+                    printf("Current personal best: %.2f seconds", *pb / 1000.0);
+                }
+            }
         }
         else {
-            printf("\nCurrent personal best: %d words", trialpb);
+            printf("\n");
+            if (rankedGamemode) {
+                if (*rankedpb > 0) {
+                    printf("Current personal best: %.2f seconds", *rankedpb / 1000.0);
+                }
+            }
+            else {
+                if (*pb > 0) {
+                    printf("Current personal best: %.2f seconds", *pb / 1000.0);
+                }
+            }
         }
     }
 
     if (usedCount > 0) {
         DWORD avgTime = elapsed / usedCount;
-        double evaluation = 100.0 * (usedCount - mistakes) / usedCount;
+        double evaluation = 100.0 * (usedCount - *mistakes) / usedCount;
         printf("\nAccuracy: %.2f%%", evaluation);
         printf("\nAverage time for 1 word: %.2f seconds\n", avgTime / 1000.0);
     }
     else {
-        printf("\nAccuracy: 0%%");
+        printf("\nAccuracy: 0.00%%");
         printf("\nAverage time for 1 word: %.2f seconds\n", elapsed / 1000.0);
+    }
+}
+
+void loseGame(bool overtime, char* reason, int mistakes, int HardcoreOn, bool trialGamemode) {
+    printf("\nGame status: LOSS");
+    if (overtime) {
+        strcpy(reason, "You took longer than the allowed time to write a word!");
+    }
+    else if (HardcoreOn == 0 && mistakes > 0) {
+        if (trialGamemode = true) {
+            strcpy(reason, "You made a mistake!");
+        }
+        else {
+            strcpy(reason, "You made too many mistakes!");
+        }
+    }
+    else if (HardcoreOn == 1 && mistakes > 0) {
+        strcpy(reason, "You made a mistake in Hardcore Mode!");
+    }
+
+    printf("\nLoss reasoning: %s", reason);
+}
+
+void toggleOff(int value, char* valueName, int SpeedrunOn, int HardcoreOn, char* speedrunState, char* hardcoreState, bool speed, bool hard, double customDelay, int wordAmount, int timeCountdown, int ASCII) {
+    puts("Successfully toggled %s off. To toggle back on, go to settings and repeat the setting.\n\n");
+    value = 0;
+    clear();
+
+    if (speed) {
+        strcpy(speedrunState, "OFF");
+    }
+    else if (hard) {
+        strcpy(hardcoreState, "OFF");
+    }
+
+    speed = false;
+    hard = false;
+    saveSettings(&customDelay, &wordAmount, &timeCountdown, &ASCII, &SpeedrunOn, &HardcoreOn);
+}
+
+void toggleOn(int value, char* valueName, int SpeedrunOn, int HardcoreOn, char* speedrunState, char* hardcoreState, bool speed, bool hard, double customDelay, int wordAmount, int timeCountdown, int ASCII) {
+    puts("Successfully toggled %s on. To toggle back off, go to settings and repeat the setting.\n\n");
+    value = 1;
+    clear();
+
+    if (speed) {
+        strcpy(speedrunState, "ON");
+    }
+    else if (hard) {
+        strcpy(hardcoreState, "ON");
+    }
+
+    speed = false;
+    hard = false;
+    saveSettings(&customDelay, &wordAmount, &timeCountdown, &ASCII, &SpeedrunOn, &HardcoreOn);
+}
+
+void trimNewline(char* userChoice) {
+    size_t len = strlen(userChoice);
+    if (len > 0 && userChoice[len - 1] == '\n') {
+        userChoice[len - 1] = '\0';
     }
 }
