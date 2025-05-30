@@ -22,7 +22,7 @@ void getPlayerName(char* name, char* origName);
 void checkElo(int* elo, int* rankInt, int* rankTier, const char* rankedLadder[], int maxRank);
 void checkLvl(int* lvl, int* experience);
 void intro(char* name, char* originalName, bool newUser, int playerLevel, bool prestigable, int HardcoreOn, char* HardcoreState, char* HardcoreMsg, int SpeedrunOn, char* SpeedrunState, char* SpeedrunMsg, int WordTimer, int ASCII, char* ASCIIstate, int SafeOn, char* SafeMsg, char* SafeState, int InsanityOn, char* InsanityMsg, char* InsanityState);
-void gameCountdown(char* categoryName, double customDelay, int wordAmount, char* difficulty, int WordTimer, int SpeedrunOn, int HardcoreOn, char* HardcoreState, char* SpeedrunState, int timeCountdown, bool trialGamemode, int SafeOn, int InsanityOn, char* SafeState, char* InsanityState);
+void gameCountdown(char* categoryName, double customDelay, int wordAmount, char* difficulty, int* WordTimer, int SpeedrunOn, int HardcoreOn, char* HardcoreState, char* SpeedrunState, int timeCountdown, bool trialGamemode, int SafeOn, int InsanityOn, char* SafeState, char* InsanityState);
 void printWords(int usedCount, int wordCount, char* difficulty, int customDelay, bool used[250], char words[250][50], char* input, bool* overtime, int mistakes, bool* hardcoreDeath, int HardcoreOn, int ASCII, double rankedpb, int level, int experience, int playerLevel, int elo, char* rank, char* name, int prestige, double pb, int trialpb, int winstreak, int peakwinstreak, int winstreakrank, int peakwinstreakrank, int rankTier, bool trialGamemode, int WordTimer, bool rankedGamemode, int SpeedrunOn, int rankInt, int eloGained, const char** rankedLadder, int maxRank, bool freeplayMode, bool customMode, bool safe, bool insanity);
 void loseGame(bool overtime, char* reason, int mistakes, int HardcoreOn, bool trialGamemode);
 void toggleOff(int* value, char* valueName, int SpeedrunOn, int HardcoreOn, char* speedrunState, char* hardcoreState, bool speed, bool hard, double customDelay, int wordAmount, int timeCountdown, int ASCII, int SafeOn, int InsanityOn, bool safe, bool insane, char* safeState, char* insanityState);
@@ -252,7 +252,7 @@ int main()
                     printf("Successfully reseted to default settings.\n\n");
                     clear();
                     wordAmount = 25;
-                    customDelay = 1.000000;
+                    customDelay = 0.500000;
                     level = 1;
                     experience = 0;
                     playerLevel = 1;
@@ -267,6 +267,8 @@ int main()
                     peakwinstreak = 0;
                     peakwinstreakrank = 0;
                     HardcoreOn = 0;
+                    SafeOn = 0;
+                    InsanityOn = 0;
                     rankTier = 1;
                     strcpy(customCategoryName, "Custom");
                     strcpy(customDifficulty, "Custom");
@@ -533,7 +535,7 @@ int main()
 
                         srand((unsigned int)time(NULL));
 
-                        gameCountdown(categoryName, customDelay, wordAmount, difficulty, WordTimer, SpeedrunOn, HardcoreOn, HardcoreState, SpeedrunState, timeCountdown, trialGamemode, SafeOn, InsanityOn, SafeState, InsanityState);
+                        gameCountdown(categoryName, customDelay, wordAmount, difficulty, &WordTimer, SpeedrunOn, HardcoreOn, HardcoreState, SpeedrunState, timeCountdown, trialGamemode, SafeOn, InsanityOn, SafeState, InsanityState);
                         printWords(usedCount, wordAmount, difficulty, customDelay, used, words, input, &overtime, mistakes, &hardcoreDeath, HardcoreOn, ASCII, rankedpb, level, experience, playerLevel, elo, rank, name, prestige, pb, trialpb, winstreak, peakwinstreak, winstreakrank, peakwinstreakrank, rankTier, trialGamemode, WordTimer, rankedGamemode, SpeedrunOn, rankInt, eloGained, rankedLadder, maxRank, freeplayMode, customMode, safe, insanity);
                     }
                     else if (strcmp(userChoice, "CUSTOM") == 0) {
@@ -720,7 +722,7 @@ int main()
 
                             srand((unsigned int)time(NULL));
 
-                            gameCountdown(customCategoryName, customDelay, wordAmountCustom, customDifficulty, customTimeLimit, SpeedrunOn, HardcoreOn, HardcoreState, SpeedrunState, timeCountdown, trialGamemode, SafeOn, InsanityOn, SafeState, InsanityState);
+                            gameCountdown(customCategoryName, customDelay, wordAmountCustom, customDifficulty, &customTimeLimit, SpeedrunOn, HardcoreOn, HardcoreState, SpeedrunState, timeCountdown, trialGamemode, SafeOn, InsanityOn, SafeState, InsanityState);
                             printWords(usedCount, wordAmountCustom, customDifficulty, customDelay, used, words, input, &overtime, mistakes, &hardcoreDeath, HardcoreOn, ASCII, rankedpb, level, experience, playerLevel, elo, rank, name, prestige, pb, trialpb, winstreak, peakwinstreak, winstreakrank, peakwinstreakrank, rankTier, trialGamemode, WordTimer, rankedGamemode, SpeedrunOn, rankInt, eloGained, rankedLadder, maxRank, freeplayMode, customMode, safe, insanity);
 
                             fclose(file);
@@ -780,7 +782,7 @@ int main()
                         strcpy(categoryName, "General (extended)");
                         strcpy(difficulty, "Hard");
 
-                        gameCountdown(categoryName, customDelay, wordCount, difficulty, WordTimer, SpeedrunOn, HardcoreOn, HardcoreState, SpeedrunState, timeCountdown, trialGamemode, SafeOn, InsanityOn, SafeState, InsanityState);
+                        gameCountdown(categoryName, customDelay, wordCount, difficulty, &WordTimer, SpeedrunOn, HardcoreOn, HardcoreState, SpeedrunState, timeCountdown, trialGamemode, SafeOn, InsanityOn, SafeState, InsanityState);
                         printWords(usedCount, wordAmount, difficulty, customDelay, used, words, input, &overtime, mistakes, &hardcoreDeath, HardcoreOn, ASCII, rankedpb, level, experience, playerLevel, elo, rank, name, prestige, pb, trialpb, winstreak, peakwinstreak, winstreakrank, peakwinstreakrank, rankTier, trialGamemode, WordTimer, rankedGamemode, SpeedrunOn, rankInt, eloGained, rankedLadder, maxRank, freeplayMode, customMode, safe, insanity);
                         checkLvl(&playerLevel, &experience);
                         saveData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier);
@@ -851,7 +853,7 @@ int main()
 
                         strcpy(categoryName, "General (extended)");
                         strcpy(difficulty, "Hard");
-                        gameCountdown(categoryName, customDelay, rankedwordCount, difficulty, WordTimer, SpeedrunOn, HardcoreOn, HardcoreState, SpeedrunState, timeCountdown, trialGamemode, SafeOn, InsanityOn, SafeState, InsanityState);
+                        gameCountdown(categoryName, customDelay, rankedwordCount, difficulty, &WordTimer, SpeedrunOn, HardcoreOn, HardcoreState, SpeedrunState, timeCountdown, trialGamemode, SafeOn, InsanityOn, SafeState, InsanityState);
                         printWords(usedCount, rankedwordCount, difficulty, customDelay, used, words, input, &overtime, mistakes, &hardcoreDeath, HardcoreOn, ASCII, rankedpb, level, experience, playerLevel, elo, rank, name, prestige, pb, trialpb, winstreak, peakwinstreak, winstreakrank, peakwinstreakrank, rankTier, trialGamemode, WordTimer, rankedGamemode, SpeedrunOn, rankInt, eloGained, rankedLadder, maxRank, freeplayMode, customMode, safe, insanity);
                       
                         continue;
@@ -1133,11 +1135,10 @@ void intro(char* name, char* originalName, bool newUser, int playerLevel, bool p
     else {
         printf("Welcome back to Typocalypse, %s!\n", name);
     }
-    WordTimer = 10;
 
 }
 
-void gameCountdown(char* categoryName, double customDelay, int wordAmount, char* difficulty, int WordTimer, int SpeedrunOn, int HardcoreOn, char* HardcoreState, char* SpeedrunState, int timeCountdown, bool trialGamemode, int SafeOn, int InsanityOn, char* SafeState, char* InsanityState) {
+void gameCountdown(char* categoryName, double customDelay, int wordAmount, char* difficulty, int* WordTimer, int SpeedrunOn, int HardcoreOn, char* HardcoreState, char* SpeedrunState, int timeCountdown, bool trialGamemode, int SafeOn, int InsanityOn, char* SafeState, char* InsanityState) {
     printf("\nCATEGORY: %s\n", categoryName);
     wait(customDelay);
     if (trialGamemode == false) {
@@ -1146,7 +1147,13 @@ void gameCountdown(char* categoryName, double customDelay, int wordAmount, char*
     }
     printf("DIFFICULTY: %s\n", difficulty);
     wait(customDelay);
-    printf("TIME LIMIT FOR A WORD: %d\n\n", WordTimer);
+    if (SpeedrunOn == 0) {
+        *WordTimer = 10;
+    }
+    else {
+        *WordTimer = 5;
+    }
+    printf("TIME LIMIT FOR A WORD: %d\n\n", *WordTimer);
     wait(customDelay);
     if (SpeedrunOn == 1 || HardcoreOn == 1 || SafeOn == 1 || InsanityOn == 1) {
         printf("MODS:\n\n");
@@ -1174,7 +1181,7 @@ void gameCountdown(char* categoryName, double customDelay, int wordAmount, char*
         wait(1);
     }
 
-    printf("\nGame started! Quickly type the word below in less than %d seconds!\n\n", WordTimer);
+    printf("\nGame started! Quickly type the word below in less than %d seconds!\n\n", *WordTimer);
 }
 
 void printWords(int usedCount, int wordCount, char* difficulty, int customDelay, bool used[250], char words[250][50], char* input, bool* overtime, int mistakes, bool* hardcoreDeath, int HardcoreOn, int ASCII, double rankedpb, int level, int experience, int playerLevel, int elo, char* rank, char* name, int prestige, double pb, int trialpb, int winstreak, int peakwinstreak, int winstreakrank, int peakwinstreakrank, int rankTier, bool trialGamemode, int WordTimer, bool rankedGamemode, int SpeedrunOn, int rankInt, int eloGained, const char** rankedLadder, int maxRank, bool freeplayMode, bool customMode, bool safe, bool insanity)
@@ -1183,11 +1190,7 @@ void printWords(int usedCount, int wordCount, char* difficulty, int customDelay,
     *overtime = false;
     *hardcoreDeath = false;
 
-    while (usedCount < wordCount) {
-        if (usedCount >= wordCount && trialGamemode) {
-            memset(used, 0, sizeof(bool) * wordCount);
-            usedCount = 0;
-        }
+    while (trialGamemode || usedCount < wordCount) {
 
         int index = 0;
         do {

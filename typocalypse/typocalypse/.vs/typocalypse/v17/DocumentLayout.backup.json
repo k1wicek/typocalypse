@@ -1,9 +1,9 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\Mini Mersher\\typocalypse\\typocalypse\\typocalypse\\",
+  "WorkspaceRootPath": "C:\\Users\\lekien\\typocalypse\\typocalypse\\typocalypse\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{C5367918-46F4-4760-8045-D0464C22E45A}|typocalypse\\typocalypse.vcxproj|C:\\Users\\Mini Mersher\\typocalypse\\typocalypse\\typocalypse\\typocalypse\\typo.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "AbsoluteMoniker": "D:0:0:{C5367918-46F4-4760-8045-D0464C22E45A}|typocalypse\\typocalypse.vcxproj|C:\\Users\\lekien\\typocalypse\\typocalypse\\typocalypse\\typocalypse\\typo.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{C5367918-46F4-4760-8045-D0464C22E45A}|typocalypse\\typocalypse.vcxproj|solutionrelative:typocalypse\\typo.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
   ],
@@ -28,11 +28,11 @@
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "typo.cpp",
-              "DocumentMoniker": "C:\\Users\\Mini Mersher\\typocalypse\\typocalypse\\typocalypse\\typocalypse\\typo.cpp",
+              "DocumentMoniker": "C:\\Users\\lekien\\typocalypse\\typocalypse\\typocalypse\\typocalypse\\typo.cpp",
               "RelativeDocumentMoniker": "typocalypse\\typo.cpp",
-              "ToolTip": "C:\\Users\\Mini Mersher\\typocalypse\\typocalypse\\typocalypse\\typocalypse\\typo.cpp*",
-              "RelativeToolTip": "typocalypse\\typo.cpp*",
-              "ViewState": "AgIAAAYDAAAAAAAAAAAAADoGAAAmAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\lekien\\typocalypse\\typocalypse\\typocalypse\\typocalypse\\typo.cpp",
+              "RelativeToolTip": "typocalypse\\typo.cpp",
+              "ViewState": "AgIAAA4BAAAAAAAAAAAAABUBAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2025-05-17T11:11:37.903Z",
               "EditorCaption": ""
