@@ -1,3 +1,0 @@
-Typocalypse Update 1.4.4:
-- Code optimization
-- Ranked has been temporarily disabled due to a bug

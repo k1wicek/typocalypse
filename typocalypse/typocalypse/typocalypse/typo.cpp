@@ -11,19 +11,19 @@
 
 void wait(double time);
 void clear();
-void loadData(int* level, int* experience, int* plrlvl, int* elo, char* rank, char* name, int* prestige, double* pb, int* trialpb, double* rankedpb, int* winstreak, int* winstreakranked, int* highestwinstreak, int* highestwinstreakranked, int* rankTier);
+void loadData(int* level, int* experience, int* plrlvl, int* elo, char* rank, char* name, int* prestige, double* pb, int* trialpb, double* rankedpb, int* winstreak, int* winstreakranked, int* highestwinstreak, int* highestwinstreakranked, int* rankTier, double* limbopb, int* winstreaklimbo, int* highestwinstreaklimbo);
 void loadSettings(double* delay, int* wordAmount, int* timeCountdown, int* ASCII, int* SPEEDRUN, int* HARDCORE, int* SAFE, int* INSANITY);
 void loadCustomSettings(int* wordAmount, char* difficulty, char* name, int* timeLimit);
-void saveData(int* level, int* experience, int* plrlvl, int* elo, const char* rank, char* name, int* prestige, double* pb, int* trialpb, double* rankedpb, int* winstreak, int* winstreakranked, int* highestwinstreak, int* highestwinstreakranked, int* rankTier);
+void saveData(int* level, int* experience, int* plrlvl, int* elo, const char* rank, char* name, int* prestige, double* pb, int* trialpb, double* rankedpb, int* winstreak, int* winstreakranked, int* highestwinstreak, int* highestwinstreakranked, int* rankTier, double* limbopb, int* winstreaklimbo, int* highestwinstreaklimbo);
 void saveSettings(double* delay, int* wordAmount, int* timeCountdown, int* ASCII, int* SPEEDRUN, int* HARDCORE, int* SAFE, int* INSANITY);
 void saveCustomSettings(int* wordAmount, char* difficulty, char* name, int* timeLimit);
-void prestigeData(int* level, int* experience, int* plrlvl, int* elo, char* rank, char* name, int* prestige, double* pb, int* trialpb, double* rankedpb, int* winstreak, int* winstreakranked, int* highestwinstreak, int* highestwinstreakranked, int* rankTier);
+void prestigeData(int* level, int* experience, int* plrlvl, int* elo, char* rank, char* name, int* prestige, double* pb, int* trialpb, double* rankedpb, int* winstreak, int* winstreakranked, int* highestwinstreak, int* highestwinstreakranked, int* rankTier, double* limbopb, int* winstreaklimbo, int* highestwinstreaklimbo);
 void getPlayerName(char* name, char* origName);
 void checkElo(int* elo, int* rankInt, int* rankTier, const char* rankedLadder[], int maxRank);
 void checkLvl(int* lvl, int* experience);
 void intro(char* name, char* originalName, bool newUser, int playerLevel, bool prestigable, int HardcoreOn, char* HardcoreState, char* HardcoreMsg, int SpeedrunOn, char* SpeedrunState, char* SpeedrunMsg, int WordTimer, int ASCII, char* ASCIIstate, int SafeOn, char* SafeMsg, char* SafeState, int InsanityOn, char* InsanityMsg, char* InsanityState);
 void gameCountdown(char* categoryName, double customDelay, int wordAmount, char* difficulty, int* WordTimer, int SpeedrunOn, int HardcoreOn, char* HardcoreState, char* SpeedrunState, int timeCountdown, bool trialGamemode, int SafeOn, int InsanityOn, char* SafeState, char* InsanityState);
-void printWords(int usedCount, int wordCount, char* difficulty, int customDelay, bool used[250], char words[250][50], char* input, bool* overtime, int mistakes, bool* hardcoreDeath, int HardcoreOn, int ASCII, double rankedpb, int level, int experience, int playerLevel, int elo, char* rank, char* name, int prestige, double pb, int trialpb, int winstreak, int peakwinstreak, int winstreakrank, int peakwinstreakrank, int rankTier, bool trialGamemode, int WordTimer, bool rankedGamemode, int SpeedrunOn, int rankInt, int eloGained, const char** rankedLadder, int maxRank, bool freeplayMode, bool customMode, bool safe, bool insanity);
+void printWords(int usedCount, int wordCount, char* difficulty, int customDelay, bool used[250], char words[250][50], char* input, bool* overtime, int mistakes, bool* hardcoreDeath, int HardcoreOn, int ASCII, double rankedpb, int level, int experience, int playerLevel, int elo, char* rank, char* name, int prestige, double pb, int trialpb, int winstreak, int peakwinstreak, int winstreakrank, int peakwinstreakrank, int rankTier, bool trialGamemode, int WordTimer, bool rankedGamemode, int SpeedrunOn, int rankInt, int eloGained, const char** rankedLadder, int maxRank, bool freeplayMode, bool customMode, bool safe, bool insanity, bool limboMode, double* limbopb, int* winstreaklimbo, int* peakwinstreaklimbo);
 void loseGame(bool overtime, char* reason, int mistakes, int HardcoreOn, bool trialGamemode);
 void toggleOff(int* value, char* valueName, int SpeedrunOn, int HardcoreOn, char* speedrunState, char* hardcoreState, bool speed, bool hard, double customDelay, int wordAmount, int timeCountdown, int ASCII, int SafeOn, int InsanityOn, bool safe, bool insane, char* safeState, char* insanityState);
 void toggleOn(int* value, char* valueName, int SpeedrunOn, int HardcoreOn, char* speedrunState, char* hardcoreState, bool speed, bool hard, double customDelay, int wordAmount, int timeCountdown, int ASCII, int SafeOn, int InsanityOn, bool safe, bool insane, char* safeState, char* insanityState);
@@ -33,15 +33,15 @@ void NevimJakTohleNazvat(int HardcoreOn, int SpeedrunOn, int WordTimer, int Safe
 int main()
 {
     const char* rankedLadder[] = { "Copper", "Iron", "Bronze", "Silver", "Gold", "Platinum", "Emerald", "Sapphire", "Diamond", "Mythic", "Obsidian", "Legendary", "Eternal", "Transcendant", "Grandmaster" };
-    double customDelay = 0.000000, pb = 0.000000, rankedpb = 0.00000010;
-    int level = 1, experience = 0, customTimeLimit = 5, playerLevel = 1, elo = 0, prestige = 0, wordAmount = 25, wordAmountCustom = 0, rankTier = 1, rankInt = 0, trialpb = 0, winstreak = 0, winstreakrank = 0, peakwinstreak = 0, peakwinstreakrank = 0, userChoiceInt = 0, timeCountdown = 10, ASCII = 1, HardcoreOn = 0, WordTimer = 5, maxRank = sizeof(rankedLadder) / sizeof(rankedLadder[0]) - 1, SpeedrunOn = 0, SafeOn = 0, InsanityOn = 0;
+    double customDelay = 0.000000, pb = 0.000000, rankedpb = 0.000000, limbopb = 0.000000;
+    int level = 1, experience = 0, customTimeLimit = 5, playerLevel = 1, elo = 0, prestige = 0, wordAmount = 25, wordAmountCustom = 0, rankTier = 1, rankInt = 0, trialpb = 0, winstreak = 0, winstreakrank = 0, peakwinstreak = 0, peakwinstreakrank = 0, userChoiceInt = 0, timeCountdown = 10, ASCII = 1, HardcoreOn = 0, WordTimer = 5, maxRank = sizeof(rankedLadder) / sizeof(rankedLadder[0]) - 1, SpeedrunOn = 0, SafeOn = 0, InsanityOn = 0, winstreaklimbo = 0, peakwinstreaklimbo = 0;
     char rank[50] = "", ASCIIstate[50] = "", name[50] = "", HardcoreState[50] = "", SafeState[50] = "", InsanityState[50] = "", userChoice[50] = "", customDifficulty[500] = "", customCategoryName[500] = "", HardcoreMsg[500] = "", SpeedrunState[50] = "", SpeedrunMsg[500] = "", ValueName[50], originalName[50], SafeMsg[500] = "", InsanityMsg[500] = "";
-    bool prestigable = false, customDelayTime = false, newUser = false, trialGamemode = false, speed = false, hard = false, rankedGamemode = false, debug = false, freeplayMode = false, customMode = false, safe = false, insanity = false;
+    bool prestigable = false, customDelayTime = false, newUser = false, trialGamemode = false, speed = false, hard = false, rankedGamemode = false, debug = false, freeplayMode = false, customMode = false, safe = false, insanity = false, limboMode = false;
     size_t len; 
     strcpy(originalName, name);
-    loadData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier);
+    loadData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier, &limbopb, &winstreaklimbo, &peakwinstreaklimbo);
     loadSettings(&customDelay, &wordAmount, &timeCountdown, &ASCII, &SpeedrunOn, &HardcoreOn, &SafeOn, &InsanityOn);
-    saveData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier);
+    saveData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier, &limbopb, &winstreaklimbo, &peakwinstreaklimbo);
     intro(name, originalName, newUser, playerLevel, prestigable, HardcoreOn, HardcoreState, HardcoreMsg, SpeedrunOn, SpeedrunState, SpeedrunMsg, WordTimer, ASCII, ASCIIstate, SafeOn, SafeMsg, SafeState, InsanityOn, InsanityMsg, InsanityState);
 
     while (true) {
@@ -245,7 +245,7 @@ int main()
                 case 5: {
                     clear();
                     getPlayerName(name, originalName);
-                    saveData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier);
+                    saveData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier, &limbopb, &winstreaklimbo, &peakwinstreaklimbo);
                     break;
                 }
                 case 6: {
@@ -262,10 +262,13 @@ int main()
                     trialpb = 0;
                     rankedpb = 0.000000;
                     pb = 0.000000;
+                    limbopb = 0.000000;
                     winstreak = 0;
                     winstreakrank = 0;
                     peakwinstreak = 0;
                     peakwinstreakrank = 0;
+                    winstreaklimbo = 0;
+                    peakwinstreaklimbo = 0;
                     HardcoreOn = 0;
                     SafeOn = 0;
                     InsanityOn = 0;
@@ -280,7 +283,7 @@ int main()
                     timeCountdown = 10;
                     SpeedrunOn = 0;
                     saveSettings(&customDelay, &wordAmount, &timeCountdown, &ASCII, &SpeedrunOn, &HardcoreOn, &SafeOn, &InsanityOn);
-                    saveData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier);
+                    saveData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier, &limbopb, &winstreaklimbo, &peakwinstreaklimbo);
                     getPlayerName(name, originalName);
                     break;
                 }
@@ -297,11 +300,14 @@ int main()
                     printf("PRESTIGE: %d\n", prestige);
                     printf("FREEPLAY PERSONAL BEST: %.2lf sec\n", pb / 1000.0);
                     printf("RANKED PERSONAL BEST: %.2lf sec\n", rankedpb / 1000.0);
+                    printf("LIMBO PERSONAL BEST: %.2lf sec\n", limbopb / 1000.0);
                     printf("TRIAL PERSONAL BEST: %d words\n", trialpb);
                     printf("FREEPLAY WINSTREAK: %d wins\n", winstreak);
                     printf("RANKED WINSTREAK: %d wins\n", winstreakrank);
+                    printf("LIMBO WINSTREAK: %d wins\n", winstreaklimbo);
                     printf("FREEPLAY HIGHEST WINSTREAK: %d wins\n", peakwinstreak);
                     printf("RANKED HIGHEST WINSTREAK: %d wins\n", peakwinstreakrank);
+                    printf("LIMBO HIGHEST WINSTREAK: %d wins\n", peakwinstreaklimbo);
                     wait(customDelay);
                     printf("\nType PRESTIGE to prestige stats.\nType EXIT to exit back to menu.\nYour command: ");
 
@@ -346,7 +352,7 @@ int main()
                                 peakwinstreakrank = 0;
                                 rankTier = 1;
 
-                                prestigeData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier);
+                                prestigeData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier, &limbopb, &winstreaklimbo, &peakwinstreaklimbo);
                                 printf("Successfully prestiged. Exiting back to menu!\n\n");
                                 continue;
                             }
@@ -357,7 +363,7 @@ int main()
                         }
                         else {
                             printf("Invalid response, cancelling prestige and exiting back to menu.\n\n");
-                            saveData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier);
+                            saveData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier, &limbopb, &winstreaklimbo, &peakwinstreaklimbo);
                             continue;
                         }
                     }
@@ -368,7 +374,9 @@ int main()
                 wait(customDelay);
                 printf("TRIAL - Infinitely play until you make a mistake!\n");
                 wait(customDelay);
-                printf("RANKED - Climb up the rank ladder and prove you are the best! (TEMPORARILY DISABLED)\n");
+                printf("RANKED - Climb up the rank ladder and prove you are the best!\n");
+                wait(customDelay);
+                printf("LIMBO - Test your memory, words only appear for a split second!\n");
                 wait(customDelay);
                 printf("CUSTOM - Add your own custom words and play with them!\n");
                 wait(customDelay);
@@ -536,7 +544,7 @@ int main()
                         srand((unsigned int)time(NULL));
 
                         gameCountdown(categoryName, customDelay, wordAmount, difficulty, &WordTimer, SpeedrunOn, HardcoreOn, HardcoreState, SpeedrunState, timeCountdown, trialGamemode, SafeOn, InsanityOn, SafeState, InsanityState);
-                        printWords(usedCount, wordAmount, difficulty, customDelay, used, words, input, &overtime, mistakes, &hardcoreDeath, HardcoreOn, ASCII, rankedpb, level, experience, playerLevel, elo, rank, name, prestige, pb, trialpb, winstreak, peakwinstreak, winstreakrank, peakwinstreakrank, rankTier, trialGamemode, WordTimer, rankedGamemode, SpeedrunOn, rankInt, eloGained, rankedLadder, maxRank, freeplayMode, customMode, safe, insanity);
+                        printWords(usedCount, wordAmount, difficulty, customDelay, used, words, input, &overtime, mistakes, &hardcoreDeath, HardcoreOn, ASCII, rankedpb, level, experience, playerLevel, elo, rank, name, prestige, pb, trialpb, winstreak, peakwinstreak, winstreakrank, peakwinstreakrank, rankTier, trialGamemode, WordTimer, rankedGamemode, SpeedrunOn, rankInt, eloGained, rankedLadder, maxRank, freeplayMode, customMode, safe, insanity, limboMode, &limbopb, &winstreaklimbo, &peakwinstreaklimbo);
                     }
                     else if (strcmp(userChoice, "CUSTOM") == 0) {
                         customMode = true;
@@ -723,7 +731,7 @@ int main()
                             srand((unsigned int)time(NULL));
 
                             gameCountdown(customCategoryName, customDelay, wordAmountCustom, customDifficulty, &customTimeLimit, SpeedrunOn, HardcoreOn, HardcoreState, SpeedrunState, timeCountdown, trialGamemode, SafeOn, InsanityOn, SafeState, InsanityState);
-                            printWords(usedCount, wordAmountCustom, customDifficulty, customDelay, used, words, input, &overtime, mistakes, &hardcoreDeath, HardcoreOn, ASCII, rankedpb, level, experience, playerLevel, elo, rank, name, prestige, pb, trialpb, winstreak, peakwinstreak, winstreakrank, peakwinstreakrank, rankTier, trialGamemode, WordTimer, rankedGamemode, SpeedrunOn, rankInt, eloGained, rankedLadder, maxRank, freeplayMode, customMode, safe, insanity);
+                            printWords(usedCount, wordAmountCustom, customDifficulty, customDelay, used, words, input, &overtime, mistakes, &hardcoreDeath, HardcoreOn, ASCII, rankedpb, level, experience, playerLevel, elo, rank, name, prestige, pb, trialpb, winstreak, peakwinstreak, winstreakrank, peakwinstreakrank, rankTier, trialGamemode, WordTimer, rankedGamemode, SpeedrunOn, rankInt, eloGained, rankedLadder, maxRank, freeplayMode, customMode, safe, insanity, limboMode, &limbopb, &winstreaklimbo, &peakwinstreaklimbo);
 
                             fclose(file);
 
@@ -783,11 +791,63 @@ int main()
                         strcpy(difficulty, "Hard");
 
                         gameCountdown(categoryName, customDelay, wordCount, difficulty, &WordTimer, SpeedrunOn, HardcoreOn, HardcoreState, SpeedrunState, timeCountdown, trialGamemode, SafeOn, InsanityOn, SafeState, InsanityState);
-                        printWords(usedCount, wordAmount, difficulty, customDelay, used, words, input, &overtime, mistakes, &hardcoreDeath, HardcoreOn, ASCII, rankedpb, level, experience, playerLevel, elo, rank, name, prestige, pb, trialpb, winstreak, peakwinstreak, winstreakrank, peakwinstreakrank, rankTier, trialGamemode, WordTimer, rankedGamemode, SpeedrunOn, rankInt, eloGained, rankedLadder, maxRank, freeplayMode, customMode, safe, insanity);
+                        printWords(usedCount, wordAmount, difficulty, customDelay, used, words, input, &overtime, mistakes, &hardcoreDeath, HardcoreOn, ASCII, rankedpb, level, experience, playerLevel, elo, rank, name, prestige, pb, trialpb, winstreak, peakwinstreak, winstreakrank, peakwinstreakrank, rankTier, trialGamemode, WordTimer, rankedGamemode, SpeedrunOn, rankInt, eloGained, rankedLadder, maxRank, freeplayMode, customMode, safe, insanity, limboMode, &limbopb, &winstreaklimbo, &peakwinstreaklimbo);
                         checkLvl(&playerLevel, &experience);
-                        saveData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier);
+                        saveData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier, &limbopb, &winstreaklimbo, &peakwinstreaklimbo);
                         continue;
                     }
+                    else if (strcmp(userChoice, "LIMBO") == 0) {
+                        if (debug) {
+                            printf("DEBUG: Entered Limbo section\n");
+                            printf("DEBUG: Expected LIMBO, got: %s\n", userChoice);
+                        }
+                        if (ASCII == 1) {
+                            puts("\n\nooooo         o8o                     .o8                ");
+                            puts("`888'         `\"'                    \"888                ");
+                            puts(" 888         oooo  ooo. .oo.  .oo.    888oooo.   .ooooo. ");
+                            puts(" 888         `888  `888P\"Y88bP\"Y88b   d88' `88b d88' `88b");
+                            puts(" 888          888   888   888   888   888   888 888   888");
+                            puts(" 888       o  888   888   888   888   888   888 888   888");
+                            puts("o888ooooood8 o888o o888o o888o o888o  `Y8bod8P' `Y8bod8P'\n\n");
+                        }
+                        else {
+                            puts("\n\nLIMBO\n\n");
+                        }
+
+                        FILE* file = fopen("limbo.txt", "r");
+                        if (!file) {
+                            printf("Missing limbo.txt file. Exiting back to menu!");
+                            continue;
+                        }
+
+                        trimNewline(userChoice);
+
+                        char words[250][50], categoryName[50], difficulty[50], input[50], reason[100] = "";
+                        bool used[250] = { false }, overtime = false, hardcoreDeath = false;
+                        limboMode = true;
+                        int wordCount = 0, mistakes = 0, usedCount = 0, averageTime = 0, eloGained = 0;
+
+                        while (wordCount < 250 && fgets(words[wordCount], sizeof(words[wordCount]), file)) {
+                            len = strlen(words[wordCount]);
+                            if (len > 0 && words[wordCount][len - 1] == '\n') {
+                                words[wordCount][len - 1] = '\0';
+                            }
+                            wordCount++;
+                        }
+
+                        fclose(file);
+
+                        srand((unsigned int)time(NULL));
+
+                        strcpy(categoryName, "General (extended)");
+                        strcpy(difficulty, "Hard");
+
+                        gameCountdown(categoryName, customDelay, wordAmount, difficulty, &WordTimer, SpeedrunOn, HardcoreOn, HardcoreState, SpeedrunState, timeCountdown, trialGamemode, SafeOn, InsanityOn, SafeState, InsanityState);
+                        printWords(usedCount, wordAmount, difficulty, customDelay, used, words, input, &overtime, mistakes, &hardcoreDeath, HardcoreOn, ASCII, rankedpb, level, experience, playerLevel, elo, rank, name, prestige, pb, trialpb, winstreak, peakwinstreak, winstreakrank, peakwinstreakrank, rankTier, trialGamemode, WordTimer, rankedGamemode, SpeedrunOn, rankInt, eloGained, rankedLadder, maxRank, freeplayMode, customMode, safe, insanity, limboMode, &limbopb, &winstreaklimbo, &peakwinstreaklimbo);
+                        checkLvl(&playerLevel, &experience);
+                        saveData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier, &limbopb, &winstreaklimbo, &peakwinstreaklimbo);
+                        continue;
+                        }
                     else if (strcmp(userChoice, "RANKED") == 0) {
                         if (debug) {
                             printf("DEBUG: Entered Ranked section\n");
@@ -806,12 +866,13 @@ int main()
                             puts("\n\nRANKED\n\n");
                         }
 
+                        checkElo(&elo, &rankInt, &rankTier, rankedLadder, maxRank);
+
                         FILE* file = fopen("ranked.txt", "r");
                         if (!file) {
                             printf("Missing ranked.txt file. Exiting back to menu!");
                             continue;
                         }
-
                         rankedGamemode = true;
                         bool used[250] = { false }, hardcoreDeath = false, overtime = false;
                         char input[50], reason[100] = "", words[250][50], categoryName[50], difficulty[50];
@@ -848,26 +909,26 @@ int main()
                         }
 
                         fclose(file);
-
                         srand((unsigned int)time(NULL));
-
                         strcpy(categoryName, "General (extended)");
                         strcpy(difficulty, "Hard");
                         gameCountdown(categoryName, customDelay, rankedwordCount, difficulty, &WordTimer, SpeedrunOn, HardcoreOn, HardcoreState, SpeedrunState, timeCountdown, trialGamemode, SafeOn, InsanityOn, SafeState, InsanityState);
-                        printWords(usedCount, rankedwordCount, difficulty, customDelay, used, words, input, &overtime, mistakes, &hardcoreDeath, HardcoreOn, ASCII, rankedpb, level, experience, playerLevel, elo, rank, name, prestige, pb, trialpb, winstreak, peakwinstreak, winstreakrank, peakwinstreakrank, rankTier, trialGamemode, WordTimer, rankedGamemode, SpeedrunOn, rankInt, eloGained, rankedLadder, maxRank, freeplayMode, customMode, safe, insanity);
-                      
+                        printWords(usedCount, rankedwordCount, difficulty, customDelay, used, words, input, &overtime, mistakes, &hardcoreDeath, HardcoreOn, ASCII, rankedpb, level, experience, playerLevel, elo, rank, name, prestige, pb, trialpb, winstreak, peakwinstreak, winstreakrank, peakwinstreakrank, rankTier, trialGamemode, WordTimer, rankedGamemode, SpeedrunOn, rankInt, eloGained, rankedLadder, maxRank, freeplayMode, customMode, safe, insanity, limboMode, &limbopb, &winstreaklimbo, &peakwinstreaklimbo);
+
+                        checkElo(&elo, &rankInt, &rankTier, rankedLadder, maxRank);
+
                         continue;
-                    }
+                        }
                     else if (strcmp(userChoice, "DEBUG") == 0) {
-                        if (debug) {
-                            debug = false;
-                            printf("DEBUG: Off\n");
-                        }
-                        else {
-                            debug = true;
-                            printf("DEBUG: On\n");
-                        }
-                    }
+                            if (debug) {
+                                debug = false;
+                                printf("DEBUG: Off\n");
+                            }
+                            else {
+                                debug = true;
+                                printf("DEBUG: On\n");
+                            }
+                            }
                     else {
                         printf("Invalid command. Exiting back to menu!\n\n");
                     }
@@ -877,7 +938,7 @@ int main()
         }
 }
         
-    saveData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier);
+    saveData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier, &limbopb, &winstreaklimbo, &peakwinstreaklimbo);
     saveSettings(&customDelay, &wordAmount, &timeCountdown, &ASCII, &SpeedrunOn, &HardcoreOn, &SafeOn, &InsanityOn);
     return 0;
 }
@@ -891,29 +952,30 @@ void clear()
     while (getchar() != '\n');
 }
 
-void loadData(int* level, int* experience, int* plrlvl, int* elo, char* rank, char* name, int* prestige, double* pb, int* trialpb, double* rankedpb, int* winstreak, int* winstreakranked, int* highestwinstreak, int* highestwinstreakranked, int* rankTier) {
+void loadData(int* level, int* experience, int* plrlvl, int* elo, char* rank, char* name, int* prestige, double* pb, int* trialpb, double* rankedpb, int* winstreak, int* winstreakranked, int* highestwinstreak, int* highestwinstreakranked, int* rankTier, double* limbopb, int* winstreaklimbo, int* highestwinstreaklimbo) {
     FILE* file = fopen("database.txt", "r");
     if (!file) {
         printf("Missing database.txt file!\n");
         return;
     }
-
     fscanf(file, "GAME_LEVEL:%d\n", level);
     fscanf(file, "PLR_EXP:%d\n", experience);
     fscanf(file, "PLR_LVL:%d\n", plrlvl);
-    fscanf(file, "PLR_RANK_ELO:%d\n", elo);
-    fscanf(file, "PLR_RANK:%49s\n", rank);
+    fscanf(file, "PLR_RANK:%s\n", rank); 
+    fscanf(file, "PLR_RANK_ELO:%d\n", elo);  
     fscanf(file, "PLR_USERNAME:%s\n", name);
     fscanf(file, "PRESTIGE:%d\n", prestige);
     fscanf(file, "PB:%lf\n", pb);
     fscanf(file, "TRIAL_PB:%d\n", trialpb);
     fscanf(file, "RANKED_PB:%lf\n", rankedpb);
+    fscanf(file, "LIMBO_PB:%lf\n", limbopb);
     fscanf(file, "WINSTREAK_FP:%d\n", winstreak);
     fscanf(file, "WINSTREAK_RANKED:%d\n", winstreakranked);
+    fscanf(file, "WINSTREAK_LIMBO:%d\n", winstreaklimbo);
     fscanf(file, "PEAK_WINSTREAK_FP:%d\n", highestwinstreak);
     fscanf(file, "PEAK_WINSTREAK_RANKED:%d\n", highestwinstreakranked);
+    fscanf(file, "PEAK_WINSTREAK_LIMBO:%d\n", highestwinstreaklimbo);
     fscanf(file, "RANK_TIER:%d\n", rankTier);
-
     fclose(file);
 }
 
@@ -951,7 +1013,7 @@ void loadCustomSettings(int* wordAmount, char* difficulty, char* name, int* time
     fclose(file);
 }
 
-void saveData(int* level, int* experience, int* plrlvl, int* elo, const char* rank, char* name, int* prestige, double* pb, int* trialpb, double* rankedpb, int* winstreak, int* winstreakranked, int* highestwinstreak, int* highestwinstreakranked, int* rankTier) {
+void saveData(int* level, int* experience, int* plrlvl, int* elo, const char* rank, char* name, int* prestige, double* pb, int* trialpb, double* rankedpb, int* winstreak, int* winstreakranked, int* highestwinstreak, int* highestwinstreakranked, int* rankTier, double* limbopb, int* winstreaklimbo, int* highestwinstreaklimbo) {
     FILE* file = fopen("database.txt", "w");
     if (!file) {
         printf("Missing database.txt file!\n");
@@ -961,17 +1023,20 @@ void saveData(int* level, int* experience, int* plrlvl, int* elo, const char* ra
     fprintf(file, "GAME_LEVEL:%d\n", *level);
     fprintf(file, "PLR_EXP:%d\n", *experience);
     fprintf(file, "PLR_LVL:%d\n", *plrlvl);
+    fprintf(file, "PLR_RANK:%s\n", rank);
     fprintf(file, "PLR_RANK_ELO:%d\n", *elo);
-    fprintf(file, "PLR_RANK:%49s\n", rank);
     fprintf(file, "PLR_USERNAME:%s\n", name);
     fprintf(file, "PRESTIGE:%d\n", *prestige);
     fprintf(file, "PB:%lf\n", *pb);
     fprintf(file, "TRIAL_PB:%d\n", *trialpb);
     fprintf(file, "RANKED_PB:%lf\n", *rankedpb);
+    fprintf(file, "LIMBO_PB:%lf\n", *limbopb);
     fprintf(file, "WINSTREAK_FP:%d\n", *winstreak);
     fprintf(file, "WINSTREAK_RANKED:%d\n", *winstreakranked);
+    fprintf(file, "WINSTREAK_LIMBO:%d\n", *winstreaklimbo);
     fprintf(file, "PEAK_WINSTREAK_FP:%d\n", *highestwinstreak);
     fprintf(file, "PEAK_WINSTREAK_RANKED:%d\n", *highestwinstreakranked);
+    fprintf(file, "PEAK_WINSTREAK_LIMBO:%d\n", *highestwinstreaklimbo);
     fprintf(file, "RANK_TIER:%d\n", *rankTier);
 
     fclose(file);
@@ -1011,7 +1076,7 @@ void saveCustomSettings(int* wordAmount, char* difficulty, char* name, int* time
 
     fclose(file);
 }
-void prestigeData(int* level, int* experience, int* plrlvl, int* elo, char* rank, char* name, int* prestige, double* pb, int* trialpb, double* rankedpb, int* winstreak, int* winstreakranked, int* highestwinstreak, int* highestwinstreakranked, int* rankTier) {
+void prestigeData(int* level, int* experience, int* plrlvl, int* elo, char* rank, char* name, int* prestige, double* pb, int* trialpb, double* rankedpb, int* winstreak, int* winstreakranked, int* highestwinstreak, int* highestwinstreakranked, int* rankTier, double* limbopb, int* winstreaklimbo, int* peakwinstreaklimbo) {
     FILE* file = fopen("database.txt", "w");
     if (!file) {
         printf("Missing database.txt file!\n");
@@ -1028,10 +1093,13 @@ void prestigeData(int* level, int* experience, int* plrlvl, int* elo, char* rank
     fprintf(file, "PB:%lf\n", *pb);
     fprintf(file, "TRIAL_PB:%d\n", *trialpb);
     fprintf(file, "RANKED_PB:%lf\n", *rankedpb);
+    fprintf(file, "LIMBO_PB:%lf\n", *limbopb);
     fprintf(file, "WINSTREAK_FP:%d\n", *winstreak);
     fprintf(file, "WINSTREAK_RANKED:%d\n", *winstreakranked);
+    fprintf(file, "WINSTREAK_LIMBO:%d\n", *winstreaklimbo);
     fprintf(file, "PEAK_WINSTREAK_FP:%d\n", *highestwinstreak);
     fprintf(file, "PEAK_WINSTREAK_RANKED:%d\n", *highestwinstreakranked);
+    fprintf(file, "PEAK_WINSTREAK_LIMBO:%d\n", *peakwinstreaklimbo);
     fprintf(file, "RANK_TIER:%d\n", *rankTier);
 
     fclose(file);
@@ -1075,16 +1143,19 @@ void getPlayerName(char* name, char* origName) {
 
 void checkElo(int* elo, int* rankInt, int* rankTier, const char* rankedLadder[], int maxRank)
 {
-    while (*elo >= 100 && *rankInt < maxRank)
-    {
-        *elo -= 100;
-        if (*rankTier == 3) {
-            *rankTier = 1;
-            ++(*rankInt);
-        }
-        else {
-            ++(*rankTier);
-        }
+    int totalRankUps = (*rankInt * 3) + (*rankTier - 1), additionalRankUps = *elo / 100;
+    totalRankUps += additionalRankUps;
+    *elo %= 100;
+    *rankInt = totalRankUps / 3;
+    *rankTier = (totalRankUps % 3) + 1;
+
+    if (*rankInt >= maxRank) {
+        *rankInt = maxRank - 1;
+        *rankTier = 3;
+        *elo += (totalRankUps - (maxRank * 3 - 1)) * 100;
+        printf("\nRanked up! You are now %s %d!\n", rankedLadder[*rankInt], *rankTier);
+    }
+    else if (additionalRankUps > 0) {
         printf("\nRanked up! You are now %s %d!\n", rankedLadder[*rankInt], *rankTier);
     }
 }
@@ -1184,49 +1255,85 @@ void gameCountdown(char* categoryName, double customDelay, int wordAmount, char*
     printf("\nGame started! Quickly type the word below in less than %d seconds!\n\n", *WordTimer);
 }
 
-void printWords(int usedCount, int wordCount, char* difficulty, int customDelay, bool used[250], char words[250][50], char* input, bool* overtime, int mistakes, bool* hardcoreDeath, int HardcoreOn, int ASCII, double rankedpb, int level, int experience, int playerLevel, int elo, char* rank, char* name, int prestige, double pb, int trialpb, int winstreak, int peakwinstreak, int winstreakrank, int peakwinstreakrank, int rankTier, bool trialGamemode, int WordTimer, bool rankedGamemode, int SpeedrunOn, int rankInt, int eloGained, const char** rankedLadder, int maxRank, bool freeplayMode, bool customMode, bool safe, bool insanity)
+void printWords(int usedCount, int wordCount, char* difficulty, int customDelay, bool used[250], char words[250][50], char* input, bool* overtime, int mistakes, bool* hardcoreDeath, int HardcoreOn, int ASCII, double rankedpb, int level, int experience, int playerLevel, int elo, char* rank, char* name, int prestige, double pb, int trialpb, int winstreak, int peakwinstreak, int winstreakrank, int peakwinstreakrank, int rankTier, bool trialGamemode, int WordTimer, bool rankedGamemode, int SpeedrunOn, int rankInt, int eloGained, const char** rankedLadder, int maxRank, bool freeplayMode, bool customMode, bool safe, bool insanity, bool limboMode, double* limbopb, int* winstreaklimbo, int* peakwinstreaklimbo)
 {
+    system("cls");
     DWORD start = GetTickCount64();
     *overtime = false;
     *hardcoreDeath = false;
 
-    while (trialGamemode || usedCount < wordCount) {
-
+    while ((trialGamemode || usedCount < wordCount) && (!limboMode || usedCount < wordCount)) {
         int index = 0;
-        do {
+        if (trialGamemode) {
+            // For trial mode, pick any random word (infinite mode)
             wait(0.25);
             index = rand() % wordCount;
-        } while (used[index]);
-
-        wait(0.25);
+            wait(0.25);
+        }
+        else {
+            // For other modes, ensure no word is repeated
+            do {
+                wait(0.25);
+                index = rand() % wordCount;
+            } while (used[index]);
+            wait(0.25);
+        }
 
         bool isDecoy = false;
-        if (insanity && (rand() % 3 == 0)) {
+        if (!limboMode && insanity && (rand() % 3 == 0)) {
             isDecoy = true;
-
             printf("\n\033[1;31m%s\033[0m\n", words[index]);
-
             DWORD decoyStart = GetTickCount64();
             DWORD timeout = decoyStart + 3000;
-
             bool typedSomething = false;
-            input[0] = '\0'; 
+            input[0] = '\0';
             while (GetTickCount64() < timeout) {
                 if (_kbhit()) {
-                    scanf("%49s", input); 
+                    scanf("%49s", input);
                     typedSomething = true;
                     break;
                 }
                 wait(0.05);
             }
-
-            if (typedSomething) {
-                DWORD now = GetTickCount64();
-                if (now < timeout) {
+            clear();
+            if (typedSomething && strcmp(input, words[index]) == 0) {
+                printf("\n\033[1;31mDECOY!\033[0m\n");
+                mistakes++;
+                if (HardcoreOn == 1) {
+                    *hardcoreDeath = true;
+                    break;
+                }
+                if (trialGamemode) {
+                    break;
                 }
             }
+            continue;
+        }
+        if (limboMode && insanity && (rand() % 3 == 0)) {
+            isDecoy = true;
+            printf("\n\033[1;31m%s\033[0m\n", words[index]);
+            DWORD decoyStart = GetTickCount64();
+            DWORD decoyEnd = decoyStart + 1000;
 
-            clear(); 
+            while (GetTickCount64() < decoyEnd) {
+                wait(0.05);
+            }
+
+            system("cls");
+            printf("Type the word: ");
+
+            DWORD timeLimit = decoyStart + (DWORD)WordTimer * 1000;
+            input[0] = '\0';
+            bool typedSomething = false;
+
+            while (GetTickCount64() < timeLimit && !typedSomething) {
+                if (_kbhit()) {
+                    scanf("%49s", input);
+                    typedSomething = true;
+                    break;
+                }
+                wait(0.05);
+            }
 
             if (typedSomething && strcmp(input, words[index]) == 0) {
                 printf("\n\033[1;31mDECOY!\033[0m\n");
@@ -1239,38 +1346,80 @@ void printWords(int usedCount, int wordCount, char* difficulty, int customDelay,
                     break;
                 }
             }
-
             continue;
         }
 
         printf("\n%s\n", words[index]);
+        if (limboMode) {
+            DWORD wordStart = GetTickCount64();
+            DWORD wordDisplayEnd = wordStart + 250;
+            DWORD timeLimit = wordStart + (DWORD)WordTimer * 1000;
 
-        DWORD countdownStart = GetTickCount64();
-        scanf("%49s", input);
-        DWORD countdownEnd = GetTickCount64();
+            while (GetTickCount64() < wordDisplayEnd) {
+                wait(0.05);
+            }
 
-        if ((countdownEnd - countdownStart) >= (DWORD)WordTimer * 1000) {
-            *overtime = true;
-            break;
-        }
+            system("cls");
+            printf("Type the word: ");
 
-        clear(); 
-        used[index] = true;
-        usedCount++;
-        wait(0.1);
+            input[0] = '\0';
+            bool inputReceived = false;
 
-        if (strcmp(input, words[index]) != 0) {
-            mistakes++;
-            if (HardcoreOn == 1) {
-                *hardcoreDeath = true;
+            while (GetTickCount64() < timeLimit && !inputReceived) {
+                if (_kbhit()) {
+                    scanf("%49s", input);
+                    inputReceived = true;
+                    break;
+                }
+                wait(0.05);
+            }
+
+            if (GetTickCount64() >= timeLimit) {
+                *overtime = true;
                 break;
             }
-            if (trialGamemode) {
+
+            if (!inputReceived || strcmp(input, words[index]) != 0) {
+                mistakes++;
+                if (HardcoreOn == 1) {
+                    *hardcoreDeath = true;
+                    break;
+                }
+                // Continue playing in limbo mode even with mistakes
+            }
+
+            if (!trialGamemode) {
+                used[index] = true;
+            }
+            usedCount++;
+            wait(0.1);
+        }
+        else {
+            DWORD countdownStart = GetTickCount64();
+            scanf("%49s", input);
+            DWORD countdownEnd = GetTickCount64();
+            if ((countdownEnd - countdownStart) >= (DWORD)WordTimer * 1000) {
+                *overtime = true;
                 break;
+            }
+            clear();
+            if (!trialGamemode) {
+                used[index] = true;
+            }
+            usedCount++;
+            wait(0.1);
+            if (strcmp(input, words[index]) != 0) {
+                mistakes++;
+                if (HardcoreOn == 1) {
+                    *hardcoreDeath = true;
+                    break;
+                }
+                if (trialGamemode) {
+                    break;
+                }
             }
         }
     }
-
 
     DWORD end = GetTickCount64();
     DWORD elapsed = end - start;
@@ -1292,337 +1441,453 @@ void printWords(int usedCount, int wordCount, char* difficulty, int customDelay,
 
     if (safe) {
         printf("Safe Mode is ON, no ELO or EXP will be granted for this session.");
-    } 
+    }
 
-            printf("Game concluded, here are your stats:\n", mistakes);
+    printf("Game concluded, here are your stats:\n");
 
-            double accuracy = (usedCount > 0) ? (100.0 * (usedCount - mistakes) / usedCount) : 0.0;
-            if (!trialGamemode) {
-                printf("\nTotal mistakes: %d\nAccuracy: %.2f%%\n", mistakes, accuracy);
+    double accuracy = (usedCount > 0) ? (100.0 * (usedCount - mistakes) / usedCount) : 0.0;
+    if (!trialGamemode) {
+        printf("\nTotal mistakes: %d\nAccuracy: %.2f%%\n", mistakes, accuracy);
+    }
+
+    if (trialGamemode == true) {
+        printf("\nTotal words: %d", usedCount);
+
+        if (*overtime || mistakes > 0 || *hardcoreDeath) {
+            if (*overtime) {
+                strcpy(reason, "You took longer than the allowed time to write a word!");
             }
-
-            if (trialGamemode == true) {
-                printf("\nTotal words: %d", usedCount);
-
-                if (*overtime || mistakes > 0 || *hardcoreDeath) {
-                    if (*overtime) {
-                        strcpy(reason, "You took longer than the allowed time to write a word!");
-                    }
-                    else if (*hardcoreDeath) {
-                        strcpy(reason, "You made a mistake in hardcore mode!");
-                    }
-                    else {
-                        strcpy(reason, "You made a mistake!");
-                    }
-                    printf("\nGame ended: %s", reason);
-                }
-                else {
-                    printf("\nCongratulations! You completed all words successfully!");
-                }
-
-                if (usedCount > trialpb && !safe) {
-                    printf("\nElapsed time: %.2f seconds (NEW PERSONAL BEST!)\n", elapsed / 1000.0);
-                    trialpb = usedCount;
-                    saveData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier);
-                    printf("Current personal best: %d words", trialpb);
-                }
-                else {
-                    printf("\nElapsed time: %.2f seconds\n", elapsed / 1000.0);
-                    printf("Current personal best: %d words", trialpb);
-                }
+            else if (*hardcoreDeath) {
+                strcpy(reason, "You made a mistake in hardcore mode!");
             }
             else {
-                printf("Elapsed time: %.2f seconds", elapsed / 1000.0);
+                strcpy(reason, "You made a mistake!");
+            }
+            printf("\nGame ended: %s", reason);
+        }
+        else {
+            printf("\nCongratulations! You completed all words successfully!");
+        }
 
-                if (mistakes == 0 && *overtime == false && *hardcoreDeath == false) {
-                    bool isNewPB = false;
+        if (usedCount > trialpb && !safe) {
+            printf("\nElapsed time: %.2f seconds (NEW PERSONAL BEST!)\n", elapsed / 1000.0);
+            trialpb = usedCount;
+            saveData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier, limbopb, winstreaklimbo, peakwinstreaklimbo);
+            printf("Current personal best: %d words", trialpb);
+        }
+        else {
+            printf("\nElapsed time: %.2f seconds\n", elapsed / 1000.0);
+            printf("Current personal best: %d words", trialpb);
+        }
+    }
+    else {
+        printf("Elapsed time: %.2f seconds", elapsed / 1000.0);
 
-                    if (rankedGamemode && !safe) {
-                        if (rankedpb == 0.000000 || elapsed < rankedpb) {
-                            printf(" (NEW PERSONAL BEST!)\n");
-                            rankedpb = elapsed;
-                            isNewPB = true;
-                            saveData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier);
-                        }
-                        else {
-                            printf("\n");
-                        }
-                        printf("Current personal best: %.2f seconds", rankedpb / 1000.0);
-                    }
-                    else if (freeplayMode && !safe) {
-                        if (pb == 0.000000 || elapsed < pb) {
-                            printf(" (NEW PERSONAL BEST!)\n");
-                            pb = elapsed;
-                            isNewPB = true;
-                            saveData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier);
-                        }
-                        else {
-                            printf("\n");
-                        }
-                        printf("Current personal best: %.2f seconds", pb / 1000.0);
-                    }
-                    else if (customMode || safe) {
-                        printf("\n");
-                    }
-                }
-                else if (mistakes > 0) {
-                    printf(" (You must make no mistakes to set a personal best!)\n");
-                    if (rankedGamemode) {
-                        if (rankedpb > 0) {
-                            printf("Current personal best: %.2f seconds", rankedpb / 1000.0);
-                        }
-                    }
-                    else if (freeplayMode) {
-                        if (pb > 0) {
-                            printf("Current personal best: %.2f seconds", pb / 1000.0);
-                        }
-                    }
-                }
-                else if (*overtime) {
-                    printf(" (You took too long to complete the game!)\n");
-                    if (rankedGamemode) {
-                        if (rankedpb > 0) {
-                            printf("Current personal best: %.2f seconds", rankedpb / 1000.0);
-                        }
-                    }
-                    else if (freeplayMode) {
-                        if (pb > 0) {
-                            printf("Current personal best: %.2f seconds", pb / 1000.0);
-                        }
-                    }
+        if (mistakes == 0 && *overtime == false && *hardcoreDeath == false) {
+            bool isNewPB = false;
+
+            if (rankedGamemode && !safe) {
+                if (rankedpb == 0.000000 || elapsed < rankedpb) {
+                    printf(" (NEW PERSONAL BEST!)\n");
+                    rankedpb = elapsed;
+                    isNewPB = true;
+                    saveData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier, limbopb, winstreaklimbo, peakwinstreaklimbo);
                 }
                 else {
                     printf("\n");
-                    if (rankedGamemode) {
-                        if (rankedpb > 0) {
-                            printf("Current personal best: %.2f seconds", rankedpb / 1000.0);
-                        }
-                    }
-                    else if (freeplayMode) {
-                        if (pb > 0) {
-                            printf("Current personal best: %.2f seconds", pb / 1000.0);
-                        }
-                    }
                 }
-
-                if (rankedGamemode) {
-                    int eloGained = (wordCount - (mistakes * 3));
-                    double requirement = 0.7 * wordCount;
-                    int eloLost = eloGained / 2;
-
-                    if (eloGained >= requirement && !*overtime && !*hardcoreDeath) {
-                        printf("\nGame status: WIN");
-
-                        if (!safe) {
-                            winstreakrank++;
-                            switch (SpeedrunOn) {
-                            case 0:
-                                switch (HardcoreOn) {
-                                case 0:
-                                    experience += (usedCount * 10);
-                                    elo = elo + eloGained;
-                                    printf("\nELO gained: %d", eloGained);
-                                    printf("\nEXP gained: %d", usedCount * 10);
-                                    break;
-                                case 1:
-                                    experience += (usedCount * 10) + 50;
-                                    elo = elo + eloGained + 10;
-                                    printf("\nELO gained: %d ( +10 Hardcore Mode)", eloGained + 10);
-                                    printf("\nEXP gained: %d ( +50 Hardcore Mode)", (usedCount * 10) + 50);
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                switch (HardcoreOn) {
-                                case 0:
-                                    experience += (usedCount * 10) + 50;
-                                    elo = elo + eloGained + 10;
-                                    printf("\nELO gained: %d (+10 Speedrun Mode)", eloGained + 10);
-                                    printf("\nEXP gained: %d (+50 Speedrun Mode)", (usedCount * 10) + 50);
-                                    break;
-                                case 1:
-                                    experience += (usedCount * 10) + 100;
-                                    elo = elo + eloGained + 20;
-                                    printf("\nELO gained: %d (+20 Speedrun Mode + Hardcore Mode)", eloGained + 20);
-                                    printf("\nEXP gained: %d (+100 Speedrun Mode + Hardcore Mode)", (usedCount * 10) + 100);
-                                    break;
-                                }
-                                break;
-                            }
-                        }
-
-                        printf("\nCurrent Ranked winstreak: %d", winstreakrank);
-                        if (peakwinstreakrank < winstreakrank) {
-                            peakwinstreakrank = winstreakrank;
-                        }
-
-                        printf("\nHighest Ranked winstreak: %d", peakwinstreakrank);
-                        checkLvl(&playerLevel, &experience);
-                    }
-                    else {
-                        if (!safe) {
-                            loseGame(overtime, reason, mistakes, HardcoreOn, trialGamemode);
-                            switch (SpeedrunOn) {
-                            case 0:
-                                switch (HardcoreOn) {
-                                case 0:
-                                    experience += (usedCount * 5);
-                                    printf("\nELO lost: %d", -eloLost);
-                                    printf("\nEXP gained: %d", usedCount * 5);
-                                    break;
-                                case 1:
-                                    experience += (usedCount * 5) - 50;
-                                    elo = elo - 10;
-                                    printf("\nELO lost: %d (-10 Hardcore Mode)", -eloLost - 10);
-                                    printf("\nEXP gained: %d (-50 Hardcore Mode)", (usedCount * 5) - 50);
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                switch (HardcoreOn) {
-                                case 0:
-                                    experience += (usedCount * 5) - 50;
-                                    elo = elo - 10;
-                                    printf("\nELO lost: %d (-10 Speedrun Mode)", -eloLost - 10);
-                                    printf("\nEXP gained: %d (-50 Speedrun Mode)", (usedCount * 5) - 50);
-                                    break;
-                                case 1:
-                                    experience += (usedCount * 5) - 100;
-                                    elo = elo - 20;
-                                    printf("\nELO lost: %d (-20 Speedrun Mode + Hardcore Mode)", -eloLost - 20);
-                                    printf("\nEXP gained: %d (-100 Speedrun Mode + Hardcore Mode)", (usedCount * 5) - 100);
-                                    break;
-                                }
-                                break;
-                            }
-
-                            if ((elo - eloLost) < 0) {
-                                elo = 0;
-                            }
-                            else {
-                                elo = elo - eloLost;
-                            }
-                            winstreakrank = 0;
-                        }
-
-                        printf("\nCurrent Ranked winstreak: %d", winstreakrank);
-                        printf("\nHighest Ranked winstreak: %d", peakwinstreakrank);
-                    }
-
-                    checkElo(&elo, &rankInt, &rankTier, rankedLadder, maxRank);
-                    printf("\nCurrent rank: %s %d | %d/100ELO\n\n", rankedLadder[rankInt], rankTier, elo);
-                    saveData(&level, &experience, &playerLevel, &elo, rankedLadder[rankInt], name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier);
+                printf("Current personal best: %.2f seconds", rankedpb / 1000.0);
+            }
+            else if (freeplayMode && !limboMode && !safe) {
+                if (pb == 0.000000 || elapsed < pb) {
+                    printf(" (NEW PERSONAL BEST!)\n");
+                    pb = elapsed;
+                    isNewPB = true;
+                    saveData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier, limbopb, winstreaklimbo, peakwinstreaklimbo);
                 }
-                else if (freeplayMode) {
-                    int theoreticalEloGained = (wordCount - (mistakes * 3));
-                    double requirement = 0.7 * wordCount;
-
-                    if (theoreticalEloGained >= requirement && !*overtime && !*hardcoreDeath) {
-                        printf("\nGame status: WIN");
-                        if (!safe) {
-                            winstreak++;
-
-                            switch (SpeedrunOn) {
-                            case 0:
-                                switch (HardcoreOn) {
-                                case 0:
-                                    experience += (usedCount * 10);
-                                    printf("\nTheoretical ELO gain: %d", theoreticalEloGained);
-                                    printf("\nEXP gained: %d", usedCount * 10);
-                                    break;
-                                case 1:
-                                    experience += (usedCount * 10) + 50;
-                                    printf("\nTheoretical ELO gain: %d (+10 Hardcore Mode)", theoreticalEloGained + 10);
-                                    printf("\nEXP gained: %d (+50 Hardcore Mode)", (usedCount * 10) + 50);
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                switch (HardcoreOn) {
-                                case 0:
-                                    experience += (usedCount * 10) + 50;
-                                    printf("\nTheoretical ELO gain: %d (+10 Speedrun Mode)", theoreticalEloGained + 10);
-                                    printf("\nEXP gained: %d (+50 Speedrun Mode)", (usedCount * 10) + 50);
-                                    break;
-                                case 1:
-                                    experience += (usedCount * 10) + 100;
-                                    printf("\nTheoretical ELO gain: %d (+20 Speedrun Mode + Hardcore Mode)", theoreticalEloGained + 20);
-                                    printf("\nEXP gained: %d (+100 Speedrun Mode + Hardcore Mode)", (usedCount * 10) + 100);
-                                    break;
-                                }
-                                break;
-                            }
-                        }
-
-                        printf("\nCurrent winstreak: %d", winstreak);
-                        if (peakwinstreak < winstreak) {
-                            peakwinstreak = winstreak;
-                        }
-                        printf("\nHighest winstreak: %d", peakwinstreak);
-                        checkLvl(&playerLevel, &experience);
-                    }
-                    else {
-                        printf("\nGame status: LOSS");
-                        int theoreticalEloLost = theoreticalEloGained / 2;
-                        if (!safe) {
-                            winstreak = 0;
-
-                            switch (SpeedrunOn) {
-                            case 0:
-                                switch (HardcoreOn) {
-                                case 0:
-                                    experience += (usedCount * 5);
-                                    printf("\nTheoretical ELO loss: %d", -theoreticalEloLost);
-                                    printf("\nEXP gained: %d", usedCount * 5);
-                                    break;
-                                case 1:
-                                    experience += (usedCount * 5) - 50;
-                                    printf("\nTheoretical ELO loss: %d (-10 Hardcore Mode)", -theoreticalEloLost - 10);
-                                    printf("\nEXP gained: %d (-50 Hardcore Mode)", (usedCount * 5) - 50);
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                switch (HardcoreOn) {
-                                case 0:
-                                    experience += (usedCount * 5) - 50;
-                                    printf("\nTheoretical ELO loss: %d (-10 Speedrun Mode)", -theoreticalEloLost - 10);
-                                    printf("\nEXP gained: %d (-50 Speedrun Mode)", (usedCount * 5) - 50);
-                                    break;
-                                case 1:
-                                    experience += (usedCount * 5) - 100;
-                                    printf("\nTheoretical ELO loss: %d (-20 Speedrun Mode + Hardcore Mode)", -theoreticalEloLost - 20);
-                                    printf("\nEXP gained: %d (-100 Speedrun Mode + Hardcore Mode)", (usedCount * 5) - 100);
-                                    break;
-                                }
-                                break;
-                            }
-                        }
-
-                        printf("\nCurrent winstreak: %d", winstreak);
-                        printf("\nHighest winstreak: %d", peakwinstreak);
-                        checkLvl(&playerLevel, &experience);
-                    }
-                    saveData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier);
+                else {
+                    printf("\n");
                 }
-                else if (customMode) {
-                    printf("\nNo EXP or ELO gained in CUSTOM mode!");
+                printf("Current personal best: %.2f seconds", pb / 1000.0);
+            }
+            else if (limboMode && !safe) {
+                if (*limbopb == 0.000000 || elapsed < *limbopb) {
+                    printf(" (NEW PERSONAL BEST!)\n");
+                    *limbopb = elapsed;
+                    isNewPB = true;
+                    saveData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier, limbopb, winstreaklimbo, peakwinstreaklimbo);
+                }
+                else {
+                    printf("\n");
+                }
+                printf("Current personal best: %.2f seconds", *limbopb / 1000.0);
+            }
+            else if (customMode || safe) {
+                printf("\n");
+            }
+        }
+        else if (mistakes > 0) {
+            printf(" (You must make no mistakes to set a personal best!)\n");
+            if (rankedGamemode) {
+                if (rankedpb > 0) {
+                    printf("Current personal best: %.2f seconds", rankedpb / 1000.0);
                 }
             }
+            else if (freeplayMode) {
+                if (pb > 0) {
+                    printf("Current personal best: %.2f seconds", pb / 1000.0);
+                }
+            }
+            else if (limboMode) {
+                if (*limbopb > 0) {
+                    printf("Current personal best: %.2f seconds", *limbopb / 1000.0);
+                }
+            }
+        }
+        else if (*overtime) {
+            printf(" (You took too long to complete the game!)\n");
+            if (rankedGamemode) {
+                if (rankedpb > 0) {
+                    printf("Current personal best: %.2f seconds", rankedpb / 1000.0);
+                }
+            }
+            else if (freeplayMode) {
+                if (pb > 0) {
+                    printf("Current personal best: %.2f seconds", pb / 1000.0);
+                }
+            }
+            else if (limboMode) {
+                if (*limbopb > 0) {
+                    printf("Current personal best: %.2f seconds", *limbopb / 1000.0);
+                }
+            }
+        }
+        else {
+            printf("\n");
+            if (rankedGamemode) {
+                if (rankedpb > 0) {
+                    printf("Current personal best: %.2f seconds", rankedpb / 1000.0);
+                }
+            }
+            else if (freeplayMode) {
+                if (pb > 0) {
+                    printf("Current personal best: %.2f seconds", pb / 1000.0);
+                }
+            }
+            else if (limboMode) {
+                if (*limbopb > 0) {
+                    printf("Current personal best: %.2f seconds", *limbopb / 1000.0);
+                }
+            }
+        }
 
-            if (usedCount > 0) {
-                DWORD avgTime = elapsed / usedCount;
-                printf("\nAverage time for 1 word: %.2f seconds\n", avgTime / 1000.0);
+        if (rankedGamemode) {
+            int eloGained = (wordCount - (mistakes * 3));
+            double requirement = 0.7 * wordCount;
+            int eloLost = eloGained / 2;
+
+            if (eloGained >= requirement && !*overtime && !*hardcoreDeath) {
+                printf("\nGame status: WIN");
+
+                if (!safe) {
+                    winstreakrank++;
+                    switch (SpeedrunOn) {
+                    case 0:
+                        switch (HardcoreOn) {
+                        case 0:
+                            experience += (usedCount * 10);
+                            elo = elo + eloGained;
+                            printf("\nELO gained: %d", eloGained);
+                            printf("\nEXP gained: %d", usedCount * 10);
+                            break;
+                        case 1:
+                            experience += (usedCount * 10) + 50;
+                            elo = elo + eloGained + 10;
+                            printf("\nELO gained: %d (+10 Hardcore Mode)", eloGained + 10);
+                            printf("\nEXP gained: %d (+50 Hardcore Mode)", (usedCount * 10) + 50);
+                            break;
+                        }
+                        break;
+                    case 1:
+                        switch (HardcoreOn) {
+                        case 0:
+                            experience += (usedCount * 10) + 50;
+                            elo = elo + eloGained + 10;
+                            printf("\nELO gained: %d (+10 Speedrun Mode)", eloGained + 10);
+                            printf("\nEXP gained: %d (+50 Speedrun Mode)", (usedCount * 10) + 50);
+                            break;
+                        case 1:
+                            experience += (usedCount * 10) + 100;
+                            elo = elo + eloGained + 20;
+                            printf("\nELO gained: %d (+20 Speedrun Mode + Hardcore Mode)", eloGained + 20);
+                            printf("\nEXP gained: %d (+100 Speedrun Mode + Hardcore Mode)", (usedCount * 10) + 100);
+                            break;
+                        }
+                        break;
+                    }
+                }
+
+                printf("\nCurrent Ranked winstreak: %d", winstreakrank);
+                if (peakwinstreakrank < winstreakrank) {
+                    peakwinstreakrank = winstreakrank;
+                }
+
+                printf("\nHighest Ranked winstreak: %d", peakwinstreakrank);
+                checkLvl(&playerLevel, &experience);
             }
             else {
-                printf("\nAverage time for 1 word: %.2f seconds\n", elapsed / 1000.0);
+                if (!safe) {
+                    loseGame(overtime, reason, mistakes, HardcoreOn, trialGamemode);
+                    switch (SpeedrunOn) {
+                    case 0:
+                        switch (HardcoreOn) {
+                        case 0:
+                            experience += (usedCount * 5);
+                            printf("\nELO lost: %d", -eloLost);
+                            printf("\nEXP gained: %d", usedCount * 5);
+                            break;
+                        case 1:
+                            experience += (usedCount * 5) - 50;
+                            elo = elo - 10;
+                            printf("\nELO lost: %d (-10 Hardcore Mode)", -eloLost - 10);
+                            printf("\nEXP gained: %d (-50 Hardcore Mode)", (usedCount * 5) - 50);
+                            break;
+                        }
+                        break;
+                    case 1:
+                        switch (HardcoreOn) {
+                        case 0:
+                            experience += (usedCount * 5) - 50;
+                            elo = elo - 10;
+                            printf("\nELO lost: %d (-10 Speedrun Mode)", -eloLost - 10);
+                            printf("\nEXP gained: %d (-50 Speedrun Mode)", (usedCount * 5) - 50);
+                            break;
+                        case 1:
+                            experience += (usedCount * 5) - 100;
+                            elo = elo - 20;
+                            printf("\nELO lost: %d (-20 Speedrun Mode + Hardcore Mode)", -eloLost - 20);
+                            printf("\nEXP gained: %d (-100 Speedrun Mode + Hardcore Mode)", (usedCount * 5) - 100);
+                            break;
+                        }
+                        break;
+                    }
+
+                    if ((elo - eloLost) < 0) {
+                        elo = 0;
+                    }
+                    else {
+                        elo = elo - eloLost;
+                    }
+                    winstreakrank = 0;
+                }
+
+                printf("\nCurrent Ranked winstreak: %d", winstreakrank);
+                printf("\nHighest Ranked winstreak: %d", peakwinstreakrank);
             }
 
-            puts("\nExiting back to menu!\n\n");
-            freeplayMode = false;
-            rankedGamemode = false;
-            customMode = false;
-            trialGamemode = false;
+            checkElo(&elo, &rankInt, &rankTier, rankedLadder, maxRank);
+            printf("\nCurrent rank: %s %d | %d/100ELO\n\n", rankedLadder[rankInt], rankTier, elo);
+            saveData(&level, &experience, &playerLevel, &elo, rankedLadder[rankInt], name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier, limbopb, winstreaklimbo, peakwinstreaklimbo);
+        }
+        else if (freeplayMode && !limboMode) {
+            int theoreticalEloGained = (wordCount - (mistakes * 3));
+            double requirement = 0.7 * wordCount;
+
+            if (theoreticalEloGained >= requirement && !*overtime && !*hardcoreDeath) {
+                printf("\nGame status: WIN");
+                if (!safe) {
+                    winstreak++;
+
+                    switch (SpeedrunOn) {
+                    case 0:
+                        switch (HardcoreOn) {
+                        case 0:
+                            experience += (usedCount * 10);
+                            printf("\nTheoretical ELO gain: %d", theoreticalEloGained);
+                            printf("\nEXP gained: %d", usedCount * 10);
+                            break;
+                        case 1:
+                            experience += (usedCount * 10) + 50;
+                            printf("\nTheoretical ELO gain: %d (+10 Hardcore Mode)", theoreticalEloGained + 10);
+                            printf("\nEXP gained: %d (+50 Hardcore Mode)", (usedCount * 10) + 50);
+                            break;
+                        }
+                        break;
+                    case 1:
+                        switch (HardcoreOn) {
+                        case 0:
+                            experience += (usedCount * 10) + 50;
+                            printf("\nTheoretical ELO gain: %d (+10 Speedrun Mode)", theoreticalEloGained + 10);
+                            printf("\nEXP gained: %d (+50 Speedrun Mode)", (usedCount * 10) + 50);
+                            break;
+                        case 1:
+                            experience += (usedCount * 10) + 100;
+                            printf("\nTheoretical ELO gain: %d (+20 Speedrun Mode + Hardcore Mode)", theoreticalEloGained + 20);
+                            printf("\nEXP gained: %d (+100 Speedrun Mode + Hardcore Mode)", (usedCount * 10) + 100);
+                            break;
+                        }
+                        break;
+                    }
+                }
+
+                printf("\nCurrent winstreak: %d", winstreak);
+                if (peakwinstreak < winstreak) {
+                    peakwinstreak = winstreak;
+                }
+                printf("\nHighest winstreak: %d", peakwinstreak);
+                checkLvl(&playerLevel, &experience);
+            }
+            else {
+                printf("\nGame status: LOSS");
+                int theoreticalEloLost = theoreticalEloGained / 2;
+                if (!safe) {
+                    winstreak = 0;
+
+                    switch (SpeedrunOn) {
+                    case 0:
+                        switch (HardcoreOn) {
+                        case 0:
+                            experience += (usedCount * 5);
+                            printf("\nTheoretical ELO loss: %d", -theoreticalEloLost);
+                            printf("\nEXP gained: %d", usedCount * 5);
+                            break;
+                        case 1:
+                            experience += (usedCount * 5) - 50;
+                            printf("\nTheoretical ELO loss: %d (-10 Hardcore Mode)", -theoreticalEloLost - 10);
+                            printf("\nEXP gained: %d (-50 Hardcore Mode)", (usedCount * 5) - 50);
+                            break;
+                        }
+                        break;
+                    case 1:
+                        switch (HardcoreOn) {
+                        case 0:
+                            experience += (usedCount * 5) - 50;
+                            printf("\nTheoretical ELO loss: %d (-10 Speedrun Mode)", -theoreticalEloLost - 10);
+                            printf("\nEXP gained: %d (-50 Speedrun Mode)", (usedCount * 5) - 50);
+                            break;
+                        case 1:
+                            experience += (usedCount * 5) - 100;
+                            printf("\nTheoretical ELO loss: %d (-20 Speedrun Mode + Hardcore Mode)", -theoreticalEloLost - 20);
+                            printf("\nEXP gained: %d (-100 Speedrun Mode + Hardcore Mode)", (usedCount * 5) - 100);
+                            break;
+                        }
+                        break;
+                    }
+                }
+
+                printf("\nCurrent winstreak: %d", winstreak);
+                printf("\nHighest winstreak: %d", peakwinstreak);
+                checkLvl(&playerLevel, &experience);
+            }
+            saveData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier, limbopb, winstreaklimbo, peakwinstreaklimbo);
+        }
+        else if (limboMode) {
+            int theoreticalEloGained = (wordCount - (mistakes * 3));
+            double requirement = 0.7 * wordCount;
+
+            if (theoreticalEloGained >= requirement && !*overtime && !*hardcoreDeath) {
+                printf("\nGame status: WIN");
+                if (!safe) {
+                    (*winstreaklimbo)++;
+
+                    switch (SpeedrunOn) {
+                    case 0:
+                        switch (HardcoreOn) {
+                        case 0:
+                            experience += (usedCount * 10);
+                            printf("\nTheoretical ELO gain: %d", theoreticalEloGained);
+                            printf("\nEXP gained: %d", usedCount * 10);
+                            break;
+                        case 1:
+                            experience += (usedCount * 10) + 50;
+                            printf("\nTheoretical ELO gain: %d (+10 Hardcore Mode)", theoreticalEloGained + 10);
+                            printf("\nEXP gained: %d (+50 Hardcore Mode)", (usedCount * 10) + 50);
+                            break;
+                        }
+                        break;
+                    case 1:
+                        switch (HardcoreOn) {
+                        case 0:
+                            experience += (usedCount * 10) + 50;
+                            printf("\nTheoretical ELO gain: %d (+10 Speedrun Mode)", theoreticalEloGained + 10);
+                            printf("\nEXP gained: %d (+50 Speedrun Mode)", (usedCount * 10) + 50);
+                            break;
+                        case 1:
+                            experience += (usedCount * 10) + 100;
+                            printf("\nTheoretical ELO gain: %d (+20 Speedrun Mode + Hardcore Mode)", theoreticalEloGained + 20);
+                            printf("\nEXP gained: %d (+100 Speedrun Mode + Hardcore Mode)", (usedCount * 10) + 100);
+                            break;
+                        }
+                        break;
+                    }
+                }
+
+                printf("\nCurrent Limbo winstreak: %d", *winstreaklimbo);
+                if (*peakwinstreaklimbo < *winstreaklimbo) {
+                    *peakwinstreaklimbo = *winstreaklimbo;
+                }
+                printf("\nHighest Limbo winstreak: %d", *peakwinstreaklimbo);
+                checkLvl(&playerLevel, &experience);
+            }
+            else {
+                printf("\nGame status: LOSS");
+                int theoreticalEloLost = theoreticalEloGained / 2;
+                if (!safe) {
+                    *winstreaklimbo = 0;
+
+                    switch (SpeedrunOn) {
+                    case 0:
+                        switch (HardcoreOn) {
+                        case 0:
+                            experience += (usedCount * 5);
+                            printf("\nTheoretical ELO loss: %d", -theoreticalEloLost);
+                            printf("\nEXP gained: %d", usedCount * 5);
+                            break;
+                        case 1:
+                            experience += (usedCount * 5) - 50;
+                            printf("\nTheoretical ELO loss: %d (-10 Hardcore Mode)", -theoreticalEloLost - 10);
+                            printf("\nEXP gained: %d (-50 Hardcore Mode)", (usedCount * 5) - 50);
+                            break;
+                        }
+                        break;
+                    case 1:
+                        switch (HardcoreOn) {
+                        case 0:
+                            experience += (usedCount * 5) - 50;
+                            printf("\nTheoretical ELO loss: %d (-10 Speedrun Mode)", -theoreticalEloLost - 10);
+                            printf("\nEXP gained: %d (-50 Speedrun Mode)", (usedCount * 5) - 50);
+                            break;
+                        case 1:
+                            experience += (usedCount * 5) - 100;
+                            printf("\nTheoretical ELO loss: %d (-20 Speedrun Mode + Hardcore Mode)", -theoreticalEloLost - 20);
+                            printf("\nEXP gained: %d (-100 Speedrun Mode + Hardcore Mode)", (usedCount * 5) - 100);
+                            break;
+                        }
+                        break;
+                    }
+                }
+
+                printf("\nCurrent Limbo winstreak: %d", *winstreaklimbo);
+                printf("\nHighest Limbo winstreak: %d", *peakwinstreaklimbo);
+                checkLvl(&playerLevel, &experience);
+            }
+            clear();
+            saveData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier, limbopb, winstreaklimbo, peakwinstreaklimbo);
+        }
+        else if (customMode) {
+            printf("\nNo EXP or ELO gained in CUSTOM mode!");
+        }
+    }
+
+    if (usedCount > 0) {
+        DWORD avgTime = elapsed / usedCount;
+        printf("\nAverage time for 1 word: %.2f seconds\n", avgTime / 1000.0);
+    }
+    else {
+        printf("\nAverage time for 1 word: %.2f seconds\n", elapsed / 1000.0);
+    }
+
+    puts("\nExiting back to menu!");
 }
 
 void loseGame(bool overtime, char* reason, int mistakes, int HardcoreOn, bool trialGamemode) {
