@@ -914,9 +914,8 @@ int main()
                         strcpy(difficulty, "Hard");
                         gameCountdown(categoryName, customDelay, rankedwordCount, difficulty, &WordTimer, SpeedrunOn, HardcoreOn, HardcoreState, SpeedrunState, timeCountdown, trialGamemode, SafeOn, InsanityOn, SafeState, InsanityState);
                         printWords(usedCount, rankedwordCount, difficulty, customDelay, used, words, input, &overtime, mistakes, &hardcoreDeath, HardcoreOn, ASCII, rankedpb, level, experience, playerLevel, elo, rank, name, prestige, pb, trialpb, winstreak, peakwinstreak, winstreakrank, peakwinstreakrank, rankTier, trialGamemode, WordTimer, rankedGamemode, SpeedrunOn, rankInt, eloGained, rankedLadder, maxRank, freeplayMode, customMode, safe, insanity, limboMode, &limbopb, &winstreaklimbo, &peakwinstreaklimbo);
-
                         checkElo(&elo, &rankInt, &rankTier, rankedLadder, maxRank);
-
+                        clear();
                         continue;
                         }
                     else if (strcmp(userChoice, "DEBUG") == 0) {
@@ -1265,13 +1264,11 @@ void printWords(int usedCount, int wordCount, char* difficulty, int customDelay,
     while ((trialGamemode || usedCount < wordCount) && (!limboMode || usedCount < wordCount)) {
         int index = 0;
         if (trialGamemode) {
-            // For trial mode, pick any random word (infinite mode)
             wait(0.25);
             index = rand() % wordCount;
             wait(0.25);
         }
         else {
-            // For other modes, ensure no word is repeated
             do {
                 wait(0.25);
                 index = rand() % wordCount;
@@ -1385,7 +1382,6 @@ void printWords(int usedCount, int wordCount, char* difficulty, int customDelay,
                     *hardcoreDeath = true;
                     break;
                 }
-                // Continue playing in limbo mode even with mistakes
             }
 
             if (!trialGamemode) {
@@ -1634,6 +1630,7 @@ void printWords(int usedCount, int wordCount, char* difficulty, int customDelay,
 
                 printf("\nHighest Ranked winstreak: %d", peakwinstreakrank);
                 checkLvl(&playerLevel, &experience);
+                clear();
             }
             else {
                 if (!safe) {
@@ -1688,6 +1685,7 @@ void printWords(int usedCount, int wordCount, char* difficulty, int customDelay,
             checkElo(&elo, &rankInt, &rankTier, rankedLadder, maxRank);
             printf("\nCurrent rank: %s %d | %d/100ELO\n\n", rankedLadder[rankInt], rankTier, elo);
             saveData(&level, &experience, &playerLevel, &elo, rankedLadder[rankInt], name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier, limbopb, winstreaklimbo, peakwinstreaklimbo);
+            clear();
         }
         else if (freeplayMode && !limboMode) {
             int theoreticalEloGained = (wordCount - (mistakes * 3));
@@ -1778,10 +1776,12 @@ void printWords(int usedCount, int wordCount, char* difficulty, int customDelay,
                 printf("\nCurrent winstreak: %d", winstreak);
                 printf("\nHighest winstreak: %d", peakwinstreak);
                 checkLvl(&playerLevel, &experience);
+                clear();
             }
             saveData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier, limbopb, winstreaklimbo, peakwinstreaklimbo);
+            clear();
         }
-        else if (limboMode) {
+        else if (limboMode && !freeplayMode) {
             int theoreticalEloGained = (wordCount - (mistakes * 3));
             double requirement = 0.7 * wordCount;
 
@@ -1888,6 +1888,7 @@ void printWords(int usedCount, int wordCount, char* difficulty, int customDelay,
     }
 
     puts("\nExiting back to menu!");
+    clear();
 }
 
 void loseGame(bool overtime, char* reason, int mistakes, int HardcoreOn, bool trialGamemode) {
@@ -1908,6 +1909,7 @@ void loseGame(bool overtime, char* reason, int mistakes, int HardcoreOn, bool tr
     }
 
     printf("\nLoss reasoning: %s", reason);
+    clear();
 }
 
 void toggleOff(int* value, char* valueName, int SpeedrunOn, int HardcoreOn, char* speedrunState, char* hardcoreState, bool speed, bool hard, double customDelay, int wordAmount, int timeCountdown, int ASCII, int SafeOn, int InsanityOn, bool safe, bool insane, char* safeState, char* insanityState) {
