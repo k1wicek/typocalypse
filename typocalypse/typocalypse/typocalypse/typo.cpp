@@ -9,8 +9,8 @@
 #include <windows.h>
 #include <stdbool.h>
 #include <conio.h>
-#include <SDL.h>
-#include <SDL_mixer.h>
+#include <mmsystem.h>
+#pragma comment(lib, "winmm.lib")
 
 void wait(double time);
 void clear();
@@ -33,7 +33,7 @@ void toggleOn(int* value, char* valueName, int SpeedrunOn, int HardcoreOn, char*
 void trimNewline(char* userChoice);
 void NevimJakTohleNazvat(int HardcoreOn, int SpeedrunOn, int WordTimer, int SafeOn, int InsanityOn, char* HardcoreState, char* HardcoreMsg, char* SpeedrunState, char* SpeedrunMsg, char* SafeState, char* SafeMsg, char* InsanityState, char* InsanityMsg);
 
-int main(int argc, char* argv[])
+int main()
 {
     const char* rankedLadder[] = { "Copper", "Iron", "Bronze", "Silver", "Gold", "Platinum", "Emerald", "Sapphire", "Diamond", "Mythic", "Obsidian", "Legendary", "Eternal", "Transcendant", "Grandmaster" };
     double customDelay = 0.000000, pb = 0.000000, rankedpb = 0.000000, limbopb = 0.000000;
@@ -41,12 +41,14 @@ int main(int argc, char* argv[])
     char rank[50] = "", ASCIIstate[50] = "", name[50] = "", HardcoreState[50] = "", SafeState[50] = "", InsanityState[50] = "", userChoice[50] = "", customDifficulty[500] = "", customCategoryName[500] = "", HardcoreMsg[500] = "", SpeedrunState[50] = "", SpeedrunMsg[500] = "", ValueName[50], originalName[50], SafeMsg[500] = "", InsanityMsg[500] = "";
     bool prestigable = false, customDelayTime = false, newUser = false, trialGamemode = false, speed = false, hard = false, rankedGamemode = false, debug = false, freeplayMode = false, customMode = false, safe = false, insanity = false, limboMode = false;
     size_t len; 
-
     strcpy(originalName, name);
     loadData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier, &limbopb, &winstreaklimbo, &peakwinstreaklimbo);
     loadSettings(&customDelay, &wordAmount, &timeCountdown, &ASCII, &SpeedrunOn, &HardcoreOn, &SafeOn, &InsanityOn);
     saveData(&level, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier, &limbopb, &winstreaklimbo, &peakwinstreaklimbo);
     intro(name, originalName, newUser, playerLevel, prestigable, HardcoreOn, HardcoreState, HardcoreMsg, SpeedrunOn, SpeedrunState, SpeedrunMsg, WordTimer, ASCII, ASCIIstate, SafeOn, SafeMsg, SafeState, InsanityOn, InsanityMsg, InsanityState);
+    waveOutSetVolume(NULL, 0xBFFFBFFF);
+    PlaySound(TEXT("menu.wav"), NULL, SND_FILENAME | SND_ASYNC | SND_LOOP);
+    char buffer[256];
 
     while (true) {
         NevimJakTohleNazvat(HardcoreOn, SpeedrunOn, WordTimer, SafeOn, InsanityOn, HardcoreState, HardcoreMsg, SpeedrunState, SpeedrunMsg, SafeState, SafeMsg, InsanityState, InsanityMsg);
@@ -85,6 +87,8 @@ int main(int argc, char* argv[])
                 printf("\nPlaytester: Martin Petrak I1.C");
                 wait(customDelay);
                 printf("\nPlaytester: Jan Kalousek I1.C");
+                wait(customDelay);
+                printf("\nGame Music: Creo - Flow");
                 wait(customDelay);
                 printf("\nInspiration: Monkeytype, Typeracer");
                 wait(customDelay);
