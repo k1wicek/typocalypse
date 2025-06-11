@@ -1469,13 +1469,13 @@ void printWords(int usedCount, int wordCount, char* difficulty, int customDelay,
     char reason[100];
 
     if (ASCII == 1) {
-        puts("\n\n  .oooooo.                                   oooo                        o8i                       ");
-        puts(" d8P'  Y8b                                  888                        '                        ");
-        puts("888           .ooooo.  ooo. .oo.    .ooooo.   888  oooo  oooo   .oooo.o oooo   .ooooo.  ooo. .oo.  ");
-        puts("888          d88' 88b 888P\"Y88b  d88' \"Y8  888  888  888  d88(  \"8 888  d88' 88b 888P\"Y88b ");
-        puts("888          888   888  888   888  888        888   888   888  \"Y88b.   888  888   888  888   888 ");
-        puts("88b    ooo  888   888  888   888  888   .o8  888   888   888  o.  )88b  888  888   888  888   888 ");
-        puts(" Y8bood8P'  Y8bod8P' o888o o888o Y8bod8P' o888o  V88V\"V8P' 8\"\"888P' o888o Y8bod8P' o888o o888o\n\n");
+        puts("  .oooooo.                                   oooo                        o8o                       ");
+        puts(" d8P'  `Y8b                                  `888                        `\"'                       ");
+        puts("888           .ooooo.  ooo. .oo.    .ooooo.   888  oooo  oooo   .oooo.o oooo   .ooooo.  ooo. .oo. ");
+        puts("888          d88' `88b `888P\"Y88b  d88' `\"Y8  888  `888  `888  d88(  \"8 `888  d88' `88b `888P\"Y88b");
+        puts("888          888   888  888   888  888        888   888   888  `\"Y88b.   888  888   888  888   888 ");
+        puts("`88b    ooo  888   888  888   888  888   .o8  888   888   888  o.  )88b  888  888   888  888   888 ");
+        puts(" `Y8bood8P'  `Y8bod8P' o888o o888o `Y8bod8P' o888o  `V88V\"V8P' 8\"\"888P' o888o `Y8bod8P' o888o o888o\n");
     }
     else {
         puts("\n\nCONCLUSION\n\n");
