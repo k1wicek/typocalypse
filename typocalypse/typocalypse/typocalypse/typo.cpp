@@ -28,8 +28,8 @@ void intro(char* name, char* originalName, bool newUser, int playerLevel, bool p
 void gameCountdown(char* categoryName, double customDelay, int wordAmount, char* difficulty, int* WordTimer, int SpeedrunOn, int HardcoreOn, char* HardcoreState, char* SpeedrunState, int timeCountdown, bool trialGamemode, int SafeOn, int InsanityOn, char* SafeState, char* InsanityState);
 void printWords(int usedCount, int wordCount, char* difficulty, int customDelay, bool used[250], char words[250][50], char* input, bool* overtime, int mistakes, bool* hardcoreDeath, int HardcoreOn, int ASCII, double rankedpb, int level, int experience, int playerLevel, int elo, char* rank, char* name, int prestige, double pb, int trialpb, int winstreak, int peakwinstreak, int winstreakrank, int peakwinstreakrank, int rankTier, bool trialGamemode, int WordTimer, bool rankedGamemode, int SpeedrunOn, int rankInt, int eloGained, const char** rankedLadder, int maxRank, bool freeplayMode, bool customMode, bool safe, bool insanity, bool limboMode, double* limbopb, int* winstreaklimbo, int* peakwinstreaklimbo);
 void loseGame(bool overtime, char* reason, int mistakes, int HardcoreOn, bool trialGamemode);
-void toggleOff(int* value, char* valueName, int SpeedrunOn, int HardcoreOn, char* speedrunState, char* hardcoreState, bool speed, bool hard, double customDelay, int wordAmount, int timeCountdown, int ASCII, int SafeOn, int InsanityOn, bool safe, bool insane, char* safeState, char* insanityState);
-void toggleOn(int* value, char* valueName, int SpeedrunOn, int HardcoreOn, char* speedrunState, char* hardcoreState, bool speed, bool hard, double customDelay, int wordAmount, int timeCountdown, int ASCII, int SafeOn, int InsanityOn, bool safe, bool insane, char* safeState, char* insanityState);
+void toggleOff(int* value, char* valueName, int* SpeedrunOn, int* HardcoreOn, char* speedrunState, char* hardcoreState, bool speed, bool hard, double* customDelay, int* wordAmount, int* timeCountdown, int* ASCII, int* SafeOn, int* InsanityOn, bool safe, bool insane, char* safeState, char* insanityState);
+void toggleOn(int* value, char* valueName, int* SpeedrunOn, int* HardcoreOn, char* speedrunState, char* hardcoreState, bool speed, bool hard, double* customDelay, int* wordAmount, int* timeCountdown, int* ASCII, int* SafeOn, int* InsanityOn, bool safe, bool insane, char* safeState, char* insanityState);
 void trimNewline(char* userChoice);
 void NevimJakTohleNazvat(int HardcoreOn, int SpeedrunOn, int WordTimer, int SafeOn, int InsanityOn, char* HardcoreState, char* HardcoreMsg, char* SpeedrunState, char* SpeedrunMsg, char* SafeState, char* SafeMsg, char* InsanityState, char* InsanityMsg);
 
@@ -125,12 +125,12 @@ int main()
                     case 1:
                         speed = false;
                         strcpy(ValueName, "Speedrun Mode");
-                        toggleOff(&SpeedrunOn, ValueName, SpeedrunOn, HardcoreOn, SpeedrunState, HardcoreState, speed, hard, customDelay, wordAmount, timeCountdown, ASCII, SafeOn, InsanityOn, safe, insanity, SafeState, InsanityState);
+                        toggleOff(&SpeedrunOn, ValueName, &SpeedrunOn, &HardcoreOn, SpeedrunState, HardcoreState, speed, hard, &customDelay, &wordAmount, &timeCountdown, &ASCII, &SafeOn, &InsanityOn, safe, insanity, SafeState, InsanityState);
                         break;
                     case 0:
                         speed = true;
                         strcpy(ValueName, "Speedrun Mode");
-                        toggleOn(&SpeedrunOn, ValueName, SpeedrunOn, HardcoreOn, SpeedrunState, HardcoreState, speed, hard, customDelay, wordAmount, timeCountdown, ASCII, SafeOn, InsanityOn, safe, insanity, SafeState, InsanityState);
+                        toggleOn(&SpeedrunOn, ValueName, &SpeedrunOn, &HardcoreOn, SpeedrunState, HardcoreState, speed, hard, &customDelay, &wordAmount, &timeCountdown, &ASCII, &SafeOn, &InsanityOn, safe, insanity, SafeState, InsanityState);
                         break;
                     }
                     break;
@@ -140,12 +140,12 @@ int main()
                     case 1:
                         hard = false;
                         strcpy(ValueName, "Hardcore Mode");
-                        toggleOff(&HardcoreOn, ValueName, SpeedrunOn, HardcoreOn, SpeedrunState, HardcoreState, speed, hard, customDelay, wordAmount, timeCountdown, ASCII, SafeOn, InsanityOn, safe, insanity, SafeState, InsanityState);
+                        toggleOff(&HardcoreOn, ValueName, &SpeedrunOn, &HardcoreOn, SpeedrunState, HardcoreState, speed, hard, &customDelay, &wordAmount, &timeCountdown, &ASCII, &SafeOn, &InsanityOn, safe, insanity, SafeState, InsanityState);
                         break;
                     case 0:
                         hard = true;
                         strcpy(ValueName, "Hardcore Mode");
-                        toggleOn(&HardcoreOn, ValueName, SpeedrunOn, HardcoreOn, SpeedrunState, HardcoreState, speed, hard, customDelay, wordAmount, timeCountdown, ASCII, SafeOn, InsanityOn, safe, insanity, SafeState, InsanityState);
+                        toggleOn(&HardcoreOn, ValueName, &SpeedrunOn, &HardcoreOn, SpeedrunState, HardcoreState, speed, hard, &customDelay, &wordAmount, &timeCountdown, &ASCII, &SafeOn, &InsanityOn, safe, insanity, SafeState, InsanityState);
                         break;
                     }
                     break;
@@ -155,12 +155,12 @@ int main()
                     case 1:
                         safe = false;
                         strcpy(ValueName, "Safe Mode");
-                        toggleOff(&SafeOn, ValueName, SpeedrunOn, HardcoreOn, SpeedrunState, HardcoreState, speed, hard, customDelay, wordAmount, timeCountdown, ASCII, SafeOn, InsanityOn, safe, insanity, SafeState, InsanityState);
+                        toggleOff(&SafeOn, ValueName, &SpeedrunOn, &HardcoreOn, SpeedrunState, HardcoreState, speed, hard, &customDelay, &wordAmount, &timeCountdown, &ASCII, &SafeOn, &InsanityOn, safe, insanity, SafeState, InsanityState);
                         break;
                     case 0:
                         safe = true;
                         strcpy(ValueName, "Safe Mode");
-                        toggleOn(&SafeOn, ValueName, SpeedrunOn, HardcoreOn, SpeedrunState, HardcoreState, speed, hard, customDelay, wordAmount, timeCountdown, ASCII, SafeOn, InsanityOn, safe, insanity, SafeState, InsanityState);
+                        toggleOn(&SafeOn, ValueName, &SpeedrunOn, &HardcoreOn, SpeedrunState, HardcoreState, speed, hard, &customDelay, &wordAmount, &timeCountdown, &ASCII, &SafeOn, &InsanityOn, safe, insanity, SafeState, InsanityState);
                         break;
                     }
                     break;
@@ -170,12 +170,12 @@ int main()
                     case 1:
                         insanity = false;
                         strcpy(ValueName, "Insanity Mode");
-                        toggleOff(&InsanityOn, ValueName, SpeedrunOn, HardcoreOn, SpeedrunState, HardcoreState, speed, hard, customDelay, wordAmount, timeCountdown, ASCII, SafeOn, InsanityOn, safe, insanity, SafeState, InsanityState);
+                        toggleOff(&InsanityOn, ValueName, &SpeedrunOn, &HardcoreOn, SpeedrunState, HardcoreState, speed, hard, &customDelay, &wordAmount, &timeCountdown, &ASCII, &SafeOn, &InsanityOn, safe, insanity, SafeState, InsanityState);
                         break;
                     case 0:
                         insanity = true;
                         strcpy(ValueName, "Insanity Mode");
-                        toggleOn(&InsanityOn, ValueName, SpeedrunOn, HardcoreOn, SpeedrunState, HardcoreState, speed, hard, customDelay, wordAmount, timeCountdown, ASCII, SafeOn, InsanityOn, safe, insanity, SafeState, InsanityState);
+                        toggleOn(&InsanityOn, ValueName, &SpeedrunOn, &HardcoreOn, SpeedrunState, HardcoreState, speed, hard, &customDelay, &wordAmount, &timeCountdown, &ASCII, &SafeOn, &InsanityOn, safe, insanity, SafeState, InsanityState);
                         break;
                     }
                     break;
@@ -220,7 +220,7 @@ int main()
                     scanf("%d", &wordAmount);
 
                     if (wordAmount >= 10 && wordAmount <= 100) {
-                        saveSettings(&customDelay, &wordAmount, &timeCountdown, &ASCII, &SpeedrunOn, &HardcoreOn, & SafeOn, &InsanityOn);
+                        saveSettings(&customDelay, &wordAmount, &timeCountdown, &ASCII, &SpeedrunOn, &HardcoreOn, &SafeOn, &InsanityOn);
                         printf("\nSuccessfully changed amount to %d words! Exiting back to menu. \n\n", wordAmount);
                         clear();
                     }
@@ -247,15 +247,15 @@ int main()
                     switch (ASCII) {
                     case 1:
                         strcpy(ValueName, "ASCII Art");
-                        toggleOff(&ASCII, ValueName, SpeedrunOn, HardcoreOn, SpeedrunState, HardcoreState, speed, hard, customDelay, wordAmount, timeCountdown, ASCII, SafeOn, InsanityOn, safe, insanity, SafeState, InsanityState);
+                        toggleOff(&ASCII, ValueName, &SpeedrunOn, &HardcoreOn, SpeedrunState, HardcoreState, speed, hard, &customDelay, &wordAmount, &timeCountdown, &ASCII, &SafeOn, &InsanityOn, safe, insanity, SafeState, InsanityState);
                     case 0:
                         strcpy(ValueName, "ASCII Art");
-                        toggleOn(&ASCII, ValueName, SpeedrunOn, HardcoreOn, SpeedrunState, HardcoreState, speed, hard, customDelay, wordAmount, timeCountdown, ASCII, SafeOn, InsanityOn, safe, insanity, SafeState, InsanityState);
+                        toggleOn(&ASCII, ValueName, &SpeedrunOn, &HardcoreOn, SpeedrunState, HardcoreState, speed, hard, &customDelay, &wordAmount, &timeCountdown, &ASCII, &SafeOn, &InsanityOn, safe, insanity, SafeState, InsanityState);
                         break;
                     }
                     saveSettings(&customDelay, &wordAmount, &timeCountdown, &ASCII, &SpeedrunOn, &HardcoreOn, &SafeOn, &InsanityOn);
                     break;
-                }            
+                }
                 case 5: {
                     clear();
                     getPlayerName(name, originalName);
@@ -305,9 +305,15 @@ int main()
                     printf("\nExiting back to menu. \n");
                     clear();
                     break;
-                    }
+                }
+                }
+                if (userChoiceInt < 1 || userChoiceInt > 7) {
+                    printf("\nInvalid response, exiting back to menu. \n");
+                    clear();
+                    continue;
                 }
             }
+    
             else if (strcmp(userChoice, "CAREER") == 0) {
                     printf("\nLEVEL: %d | %d/%dEXP\n", playerLevel, experience, (playerLevel * 1000));
                     printf("RANK: %s %d | %d/100ELO\n", rankedLadder[rankInt], rankTier, elo);
@@ -559,6 +565,7 @@ int main()
 
                         gameCountdown(categoryName, customDelay, wordAmount, difficulty, &WordTimer, SpeedrunOn, HardcoreOn, HardcoreState, SpeedrunState, timeCountdown, trialGamemode, SafeOn, InsanityOn, SafeState, InsanityState);
                         printWords(usedCount, wordAmount, difficulty, customDelay, used, words, input, &overtime, mistakes, &hardcoreDeath, HardcoreOn, ASCII, rankedpb, level, experience, playerLevel, elo, rank, name, prestige, pb, trialpb, winstreak, peakwinstreak, winstreakrank, peakwinstreakrank, rankTier, trialGamemode, WordTimer, rankedGamemode, SpeedrunOn, rankInt, eloGained, rankedLadder, maxRank, freeplayMode, customMode, safe, insanity, limboMode, &limbopb, &winstreaklimbo, &peakwinstreaklimbo);
+                        saveData(&level, &experience, &playerLevel, &elo, rankedLadder[rankInt], name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier, &limbopb, &winstreaklimbo, &peakwinstreaklimbo);
                         continue;
                     }
                     else if (strcmp(userChoice, "CUSTOM") == 0) {
@@ -581,7 +588,7 @@ int main()
                         }
 
 
-                        printf("WRITE - Edit and add your own words!\nPLAY - Play your own custom category!\nSETTINGS - Modify the category name, difficulty and word amount!\n\n");
+                        printf("WRITE - Edit and add your own words!\nPLAY - Play your own custom category!\nSETTINGS - Modify the category name, difficulty and word amount!\nDELETE - Delete the current words and have a fresh start!\n\n");
                         wait(customDelay);
                         printf("Select if you want to edit the file or play it: ");
 
@@ -617,7 +624,6 @@ int main()
                                 continue;
                             }
                             clear();
-
                             if (userChoiceInt == 1) {
                                 printf("Enter word amount as a whole number: ");
                                 if (scanf("%d", &wordAmountCustom) != 1) {
@@ -688,6 +694,14 @@ int main()
                                 continue;
                             }
                         }
+                        else if (strcmp(userChoice, "DELETE") == 0) {
+                            FILE* file = fopen("custom.txt", "w");
+                            if (!file) {
+                                printf("Missing %s file! Exiting back to menu!\n\n", filename);
+                                continue;
+                            }
+                            printf("Deletion succeeded! Returning to menu.\n");
+                        }
                         else if (strcmp(userChoice, "WRITE") == 0) {
                             FILE* file = fopen("custom.txt", "a");
                             if (!file) {
@@ -736,6 +750,7 @@ int main()
                             int wordCount = 0, mistakes = 0, usedCount = 0, eloGained = 0;
 
                             while (wordCount < 250 && fgets(words[wordCount], sizeof(words[wordCount]), file)) {
+                                words[wordCount][sizeof(words[wordCount]) - 1] = '\0';
                                 size_t lenWord = strlen(words[wordCount]);
                                 if (lenWord > 0 && words[wordCount][lenWord - 1] == '\n') {
                                     words[wordCount][lenWord - 1] = '\0';
@@ -747,10 +762,7 @@ int main()
 
                             gameCountdown(customCategoryName, customDelay, wordAmountCustom, customDifficulty, &customTimeLimit, SpeedrunOn, HardcoreOn, HardcoreState, SpeedrunState, timeCountdown, trialGamemode, SafeOn, InsanityOn, SafeState, InsanityState);
                             printWords(usedCount, wordAmountCustom, customDifficulty, customDelay, used, words, input, &overtime, mistakes, &hardcoreDeath, HardcoreOn, ASCII, rankedpb, level, experience, playerLevel, elo, rank, name, prestige, pb, trialpb, winstreak, peakwinstreak, winstreakrank, peakwinstreakrank, rankTier, trialGamemode, WordTimer, rankedGamemode, SpeedrunOn, rankInt, eloGained, rankedLadder, maxRank, freeplayMode, customMode, safe, insanity, limboMode, &limbopb, &winstreaklimbo, &peakwinstreaklimbo);
-
                             fclose(file);
-
-                            clear();
                             continue;
                         }
                         else {
@@ -930,6 +942,7 @@ int main()
                         gameCountdown(categoryName, customDelay, rankedwordCount, difficulty, &WordTimer, SpeedrunOn, HardcoreOn, HardcoreState, SpeedrunState, timeCountdown, trialGamemode, SafeOn, InsanityOn, SafeState, InsanityState);
                         printWords(usedCount, rankedwordCount, difficulty, customDelay, used, words, input, &overtime, mistakes, &hardcoreDeath, HardcoreOn, ASCII, rankedpb, level, experience, playerLevel, elo, rank, name, prestige, pb, trialpb, winstreak, peakwinstreak, winstreakrank, peakwinstreakrank, rankTier, trialGamemode, WordTimer, rankedGamemode, SpeedrunOn, rankInt, eloGained, rankedLadder, maxRank, freeplayMode, customMode, safe, insanity, limboMode, &limbopb, &winstreaklimbo, &peakwinstreaklimbo);
                         checkElo(&elo, &rankInt, &rankTier, rankedLadder, maxRank);
+                        saveData(&level, &experience, &playerLevel, &elo, rankedLadder[rankInt], name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier,  &limbopb, &winstreaklimbo, &peakwinstreaklimbo);
                         continue;
                         }
                     else if (strcmp(userChoice, "DEBUG") == 0) {
@@ -1293,6 +1306,7 @@ void printWords(int usedCount, int wordCount, char* difficulty, int customDelay,
     *hardcoreDeath = false;
 
     while ((trialGamemode || usedCount < wordCount) && (!limboMode || usedCount < wordCount)) {
+        words[wordCount][sizeof(words[wordCount]) - 1] = '\0';
         int index = 0;
 
         if (trialGamemode) {
@@ -1378,7 +1392,7 @@ void printWords(int usedCount, int wordCount, char* difficulty, int customDelay,
             continue;
         }
 
-        printf("\n%s\n", words[index]);
+        printf("%s\n", words[index]);
         if (limboMode) {
             DWORD wordStart = GetTickCount64();
             DWORD wordDisplayEnd = wordStart + 250;
@@ -1935,7 +1949,7 @@ void loseGame(bool overtime, char* reason, int mistakes, int HardcoreOn, bool tr
     printf("\nLoss reasoning: %s", reason);
     clear();
 }
-void toggleOff(int* value, char* valueName, int SpeedrunOn, int HardcoreOn, char* speedrunState, char* hardcoreState, bool speed, bool hard, double customDelay, int wordAmount, int timeCountdown, int ASCII, int SafeOn, int InsanityOn, bool safe, bool insane, char* safeState, char* insanityState) {
+void toggleOff(int* value, char* valueName, int* SpeedrunOn, int* HardcoreOn, char* speedrunState, char* hardcoreState, bool speed, bool hard, double* customDelay, int* wordAmount, int* timeCountdown, int* ASCII, int* SafeOn, int* InsanityOn, bool safe, bool insane, char* safeState, char* insanityState) {
     printf("Successfully toggled %s off. To toggle back on, go to settings and repeat the setting.\n\n", valueName);
     *value = 0;
 
@@ -1956,9 +1970,9 @@ void toggleOff(int* value, char* valueName, int SpeedrunOn, int HardcoreOn, char
     hard = false;
     safe = false;
     insane = false;
-    saveSettings(&customDelay, &wordAmount, &timeCountdown, &ASCII, &SpeedrunOn, &HardcoreOn, &SafeOn, &InsanityOn);
+    saveSettings(customDelay, wordAmount, timeCountdown, ASCII, SpeedrunOn, HardcoreOn, SafeOn, InsanityOn);
 }
-void toggleOn(int* value, char* valueName, int SpeedrunOn, int HardcoreOn, char* speedrunState, char* hardcoreState, bool speed, bool hard, double customDelay, int wordAmount, int timeCountdown, int ASCII, int SafeOn, int InsanityOn, bool safe, bool insane, char* safeState, char* insanityState) {
+void toggleOn(int* value, char* valueName, int* SpeedrunOn, int* HardcoreOn, char* speedrunState, char* hardcoreState, bool speed, bool hard, double* customDelay, int* wordAmount, int* timeCountdown, int* ASCII, int* SafeOn, int* InsanityOn, bool safe, bool insane, char* safeState, char* insanityState) {
     printf("Successfully toggled %s on. To toggle back off, go to settings and repeat the setting.\n\n", valueName);
     *value = 1;
 
@@ -1978,7 +1992,7 @@ void toggleOn(int* value, char* valueName, int SpeedrunOn, int HardcoreOn, char*
         insane = true;
         strcpy(insanityState, "ON");
     }
-    saveSettings(&customDelay, &wordAmount, &timeCountdown, &ASCII, &SpeedrunOn, &HardcoreOn, &SafeOn, &InsanityOn);
+    saveSettings(customDelay, wordAmount, timeCountdown, ASCII, SpeedrunOn, HardcoreOn, SafeOn, InsanityOn);
 }
 void trimNewline(char* userChoice) {
     size_t len = strlen(userChoice);
