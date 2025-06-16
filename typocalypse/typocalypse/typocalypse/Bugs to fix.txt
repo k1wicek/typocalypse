@@ -1,0 +1,12 @@
+Data not saving when game ends
+Reason: Values entered as values and not pointers
+Place: void printWords()
+Solution: Add pointers to values so they update
+
+Custom mode printing incorrectly
+Reason: Unknown?
+Solution: Removed
+
+Some texts print twice when exiting menus
+Reason: Wrong placement of continue statements
+Solution: Fix it idk

@@ -1,7 +1,6 @@
 ﻿#define _CRT_SECURE_NO_WARNINGS
 #define MINIAUDIO_IMPLEMENTATION
 #define MAX_SOUNDS 999999
-#include "miniaudio.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
@@ -11,6 +10,8 @@
 #include <windows.h>
 #include <stdbool.h>
 #include <conio.h>
+#include <ctype.h>
+#include "miniaudio.h"
 
 typedef struct {
     char filename[256];
@@ -32,11 +33,11 @@ void saveSettings(double* delay, int* wordAmount, int* timeCountdown, int* ASCII
 void saveCustomSettings(int* wordAmount, char* difficulty, char* name, int* timeLimit);
 void prestigeData(int* level, int* experience, int* plrlvl, int* elo, char* rank, char* name, int* prestige, double* pb, int* trialpb, double* rankedpb, int* winstreak, int* winstreakranked, int* highestwinstreak, int* highestwinstreakranked, int* rankTier, double* limbopb, int* winstreaklimbo, int* highestwinstreaklimbo);
 void getPlayerName(char* name, char* origName);
-void checkElo(int* elo, int* rankInt, int* rankTier, const char* rankedLadder[], int maxRank);
-void checkLvl(int* lvl, int* experience);
+void checkElo(int* elo, int* rankInt, int* rankTier, const char* rankedLadder[], int maxRank, int* coins, int* experience, int* playerLevel, char* rank, char* name, int* prestige, double* pb, int* trialpb, double* rankedpb, int* winstreak, int* winstreakrank, int* peakwinstreak, int* peakwinstreakrank, int* rankTierSave, double* limbopb, int* winstreaklimbo, int* peakwinstreaklimbo);
+void checkLvl(int* lvl, int* experience, int* coins, int* playerLevel, int* elo, char* rank, char* name, int* prestige, double* pb, int* trialpb, double* rankedpb, int* winstreak, int* winstreakrank, int* peakwinstreak, int* peakwinstreakrank, int* rankTier, double* limbopb, int* winstreaklimbo, int* peakwinstreaklimbo);
 void intro(char* name, char* originalName, bool newUser, int playerLevel, bool prestigable, int HardcoreOn, char* HardcoreState, char* HardcoreMsg, int SpeedrunOn, char* SpeedrunState, char* SpeedrunMsg, int WordTimer, int ASCII, char* ASCIIstate, int SafeOn, char* SafeMsg, char* SafeState, int InsanityOn, char* InsanityMsg, char* InsanityState);
 void gameCountdown(char* categoryName, double customDelay, int wordAmount, char* difficulty, int* WordTimer, int SpeedrunOn, int HardcoreOn, char* HardcoreState, char* SpeedrunState, int timeCountdown, bool trialGamemode, int SafeOn, int InsanityOn, char* SafeState, char* InsanityState, char* songName);
-void printWords(int usedCount, int wordCount, char* difficulty, int customDelay, bool used[250], char words[250][50], char* input, bool* overtime, int mistakes, bool* hardcoreDeath, int HardcoreOn, int ASCII, double rankedpb, int level, int experience, int playerLevel, int elo, char* rank, char* name, int prestige, double pb, int trialpb, int winstreak, int peakwinstreak, int winstreakrank, int peakwinstreakrank, int rankTier, bool trialGamemode, int WordTimer, bool rankedGamemode, int SpeedrunOn, int rankInt, int eloGained, const char** rankedLadder, int maxRank, bool freeplayMode, bool customMode, bool safe, bool insanity, bool limboMode, double* limbopb, int* winstreaklimbo, int* peakwinstreaklimbo, int wordAmount, int rankedwordCount, int customWordCount);
+void printWords(int usedCount, int wordCount, char* difficulty, int customDelay, bool used[250], char words[250][50], char* input, bool* overtime, int mistakes, bool* hardcoreDeath, int HardcoreOn, int ASCII, double rankedpb, int level, int experience, int playerLevel, int elo, char* rank, char* name, int prestige, double pb, int trialpb, int winstreak, int peakwinstreak, int winstreakrank, int peakwinstreakrank, int rankTier, bool trialGamemode, int WordTimer, bool rankedGamemode, int SpeedrunOn, int rankInt, int eloGained, const char** rankedLadder, int maxRank, bool freeplayMode, bool safe, bool insanity, bool limboMode, double* limbopb, int* winstreaklimbo, int* peakwinstreaklimbo, int wordAmount, int rankedwordCount, int customWordCount);
 void loseGame(bool overtime, char* reason, int mistakes, int HardcoreOn, bool trialGamemode);
 void toggleOff(int* value, char* valueName, int* SpeedrunOn, int* HardcoreOn, char* speedrunState, char* hardcoreState, bool speed, bool hard, double* customDelay, int* wordAmount, int* timeCountdown, int* ASCII, int* SafeOn, int* InsanityOn, bool safe, bool insane, char* safeState, char* insanityState);
 void toggleOn(int* value, char* valueName, int* SpeedrunOn, int* HardcoreOn, char* speedrunState, char* hardcoreState, bool speed, bool hard, double* customDelay, int* wordAmount, int* timeCountdown, int* ASCII, int* SafeOn, int* InsanityOn, bool safe, bool insane, char* safeState, char* insanityState);
@@ -47,6 +48,7 @@ bool initEngine();
 void playSound(const char* filename, bool loop);
 void stopSound(const char* filename);
 void cleanupEngine();
+void resetDefaultSettings(double* customDelay, int* wordAmount, int* coins, int* experience, int* playerLevel, int* elo, int* prestige, char* rank, int* trialpb, double* rankedpb, double* pb, double* limbopb, int* winstreak, int* winstreakrank, int* peakwinstreak, int* peakwinstreakrank, int* winstreaklimbo, int* peakwinstreaklimbo, int* HardcoreOn, int* SafeOn, int* InsanityOn, int* rankTier, char* customCategoryName, char* customDifficulty, char* name, int* wordAmountCustom, int* customTimeLimit, int* ASCII, int* timeCountdown, int* SpeedrunOn, char* originalName);
 
 int main()
 {
@@ -62,7 +64,7 @@ int main()
     double customDelay = 0.000000, pb = 0.000000, rankedpb = 0.000000, limbopb = 0.000000;
     int coins = 0, experience = 0, customTimeLimit = 5, playerLevel = 1, elo = 0, prestige = 0, wordAmount = 25, wordAmountCustom = 0, rankTier = 1, rankInt = 0, trialpb = 0, winstreak = 0, winstreakrank = 0, peakwinstreak = 0, peakwinstreakrank = 0, userChoiceInt = 0, timeCountdown = 10, ASCII = 1, HardcoreOn = 0, WordTimer = 5, maxRank = sizeof(rankedLadder) / sizeof(rankedLadder[0]) - 1, SpeedrunOn = 0, SafeOn = 0, InsanityOn = 0, winstreaklimbo = 0, peakwinstreaklimbo = 0, AudioState = 1, rankedwordAmount = 20;
     char rank[50] = "", ASCIIstate[50] = "", name[50] = "", HardcoreState[50] = "", SafeState[50] = "", InsanityState[50] = "", userChoice[50] = "", customDifficulty[500] = "", customCategoryName[500] = "", HardcoreMsg[500] = "", SpeedrunState[50] = "", SpeedrunMsg[500] = "", ValueName[50], originalName[50], SafeMsg[500] = "", InsanityMsg[500] = "";
-    bool prestigable = false, customDelayTime = false, newUser = false, trialGamemode = false, speed = false, hard = false, rankedGamemode = false, debug = false, freeplayMode = false, customMode = false, safe = false, insanity = false, limboMode = false;
+    bool prestigable = false, customDelayTime = false, newUser = false, trialGamemode = false, speed = false, hard = false, rankedGamemode = false, debug = false, freeplayMode = false, safe = false, insanity = false, limboMode = false;
     size_t len;
     strcpy(originalName, name);
     loadData(&coins, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier, &limbopb, &winstreaklimbo, &peakwinstreaklimbo);
@@ -123,8 +125,6 @@ int main()
                 printf("\nRanked Song: BoomKitty - Badland");
                 wait(customDelay);
                 printf("\nLimbo Song: Nighthawk22 - Isolation");
-                wait(customDelay);
-                printf("\nCustom Song: Dimrain47 - Every End");
                 wait(customDelay);
                 printf("\nName Selection Song: DOORS OST - Guiding Light");
                 wait(customDelay);
@@ -309,44 +309,7 @@ int main()
                     break;
                 }
                 case 6: {
-                    printf("Successfully reseted to default settings.\n\n");
-                    clear();
-                    wordAmount = 25;
-                    customDelay = 0.500000;
-                    coins = 0;
-                    experience = 0;
-                    playerLevel = 1;
-                    elo = 0;
-                    prestige = 0;
-                    strcpy(rank, "Copper");
-                    trialpb = 0;
-                    rankedpb = 0.000000;
-                    pb = 0.000000;
-                    limbopb = 0.000000;
-                    winstreak = 0;
-                    winstreakrank = 0;
-                    peakwinstreak = 0;
-                    peakwinstreakrank = 0;
-                    winstreaklimbo = 0;
-                    peakwinstreaklimbo = 0;
-                    HardcoreOn = 0;
-                    SafeOn = 0;
-                    InsanityOn = 0;
-                    rankTier = 1;
-                    strcpy(customCategoryName, "Custom");
-                    strcpy(customDifficulty, "Custom");
-                    strcpy(name, "Player");
-                    wordAmountCustom = 25;
-                    customTimeLimit = 5;
-                    FILE* file = fopen("textfiles/custom.txt", "w");
-                    ASCII = 1;
-                    timeCountdown = 10;
-                    SpeedrunOn = 0;
-                    stopSound("songs/menu.mp3");
-                    stopSound("songs/nameSong.mp3");
-                    saveSettings(&customDelay, &wordAmount, &timeCountdown, &ASCII, &SpeedrunOn, &HardcoreOn, &SafeOn, &InsanityOn);
-                    saveData(&coins, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier, &limbopb, &winstreaklimbo, &peakwinstreaklimbo);
-                    getPlayerName(name, originalName);
+                    resetDefaultSettings(&customDelay, &wordAmount, &coins, &experience, &playerLevel, &elo, &prestige, rank, &trialpb, &rankedpb, &pb, &limbopb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &winstreaklimbo, &peakwinstreaklimbo, &HardcoreOn, &SafeOn, &InsanityOn, &rankTier, customCategoryName, customDifficulty, name, &wordAmountCustom, &customTimeLimit, &ASCII, &timeCountdown, &SpeedrunOn, originalName);
                     break;
                 }
                 case 7: {
@@ -446,8 +409,6 @@ int main()
                 wait(customDelay);
                 printf("LIMBO - Test your memory, words only appear for a split second!\n");
                 wait(customDelay);
-                printf("CUSTOM - Add your own custom words and play with them!\n");
-                wait(customDelay);
                 printf("Your command: ");
                 memset(userChoice, 0, sizeof(userChoice));
 
@@ -461,7 +422,7 @@ int main()
                     trimNewline(userChoice);
                     if (strcmp(userChoice, "FREEPLAY") == 0) {
                         freeplayMode = true;
-                        rankedGamemode = trialGamemode = limboMode = customMode = false;
+                        rankedGamemode = trialGamemode = limboMode = false;
                         if (debug) {
                             printf("DEBUG: Entered Freeplay section\n");
                             printf("DEBUG: Expected FREEPLAY, got: %s\n", userChoice);
@@ -616,218 +577,10 @@ int main()
                         stopSound("songs/menu.mp3");
                         playSound("songs/freeplaySong.mp3", true);
                         gameCountdown(categoryName, customDelay, wordAmount, difficulty, &WordTimer, SpeedrunOn, HardcoreOn, HardcoreState, SpeedrunState, timeCountdown, trialGamemode, SafeOn, InsanityOn, SafeState, InsanityState, songName);
-                        printWords(usedCount, wordAmount, difficulty, customDelay, used, words, input, &overtime, mistakes, &hardcoreDeath, HardcoreOn, ASCII, rankedpb, coins, experience, playerLevel, elo, rank, name, prestige, pb, trialpb, winstreak, peakwinstreak, winstreakrank, peakwinstreakrank, rankTier, trialGamemode, WordTimer, rankedGamemode, SpeedrunOn, rankInt, eloGained, rankedLadder, maxRank, freeplayMode, customMode, safe, insanity, limboMode, &limbopb, &winstreaklimbo, &peakwinstreaklimbo, wordAmount, rankedwordAmount, wordAmountCustom);
-                        saveData(&coins, &experience, &playerLevel, &elo, rankedLadder[rankInt], name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier, &limbopb, &winstreaklimbo, &peakwinstreaklimbo);
+                        printWords(usedCount, wordAmount, difficulty, customDelay, used, words, input, &overtime, mistakes, &hardcoreDeath, HardcoreOn, ASCII, rankedpb, coins, experience, playerLevel, elo, rank, name, prestige, pb, trialpb, winstreak, peakwinstreak, winstreakrank, peakwinstreakrank, rankTier, trialGamemode, WordTimer, rankedGamemode, SpeedrunOn, rankInt, eloGained, rankedLadder, maxRank, freeplayMode, safe, insanity, limboMode, &limbopb, &winstreaklimbo, &peakwinstreaklimbo, wordAmount, rankedwordAmount, wordAmountCustom);
+                        checkLvl(&playerLevel, &experience, &coins, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier, &limbopb, &winstreaklimbo, &peakwinstreaklimbo);
                         stopSound("songs/freeplaySong.mp3");
-                        playSound("songs/menu.mp3", true);
-                        continue;
-                    }
-                    else if (strcmp(userChoice, "CUSTOM") == 0) {
-                        customMode = true;
-                        if (debug) {
-                            printf("DEBUG: Entered Custom section\n");
-                            printf("DEBUG: Expected CUSTOM, got: %s\n", userChoice);
-                        }
-                        if (ASCII == 1) {
-                            puts("\n\n  .oooooo.                            .                              ");
-                            puts(" d8P'  `Y8b                         .o8                              ");
-                            puts("888          oooo  oooo   .oooo.o .o888oo  .ooooo.  ooo. .oo.  .oo. ");
-                            puts("888          `888  `888  d88(  \"8   888   d88' `88b `888P\"Y88bP\"Y88b");
-                            puts("888           888   888  `\"Y88b.    888   888   888  888   888   888");
-                            puts("`88b    ooo   888   888  o.  )88b   888 . 888   888  888   888   888");
-                            puts(" `Y8bood8P'   `V88V\"V8P' 8\"\"888P'   \"888\" `Y8bod8P' o888o o888o o888o\n\n");
-                        }
-                        else {
-                            puts("\n\nCUSTOM\n\n");
-                        }
-
-
-                        printf("WRITE - Edit and add your own words!\nPLAY - Play your own custom category!\nSETTINGS - Modify the category name, difficulty and word amount!\nDELETE - Delete the current words and have a fresh start!\n\n");
-                        wait(customDelay);
-                        printf("Select if you want to edit the file or play it: ");
-
-                        if (fgets(userChoice, sizeof(userChoice), stdin) == NULL) {
-                            printf("Input error, try again.\n");
-                            clear();
-                            continue;
-                        }
-
-                        trimNewline(userChoice);
-
-                        char filename[64] = "custom.txt", settingsfilename[64] = "custom_settings.txt", songName[128];
-                        strcpy(songName, "Dimrain47 - Every End");
-
-                        if (strcmp(userChoice, "SETTINGS") == 0) {
-                            loadCustomSettings(&wordAmountCustom, customDifficulty, customCategoryName, &customTimeLimit);
-
-                            printf("\n1. Custom word amount: %d", wordAmountCustom);
-                            wait(customDelay);
-                            printf("\n2. Custom difficulty: %s", customDifficulty);
-                            wait(customDelay);
-                            printf("\n3. Custom category name: %s", customCategoryName);
-                            wait(customDelay);
-                            printf("\n4. Custom time limit for a word: %d seconds", customTimeLimit);
-                            wait(customDelay);
-                            printf("\n5. Wipe all data from the file");
-                            wait(customDelay);
-                            printf("\nType the number assigned to the setting to modify it: ");
-
-                            if (scanf("%d", &userChoiceInt) != 1) {
-                                printf("Invalid input. Returning to menu.\n");
-                                clear();
-                                continue;
-                            }
-                            clear();
-                            if (userChoiceInt == 1) {
-                                printf("Enter word amount as a whole number: ");
-                                if (scanf("%d", &wordAmountCustom) != 1) {
-                                    printf("Invalid input. Returning to menu.\n");
-                                    clear();
-                                    continue;
-                                }
-                                clear();
-                                saveCustomSettings(&wordAmountCustom, customDifficulty, customCategoryName, &customTimeLimit);
-                                printf("\nSuccessfully changed word amount to %d! Exiting back to menu.\n\n", wordAmountCustom);
-                                clear();
-                                continue;
-                            }
-                            else if (userChoiceInt == 2) {
-                                printf("Enter difficulty as a word: ");
-                                if (scanf("%49s", customDifficulty) != 1) {
-                                    printf("Invalid input. Returning to menu.\n");
-                                    clear();
-                                    continue;
-                                }
-                                clear();
-                                saveCustomSettings(&wordAmountCustom, customDifficulty, customCategoryName, &customTimeLimit);
-                                printf("\nSuccessfully changed difficulty to %s! Exiting back to menu.\n\n", customDifficulty);
-                                clear();
-                                continue;
-                            }
-                            else if (userChoiceInt == 3) {
-                                printf("Enter category name as a word: ");
-                                if (scanf("%49s", customCategoryName) != 1) {
-                                    printf("Invalid input. Returning to menu.\n");
-                                    clear();
-                                    continue;
-                                }
-                                clear();
-                                saveCustomSettings(&wordAmountCustom, customDifficulty, customCategoryName, &customTimeLimit);
-                                printf("\nSuccessfully changed category name to %s! Exiting back to menu.\n\n", customCategoryName);
-                                clear();
-                                continue;
-                            }
-                            else if (userChoiceInt == 4) {
-                                printf("Enter time limit as a whole number in seconds: ");
-                                if (scanf("%d", &customTimeLimit) != 1) {
-                                    printf("Invalid input. Returning to menu.\n");
-                                    clear();
-                                    continue;
-                                }
-                                clear();
-                                saveCustomSettings(&wordAmountCustom, customDifficulty, customCategoryName, &customTimeLimit);
-                                printf("\nSuccessfully changed time limit to %d secs! Exiting back to menu.\n\n", customTimeLimit);
-                                clear();
-                                continue;
-                            }
-                            else if (userChoiceInt == 5) {
-                                FILE* file = fopen("textfiles/custom.txt", "w");
-                                if (file) {
-                                    fclose(file);
-                                    printf("Successfully wiped all data from custom.txt\n");
-                                }
-                                else {
-                                    printf("Error wiping file.\n");
-                                }
-                                clear();
-                                continue;
-                            }
-                            else {
-                                printf("Invalid selection. Returning to menu.\n");
-                                clear();
-                                continue;
-                            }
-                        }
-                        else if (strcmp(userChoice, "DELETE") == 0) {
-                            FILE* file = fopen("textfiles/custom.txt", "w");
-                            if (!file) {
-                                printf("Missing %s file! Exiting back to menu!\n\n", filename);
-                                continue;
-                            }
-                            printf("Deletion succeeded! Returning to menu.\n");
-                        }
-                        else if (strcmp(userChoice, "WRITE") == 0) {
-                            FILE* file = fopen("textfiles/custom.txt", "a");
-                            if (!file) {
-                                printf("Missing %s file! Exiting back to menu!\n\n", filename);
-                                continue;
-                            }
-
-
-                            printf("\nType your words to add. Type EXIT to exit back to menu:\n");
-                            char newWord[50];
-                            while (1) {
-                                printf("> ");
-                                if (fgets(newWord, sizeof(newWord), stdin) == NULL) {
-                                    printf("Input error.\n");
-                                    break;
-                                }
-
-                                size_t len2 = strlen(newWord);
-                                if (len2 > 0 && newWord[len2 - 1] == '\n') {
-                                    newWord[len2 - 1] = '\0';
-                                }
-
-                                if (strcmp(newWord, "EXIT") == 0) {
-                                    break;
-                                }
-
-                                fprintf(file, "\n%s", newWord);
-                            }
-
-                            fclose(file);
-                            printf("Words added! Returning to menu.\n\n");
-                            continue;
-                        }
-
-                        else if (strcmp(userChoice, "PLAY") == 0) {
-                            stopSound("songs/menu.mp3");
-                            playSound("songs/customSong.mp3", true);
-                            FILE* file = fopen("textfiles/custom.txt", "r");
-                            if (!file) {
-                                printf("Missing %s file! Exiting back to menu!\n\n", filename);
-                                continue;
-                            }
-
-                            loadCustomSettings(&wordAmountCustom, customDifficulty, customCategoryName, &customTimeLimit);
-                            customMode = true;
-                            rankedGamemode = trialGamemode = limboMode = freeplayMode = false;
-                            char words[250][50], reason[100] = "", input[50];
-                            bool used[250] = { false }, overtime = false, hardcoreDeath = false;
-                            int wordCount = 0, mistakes = 0, usedCount = 0, eloGained = 0;
-
-                            while (wordCount < 250 && fgets(words[wordCount], sizeof(words[wordCount]), file)) {
-                                words[wordCount][sizeof(words[wordCount]) - 1] = '\0';
-                                size_t lenWord = strlen(words[wordCount]);
-                                if (lenWord > 0 && words[wordCount][lenWord - 1] == '\n') {
-                                    words[wordCount][lenWord - 1] = '\0';
-                                }
-                                wordCount++;
-                            }
-
-                            srand((unsigned int)time(NULL));
-
-                            gameCountdown(customCategoryName, customDelay, wordAmountCustom, customDifficulty, &customTimeLimit, SpeedrunOn, HardcoreOn, HardcoreState, SpeedrunState, timeCountdown, trialGamemode, SafeOn, InsanityOn, SafeState, InsanityState, songName);
-                            printWords(usedCount, wordAmountCustom, customDifficulty, customDelay, used, words, input, &overtime, mistakes, &hardcoreDeath, HardcoreOn, ASCII, rankedpb, coins, experience, playerLevel, elo, rank, name, prestige, pb, trialpb, winstreak, peakwinstreak, winstreakrank, peakwinstreakrank, rankTier, trialGamemode, WordTimer, rankedGamemode, SpeedrunOn, rankInt, eloGained, rankedLadder, maxRank, freeplayMode, customMode, safe, insanity, limboMode, &limbopb, &winstreaklimbo, &peakwinstreaklimbo, wordAmount, rankedwordAmount, wordAmountCustom);
-                            fclose(file);
-                            stopSound("songs/customSong.mp3");
-                            playSound("songs/menu.mp3", true);
-                            continue;
-                        }
-                        else {
-                            printf("Invalid response! Exiting back to menu!\n\n");
-                            continue;
-                        }
+                        playSound("songs/menu.mp3", true);                      
                         continue;
                     }
                     else if (strcmp(userChoice, "TRIAL") == 0) {
@@ -860,7 +613,7 @@ int main()
                         char words[250][50], categoryName[50], difficulty[50], input[50], reason[100] = "", songName[128];
                         bool used[250] = { false }, overtime = false, hardcoreDeath = false;
                         trialGamemode = true;
-                        rankedGamemode = customMode = limboMode = freeplayMode = false;
+                        rankedGamemode = limboMode = freeplayMode = false;
                         int wordCount = 0, mistakes = 0, usedCount = 0, averageTime = 0, eloGained = 0;
 
                         while (wordCount < 250 && fgets(words[wordCount], sizeof(words[wordCount]), file)) {
@@ -880,9 +633,8 @@ int main()
                         strcpy(songName, "ExileLord - Soulless 5");
 
                         gameCountdown(categoryName, customDelay, wordCount, difficulty, &WordTimer, SpeedrunOn, HardcoreOn, HardcoreState, SpeedrunState, timeCountdown, trialGamemode, SafeOn, InsanityOn, SafeState, InsanityState, songName);
-                        printWords(usedCount, wordAmount, difficulty, customDelay, used, words, input, &overtime, mistakes, &hardcoreDeath, HardcoreOn, ASCII, rankedpb, coins, experience, playerLevel, elo, rank, name, prestige, pb, trialpb, winstreak, peakwinstreak, winstreakrank, peakwinstreakrank, rankTier, trialGamemode, WordTimer, rankedGamemode, SpeedrunOn, rankInt, eloGained, rankedLadder, maxRank, freeplayMode, customMode, safe, insanity, limboMode, &limbopb, &winstreaklimbo, &peakwinstreaklimbo, wordAmount, rankedwordAmount, wordAmountCustom);
-                        checkLvl(&playerLevel, &experience);
-                        saveData(&coins, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier, &limbopb, &winstreaklimbo, &peakwinstreaklimbo);
+                        printWords(usedCount, wordAmount, difficulty, customDelay, used, words, input, &overtime, mistakes, &hardcoreDeath, HardcoreOn, ASCII, rankedpb, coins, experience, playerLevel, elo, rank, name, prestige, pb, trialpb, winstreak, peakwinstreak, winstreakrank, peakwinstreakrank, rankTier, trialGamemode, WordTimer, rankedGamemode, SpeedrunOn, rankInt, eloGained, rankedLadder, maxRank, freeplayMode, safe, insanity, limboMode, &limbopb, &winstreaklimbo, &peakwinstreaklimbo, wordAmount, rankedwordAmount, wordAmountCustom);
+                        checkLvl(&playerLevel, &experience, &coins, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier, &limbopb, &winstreaklimbo, &peakwinstreaklimbo);
                         stopSound("songs/trialSong.mp3");
                         playSound("songs/menu.mp3", true);
                         continue;
@@ -917,7 +669,7 @@ int main()
                         char words[250][50], categoryName[50], difficulty[50], input[50], reason[100] = "", songName[128];
                         bool used[250] = { false }, overtime = false, hardcoreDeath = false;
                         limboMode = true;
-                        rankedGamemode = customMode = trialGamemode = freeplayMode = false;
+                        rankedGamemode = trialGamemode = freeplayMode = false;
                         int wordCount = 0, mistakes = 0, usedCount = 0, averageTime = 0, eloGained = 0;
 
                         while (wordCount < 250 && fgets(words[wordCount], sizeof(words[wordCount]), file)) {
@@ -936,9 +688,8 @@ int main()
                         strcpy(difficulty, "Hard");
                         strcpy(songName, "Nighthawk22 - Isolation");
                         gameCountdown(categoryName, customDelay, wordAmount, difficulty, &WordTimer, SpeedrunOn, HardcoreOn, HardcoreState, SpeedrunState, timeCountdown, trialGamemode, SafeOn, InsanityOn, SafeState, InsanityState, songName);
-                        printWords(usedCount, wordAmount, difficulty, customDelay, used, words, input, &overtime, mistakes, &hardcoreDeath, HardcoreOn, ASCII, rankedpb, coins, experience, playerLevel, elo, rank, name, prestige, pb, trialpb, winstreak, peakwinstreak, winstreakrank, peakwinstreakrank, rankTier, trialGamemode, WordTimer, rankedGamemode, SpeedrunOn, rankInt, eloGained, rankedLadder, maxRank, freeplayMode, customMode, safe, insanity, limboMode, &limbopb, &winstreaklimbo, &peakwinstreaklimbo, wordAmount, rankedwordAmount, wordAmountCustom);
-                        checkLvl(&playerLevel, &experience);
-                        saveData(&coins, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier, &limbopb, &winstreaklimbo, &peakwinstreaklimbo);
+                        printWords(usedCount, wordAmount, difficulty, customDelay, used, words, input, &overtime, mistakes, &hardcoreDeath, HardcoreOn, ASCII, rankedpb, coins, experience, playerLevel, elo, rank, name, prestige, pb, trialpb, winstreak, peakwinstreak, winstreakrank, peakwinstreakrank, rankTier, trialGamemode, WordTimer, rankedGamemode, SpeedrunOn, rankInt, eloGained, rankedLadder, maxRank, freeplayMode, safe, insanity, limboMode, &limbopb, &winstreaklimbo, &peakwinstreaklimbo, wordAmount, rankedwordAmount, wordAmountCustom);
+                        checkLvl(&playerLevel, &experience, &coins, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier, &limbopb, &winstreaklimbo, &peakwinstreaklimbo);                  
                         stopSound("songs/limboSong.mp3");
                         playSound("songs/menu.mp3", true);
                         continue;
@@ -961,7 +712,7 @@ int main()
                             puts("\n\nRANKED\n\n");
                         }
 
-                        checkElo(&elo, &rankInt, &rankTier, rankedLadder, maxRank);
+                        checkElo(&elo, &rankInt, &rankTier, rankedLadder, maxRank, &coins, &experience, &playerLevel, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier, &limbopb, &winstreaklimbo, &peakwinstreaklimbo);
 
                         FILE* file = fopen("textfiles/ranked.txt", "r");
                         if (!file) {
@@ -971,7 +722,7 @@ int main()
                         stopSound("songs/menu.mp3");
                         playSound("songs/rankedSong.mp3", true);
                         rankedGamemode = true;
-                        limboMode = customMode = trialGamemode = freeplayMode = false;
+                        limboMode = trialGamemode = freeplayMode = false;
                         bool used[250] = { false }, hardcoreDeath = false, overtime = false;
                         char input[50], reason[100] = "", words[250][50], categoryName[50], difficulty[50], songName[128];
                         int wordCount = 0, mistakes = 0, rankedwordCount = 0, usedCount = 0, averageTime = 0, eloGained = 0;
@@ -1012,9 +763,9 @@ int main()
                         strcpy(difficulty, "Hard");
                         strcpy(songName, "BoomKitty - Badland");
                         gameCountdown(categoryName, customDelay, rankedwordCount, difficulty, &WordTimer, SpeedrunOn, HardcoreOn, HardcoreState, SpeedrunState, timeCountdown, trialGamemode, SafeOn, InsanityOn, SafeState, InsanityState, songName);
-                        printWords(usedCount, rankedwordCount, difficulty, customDelay, used, words, input, &overtime, mistakes, &hardcoreDeath, HardcoreOn, ASCII, rankedpb, coins, experience, playerLevel, elo, rank, name, prestige, pb, trialpb, winstreak, peakwinstreak, winstreakrank, peakwinstreakrank, rankTier, trialGamemode, WordTimer, rankedGamemode, SpeedrunOn, rankInt, eloGained, rankedLadder, maxRank, freeplayMode, customMode, safe, insanity, limboMode, &limbopb, &winstreaklimbo, &peakwinstreaklimbo, wordAmount, rankedwordAmount, wordAmountCustom);
-                        checkElo(&elo, &rankInt, &rankTier, rankedLadder, maxRank);
-                        saveData(&coins, &experience, &playerLevel, &elo, rankedLadder[rankInt], name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier, &limbopb, &winstreaklimbo, &peakwinstreaklimbo);
+                        printWords(usedCount, rankedwordCount, difficulty, customDelay, used, words, input, &overtime, mistakes, &hardcoreDeath, HardcoreOn, ASCII, rankedpb, coins, experience, playerLevel, elo, rank, name, prestige, pb, trialpb, winstreak, peakwinstreak, winstreakrank, peakwinstreakrank, rankTier, trialGamemode, WordTimer, rankedGamemode, SpeedrunOn, rankInt, eloGained, rankedLadder, maxRank, freeplayMode, safe, insanity, limboMode, &limbopb, &winstreaklimbo, &peakwinstreaklimbo, wordAmount, rankedwordAmount, wordAmountCustom);
+                        checkElo(&elo, &rankInt, &rankTier, rankedLadder, maxRank, &coins, &experience, &playerLevel, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier, &limbopb, &winstreaklimbo, &peakwinstreaklimbo);
+                        checkLvl(&playerLevel, &experience, &coins, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier, &limbopb, &winstreaklimbo, &peakwinstreaklimbo);
                         stopSound("songs/rankedSong.mp3");
                         playSound("songs/menu.mp3", true);
                         continue;
@@ -1095,20 +846,6 @@ void loadSettings(double* delay, int* wordAmount, int* timeCountdown, int* ASCII
 
     fclose(file);
 }
-void loadCustomSettings(int* wordAmount, char* difficulty, char* name, int* timeLimit) {
-    FILE* file = fopen("textfiles/custom_settings.txt", "r");
-    if (!file) {
-        printf("Missing custom_settings.txt file!\n");
-        return;
-    }
-
-    fscanf(file, "WORD_AMOUNT:%d\n", wordAmount);
-    fscanf(file, "DIFFICULTY:%s\n", difficulty);
-    fscanf(file, "CATEGORY:%s\n", name);
-    fscanf(file, "TIME_LIMIT:%d\n", timeLimit);
-
-    fclose(file);
-}
 void saveData(int* coins, int* experience, int* plrlvl, int* elo, const char* rank, char* name, int* prestige, double* pb, int* trialpb, double* rankedpb, int* winstreak, int* winstreakranked, int* highestwinstreak, int* highestwinstreakranked, int* rankTier, double* limbopb, int* winstreaklimbo, int* highestwinstreaklimbo) {
     FILE* file = fopen("textfiles/database.txt", "w");
     if (!file) {
@@ -1153,20 +890,6 @@ void saveSettings(double* delay, int* wordAmount, int* timeCountdown, int* ASCII
     fprintf(file, "HARDCORE:%d\n", *HARDCORE);
     fprintf(file, "SAFE:%d\n", *SAFE);
     fprintf(file, "INSANITY:%d\n", *INSANITY);
-
-    fclose(file);
-}
-void saveCustomSettings(int* wordAmount, char* difficulty, char* name, int* timeLimit) {
-    FILE* file = fopen("textfiles/custom_settings.txt", "w");
-    if (!file) {
-        printf("Missing custom_settings.txt file!\n");
-        return;
-    }
-
-    fprintf(file, "WORD_AMOUNT:%d\n", *wordAmount);
-    fprintf(file, "DIFFICULTY:%s\n", difficulty);
-    fprintf(file, "CATEGORY:%s\n", name);
-    fprintf(file, "TIME_LIMIT:%d\n", *timeLimit);
 
     fclose(file);
 }
@@ -1239,7 +962,7 @@ void getPlayerName(char* name, char* origName) {
     stopSound("songs/nameSong.mp3");
     playSound("songs/menu.mp3", true);
 }
-void checkElo(int* elo, int* rankInt, int* rankTier, const char* rankedLadder[], int maxRank)
+void checkElo(int* elo, int* rankInt, int* rankTier, const char* rankedLadder[], int maxRank, int* coins, int* experience, int* playerLevel, char* rank, char* name, int* prestige, double* pb, int* trialpb, double* rankedpb, int* winstreak, int* winstreakrank, int* peakwinstreak, int* peakwinstreakrank, int* rankTierSave, double* limbopb, int* winstreaklimbo, int* peakwinstreaklimbo)
 {
     int totalRankUps = (*rankInt * 3) + (*rankTier - 1), additionalRankUps = *elo / 100;
     totalRankUps += additionalRankUps;
@@ -1252,21 +975,32 @@ void checkElo(int* elo, int* rankInt, int* rankTier, const char* rankedLadder[],
         *rankTier = 3;
         *elo += (totalRankUps - (maxRank * 3 - 1)) * 100;
         printf("\nRanked up! You are now %s %d!\n", rankedLadder[*rankInt], *rankTier);
+        strcpy(rank, rankedLadder[*rankInt]);  
+        saveData(coins, experience, playerLevel, elo, rank, name, prestige, pb, trialpb, rankedpb, winstreak, winstreakrank, peakwinstreak, peakwinstreakrank, rankTierSave, limbopb, winstreaklimbo, peakwinstreaklimbo);
     }
     else if (additionalRankUps > 0) {
         printf("\nRanked up! You are now %s %d!\n", rankedLadder[*rankInt], *rankTier);
+        strcpy(rank, rankedLadder[*rankInt]);  
+        saveData(coins, experience, playerLevel, elo, rank, name, prestige, pb, trialpb, rankedpb, winstreak, winstreakrank, peakwinstreak, peakwinstreakrank, rankTierSave, limbopb, winstreaklimbo, peakwinstreaklimbo);
     }
 }
-void checkLvl(int* lvl, int* experience)
+
+void checkLvl(int* lvl, int* experience, int* coins, int* playerLevel, int* elo, char* rank, char* name, int* prestige, double* pb, int* trialpb, double* rankedpb, int* winstreak, int* winstreakrank, int* peakwinstreak, int* peakwinstreakrank, int* rankTier, double* limbopb, int* winstreaklimbo, int* peakwinstreaklimbo)
 {
+    int leveledUp = 0;
     while (*experience >= (*lvl * 1000))
     {
         int remainder = (*lvl * 1000);
-        *experience = *experience - remainder;
+        *experience -= remainder;
         ++(*lvl);
+        leveledUp = 1;
         printf("\nLeveled up! You are now level %d!\n", *lvl);
     }
+    if (leveledUp) {
+        saveData(coins, experience, lvl, elo, rank, name, prestige, pb, trialpb, rankedpb, winstreak, winstreakrank, peakwinstreak, peakwinstreakrank, rankTier, limbopb, winstreaklimbo, peakwinstreaklimbo);
+    }
 }
+
 void intro(char* name, char* originalName, bool newUser, int playerLevel, bool prestigable, int HardcoreOn, char* HardcoreState, char* HardcoreMsg, int SpeedrunOn, char* SpeedrunState, char* SpeedrunMsg, int WordTimer, int ASCII, char* ASCIIstate, int SafeOn, char* SafeMsg, char* SafeState, int InsanityOn, char* InsanityMsg, char* InsanityState)
 {
     if (strcmp(name, "Player") == 0) {
@@ -1353,43 +1087,32 @@ void gameCountdown(char* categoryName, double customDelay, int wordAmount, char*
     playSound("songs/start.mp3", false);
     printf("\nGame started! Quickly type the word below in less than %d seconds!\n\n", *WordTimer);
 }
-void printWords(int usedCount, int wordCount, char* difficulty, int customDelay, bool used[250], char words[250][50], char* input, bool* overtime, int mistakes, bool* hardcoreDeath, int HardcoreOn, int ASCII, double rankedpb, int coins, int experience, int playerLevel, int elo, char* rank, char* name, int prestige, double pb, int trialpb, int winstreak, int peakwinstreak, int winstreakrank, int peakwinstreakrank, int rankTier, bool trialGamemode, int WordTimer, bool rankedGamemode, int SpeedrunOn, int rankInt, int eloGained, const char** rankedLadder, int maxRank, bool freeplayMode, bool customMode, bool safe, bool insanity, bool limboMode, double* limbopb, int* winstreaklimbo, int* peakwinstreaklimbo, int wordAmount, int rankedwordCount, int customWordCount)
+void printWords(int usedCount, int wordCount, char* difficulty, int customDelay, bool used[250], char words[250][50], char* input, bool* overtime, int mistakes, bool* hardcoreDeath, int HardcoreOn, int ASCII, double rankedpb, int coins, int experience, int playerLevel, int elo, char* rank, char* name, int prestige, double pb, int trialpb, int winstreak, int peakwinstreak, int winstreakrank, int peakwinstreakrank, int rankTier, bool trialGamemode, int WordTimer, bool rankedGamemode, int SpeedrunOn, int rankInt, int eloGained, const char** rankedLadder, int maxRank, bool freeplayMode, bool safe, bool insanity, bool limboMode, double* limbopb, int* winstreaklimbo, int* peakwinstreaklimbo, int wordAmount, int rankedwordCount)
 {
-    int targetWordCount = wordCount; 
+    int targetWordCount = wordCount;
 
     if (rankedGamemode) {
         limboMode = false;
         freeplayMode = false;
-        customMode = false;
         trialGamemode = false;
         targetWordCount = rankedwordCount;
     }
     else if (limboMode) {
         rankedGamemode = false;
         freeplayMode = false;
-        customMode = false;
         trialGamemode = false;
         targetWordCount = wordAmount;
     }
     else if (freeplayMode) {
         rankedGamemode = false;
         limboMode = false;
-        customMode = false;
         trialGamemode = false;
         targetWordCount = wordAmount;
-    }
-    else if (customMode) {
-        rankedGamemode = false;
-        limboMode = false;
-        freeplayMode = false;
-        trialGamemode = false;
-        targetWordCount = customWordCount;
     }
     else if (trialGamemode) {
         rankedGamemode = false;
         limboMode = false;
         freeplayMode = false;
-        customMode = false;
     }
 
     system("cls");
@@ -1672,9 +1395,6 @@ void printWords(int usedCount, int wordCount, char* difficulty, int customDelay,
                 }
                 printf("Current personal best: %.2f seconds", *limbopb / 1000.0);
             }
-            else if (customMode) {
-                printf("\n");
-            }
         }
         else {
             printf("\n");
@@ -1744,7 +1464,7 @@ void printWords(int usedCount, int wordCount, char* difficulty, int customDelay,
                     peakwinstreakrank = winstreakrank;
                 }
                 printf("\nHighest Ranked winstreak: %d", peakwinstreakrank);
-                checkLvl(&playerLevel, &experience);
+                checkLvl(&playerLevel, &experience, &coins, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier, limbopb, winstreaklimbo, peakwinstreaklimbo);
             }
             else {
                 printf("\nGame status: LOSS");
@@ -1780,7 +1500,7 @@ void printWords(int usedCount, int wordCount, char* difficulty, int customDelay,
                 printf("\nHighest Ranked winstreak: %d", peakwinstreakrank);
             }
 
-            checkElo(&elo, &rankInt, &rankTier, rankedLadder, maxRank);
+            checkElo(&elo, &rankInt, &rankTier, rankedLadder, maxRank, &coins, &experience, &playerLevel, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier, limbopb, winstreaklimbo, peakwinstreaklimbo);
             printf("\nCurrent rank: %s %d | %d/100ELO\n\n", rankedLadder[rankInt], rankTier, elo);
             saveData(&coins, &experience, &playerLevel, &elo, rankedLadder[rankInt], name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier, limbopb, winstreaklimbo, peakwinstreaklimbo);
         }
@@ -1817,7 +1537,7 @@ void printWords(int usedCount, int wordCount, char* difficulty, int customDelay,
                     peakwinstreak = winstreak;
                 }
                 printf("\nHighest winstreak: %d", peakwinstreak);
-                checkLvl(&playerLevel, &experience);
+                checkLvl(&playerLevel, &experience, &coins, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier, limbopb, winstreaklimbo, peakwinstreaklimbo);
             }
             else {
                 printf("\nGame status: LOSS");
@@ -1845,7 +1565,7 @@ void printWords(int usedCount, int wordCount, char* difficulty, int customDelay,
 
                 printf("\nCurrent winstreak: %d", winstreak);
                 printf("\nHighest winstreak: %d", peakwinstreak);
-                checkLvl(&playerLevel, &experience);
+                checkLvl(&playerLevel, &experience, &coins, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier, limbopb, winstreaklimbo, peakwinstreaklimbo);
             }
             saveData(&coins, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier, limbopb, winstreaklimbo, peakwinstreaklimbo);
         }
@@ -1878,7 +1598,7 @@ void printWords(int usedCount, int wordCount, char* difficulty, int customDelay,
                     *peakwinstreaklimbo = *winstreaklimbo;
                 }
                 printf("\nHighest Limbo winstreak: %d", *peakwinstreaklimbo);
-                checkLvl(&playerLevel, &experience);
+                checkLvl(&playerLevel, &experience, &coins, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier, limbopb, winstreaklimbo, peakwinstreaklimbo);
             }
             else {
                 printf("\nGame status: LOSS");
@@ -1902,12 +1622,9 @@ void printWords(int usedCount, int wordCount, char* difficulty, int customDelay,
 
                 printf("\nCurrent Limbo winstreak: %d", *winstreaklimbo);
                 printf("\nHighest Limbo winstreak: %d", *peakwinstreaklimbo);
-                checkLvl(&playerLevel, &experience);
+                checkLvl(&playerLevel, &experience, &coins, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier, limbopb, winstreaklimbo, peakwinstreaklimbo);
             }
             saveData(&coins, &experience, &playerLevel, &elo, rank, name, &prestige, &pb, &trialpb, &rankedpb, &winstreak, &winstreakrank, &peakwinstreak, &peakwinstreakrank, &rankTier, limbopb, winstreaklimbo, peakwinstreaklimbo);
-        }
-        else if (customMode) {
-            printf("\nNo EXP or ELO gained in CUSTOM mode!");
         }
     }
 
@@ -2095,3 +1812,44 @@ void cleanupEngine() {
         engineInitialized = false;
     }
 }
+
+void resetDefaultSettings(double* customDelay, int* wordAmount, int* coins, int* experience, int* playerLevel, int* elo, int* prestige, char* rank, int* trialpb, double* rankedpb, double* pb, double* limbopb, int* winstreak, int* winstreakrank, int* peakwinstreak, int* peakwinstreakrank, int* winstreaklimbo, int* peakwinstreaklimbo, int* HardcoreOn, int* SafeOn, int* InsanityOn, int* rankTier, char* customCategoryName, char* customDifficulty, char* name, int* wordAmountCustom, int* customTimeLimit, int* ASCII, int* timeCountdown, int* SpeedrunOn, char* originalName) {
+    printf("Successfully reseted to default settings.\n\n");
+    clear();
+
+    *wordAmount = 25;
+    *customDelay = 0.500000;
+    *coins = 0;
+    *experience = 0;
+    *playerLevel = 1;
+    *elo = 0;
+    *prestige = 0;
+    strcpy(rank, "Copper");
+    *trialpb = 0;
+    *rankedpb = 0.000000;
+    *pb = 0.000000;
+    *limbopb = 0.000000;
+    *winstreak = 0;
+    *winstreakrank = 0;
+    *peakwinstreak = 0;
+    *peakwinstreakrank = 0;
+    *winstreaklimbo = 0;
+    *peakwinstreaklimbo = 0;
+    *HardcoreOn = 0;
+    *SafeOn = 0;
+    *InsanityOn = 0;
+    *rankTier = 1;
+    strcpy(name, "Player");
+
+    *ASCII = 1;
+    *timeCountdown = 10;
+    *SpeedrunOn = 0;
+
+    stopSound("songs/menu.mp3");
+    stopSound("songs/nameSong.mp3");
+
+    saveSettings(customDelay, wordAmount, timeCountdown, ASCII, SpeedrunOn, HardcoreOn, SafeOn, InsanityOn);
+    saveData(coins, experience, playerLevel, elo, rank, name, prestige, pb, trialpb, rankedpb, winstreak, winstreakrank, peakwinstreak, peakwinstreakrank, rankTier, limbopb, winstreaklimbo, peakwinstreaklimbo);
+    getPlayerName(name, originalName);
+}
+
