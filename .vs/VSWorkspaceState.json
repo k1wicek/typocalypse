@@ -1,9 +1,8 @@
 {
   "ExpandedNodes": [
     "",
-    "\\typocalypse",
-    "\\typocalypse\\x64"
+    "\\typocalypse"
   ],
-  "SelectedNode": "\\typocalypse\\typo.cpp",
+  "SelectedNode": "\\typocalypse\\typocalypse.vcxproj",
   "PreviewInSolutionExplorer": false
 }
