@@ -2,10 +2,8 @@
   "ExpandedNodes": [
     "",
     "\\typocalypse",
-    "\\typocalypse\\typocalypse",
-    "\\typocalypse\\typocalypse\\typocalypse",
     "\\typocalypse\\x64"
   ],
-  "SelectedNode": "\\typocalypse\\typocalypse\\typocalypse.sln",
+  "SelectedNode": "\\typocalypse\\typo.cpp",
   "PreviewInSolutionExplorer": false
 }
